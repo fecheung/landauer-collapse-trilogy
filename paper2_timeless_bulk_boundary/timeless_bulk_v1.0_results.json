@@ -1,0 +1,115 @@
+{
+  "seed": 20261206,
+  "module1_page_wootters": {
+    "N_C": 128,
+    "nullspace_dim": 4,
+    "constraint_residual": 9.607128182890818e-14,
+    "schrodinger_residual": 1.7428424114330513e-13,
+    "max_state_err": 4.849409818356698e-14,
+    "max_norm_err": 7.549516567451064e-14,
+    "g_tt_exact": 1.132953594112239,
+    "qfi_exact": 4.531814376448956,
+    "max_gtt_err": 4.39648317751562e-13,
+    "g_tt_eigenstate_max": 6.861178292183467e-14,
+    "isometry_err": 6.372186924714699e-15
+  },
+  "module2_hopf_sl2c": {
+    "max_norm_s2_err": 6.661338147750939e-16,
+    "max_u1_invar_err": 3.7238012298709097e-16,
+    "max_berry_err": 9.943949752511116e-07,
+    "gamma_equator": -3.141592653589793,
+    "equator_sign_err": 1.2246467991473532e-16,
+    "chern_c1": -0.9999999999999853,
+    "c1_err": 1.4654943925052066e-14,
+    "su2_2pi_err": 1.7319121124709866e-16,
+    "su2_4pi_err": 3.463824224941973e-16,
+    "dirac_beta_err": 4.463374267214424e-16,
+    "max_dirac_eig_err": 1.790180836524724e-15,
+    "max_su2_chiral_drift": 3.3306690738754696e-16,
+    "rest_weyl_KL": 0.5000000000000001,
+    "rest_dirac_upper": 1.0
+  },
+  "module3_qed_unruh": {
+    "ac_err": 0.0,
+    "comm_Q": 0.0,
+    "comm_PF": 0.0,
+    "comm_Ntot": 15.947413583399657,
+    "comm_Nv32": 12.006664815842909,
+    "max_Q_drift": 2.6645352591003757e-15,
+    "max_PF_drift": 2.6645352591003757e-15,
+    "max_trace_err": 2.6645352591003757e-15,
+    "max_trunc_prob": 2.24055463006339e-19,
+    "Ntot_min": 1.0000000000000022,
+    "Ntot_max": 2.296254353294997,
+    "Nd_max": 0.25889935503631895,
+    "max_planck_err": 4.440892098500626e-16,
+    "max_entropy_err": 4.440892098500626e-16,
+    "global_purity_err": 6.661338147750939e-16
+  },
+  "module4_bell_born": {
+    "S_peak": 2.828427124746189,
+    "tsirelson_err": 1.3322676295501878e-15,
+    "max_comm_err": 1.373064040612388e-16,
+    "max_nosig_err": 2.220446049250313e-16,
+    "oi_violation": 0.4999999999999999,
+    "kraus_tp_err": 2.883054105993362e-17,
+    "P_sat_a": 0.18774760364376442,
+    "P_sat_b": 0.2928932188134524,
+    "haz_min_a": 0.004267425320056899,
+    "haz_max_a": 0.9771986970684039
+  },
+  "module5_pbr_dimension": {
+    "dim_table": [
+      {
+        "system": "1 qubit",
+        "hilbert_dim": 2,
+        "required_real_dim": 2,
+        "v32_dim": 4,
+        "dim_bound_satisfied": true,
+        "continuous_embedding_into_S1xS3": true
+      },
+      {
+        "system": "1 qutrit",
+        "hilbert_dim": 3,
+        "required_real_dim": 4,
+        "v32_dim": 4,
+        "dim_bound_satisfied": true,
+        "continuous_embedding_into_S1xS3": false
+      },
+      {
+        "system": "2 qubits",
+        "hilbert_dim": 4,
+        "required_real_dim": 6,
+        "v32_dim": 4,
+        "dim_bound_satisfied": false,
+        "continuous_embedding_into_S1xS3": false
+      },
+      {
+        "system": "3 qubits",
+        "hilbert_dim": 8,
+        "required_real_dim": 14,
+        "v32_dim": 4,
+        "dim_bound_satisfied": false,
+        "continuous_embedding_into_S1xS3": false
+      },
+      {
+        "system": "4 qubits",
+        "hilbert_dim": 16,
+        "required_real_dim": 30,
+        "v32_dim": 4,
+        "dim_bound_satisfied": false,
+        "continuous_embedding_into_S1xS3": false
+      },
+      {
+        "system": "10 qubits",
+        "hilbert_dim": 1024,
+        "required_real_dim": 2046,
+        "v32_dim": 4,
+        "dim_bound_satisfied": false,
+        "continuous_embedding_into_S1xS3": false
+      }
+    ],
+    "pbr_basis_unitarity_err": 8.032304049397658e-16,
+    "pbr_max_forbidden_prob": 0.0
+  }
+}

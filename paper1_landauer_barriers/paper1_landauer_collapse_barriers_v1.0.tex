@@ -1,0 +1,456 @@
+\documentclass[twocolumn,10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{bm}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\geometry{
+  top=18mm,
+  bottom=19mm,
+  left=15mm,
+  right=15mm,
+  columnsep=6.5mm
+}
+
+% Compact, clean captions without external caption.sty (TinyTeX-1 compatible)
+\makeatletter
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\footnotesize\textbf{#1:} #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    {\footnotesize\textbf{#1:} #2\par}
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+\makeatother
+
+% Compact section headings
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -0.6ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\MakeUppercase}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}%
+  {\normalfont\small\bfseries}}
+\makeatother
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\EL}{E_{\mathrm{L}}}
+\newcommand{\VQM}{\mathcal{V}_{\mathrm{QM}}}
+\newcommand{\Vres}{\mathcal{V}_{\mathrm{res}}}
+
+\title{\vspace{-1.0cm}\Large\bfseries Four Causal and Thermodynamic Barriers to\\Landauer-Gated Wavefunction Collapse}
+
+\author{\normalsize Kam Kwong Felix Cheung\\[2pt]
+\footnotesize\textit{Independent Researcher, Sydney, Australia}}
+
+\date{\footnotesize\today}
+
+\begin{document}
+
+\twocolumn[{
+\begin{@twocolumnfalse}
+\maketitle
+\vspace{-0.5cm}
+\begin{abstract}
+\noindent
+Objective collapse models gated by a Landauer thermodynamic dissipation threshold ($E_{\mathrm{gate}} \sim \kB T \ln 2$) offer an appealing bridge between quantum measurement and irreversible thermodynamics, avoiding the continuous spontaneous heating that constrains Markovian mass-proportional collapse theories. Here we establish four exact structural, quantum-thermodynamic, and empirical barriers that tightly constrain---and exclude most naive formulations of---Landauer-gated wavefunction localization.
+First (\emph{Pillar~1}), we prove that any Lindblad localization jump operator acting directly on a primary system $S$ conditioned on a remote calorimeter register $E$ violates relativistic no-signaling across isolation stages, collapsing an uncoupled system ($\mathcal{V}_{AS}: 1.000 \to 0.253$ in an exact four-party GKSL integration); causality restricts the collapse operator strictly to local ancilla-only projectors $\hat{I}_A \otimes \hat{I}_S \otimes \hat{\Pi}_j^{(M)} \otimes |k\rangle\langle k|_E$ supplemented by a finite register-forgetting timescale $\tau_{\mathrm{reg}}$.
+Second (\emph{Pillar~2}), we derive a few-photon visibility--fluctuation pinch governed by $r \equiv h\nu / (\kB T \ln 2)$: at $r \ge 1$, shot-by-shot Poisson averaging washes out sharp thresholds while $S$-acting Fock-counter gates induce unphysical parity unmasking ($e^{-2|d|^2} \to e^{-|d|^2}$), whereas at $r \ll 1$, coherent unitary overlap extinction ($\mathcal{V}_{\mathrm{unitary}} \le e^{-2/r}$) and Bose--Einstein thermal fluctuations ($\sigma_{\mathrm{th}}/\EL \to 1/\ln 2 \approx 1.443$ from below as $r \to 0^+$) close the interferometric window.
+Third (\emph{Pillar~3}), for strictly local isothermal partial erasure ($p_0: \tfrac{1}{2} \to F$), we prove two exact theorems valid for arbitrary finite-$T$ Markovian driving schedules: (i) a Fisher--Rao Cauchy--Schwarz bound $\VQM^{\mathrm{isotherm}} \le \exp[-\mathcal{L}(F)^2 / (2\ln 2 \cdot x_{\mathrm{excess}})]$ ($\exp[-0.1978/x_{\mathrm{excess}}]$ at $F=0.75$) that suppresses standard-QM coherence precisely in the low-dissipation limit, verified against exact driven Davies dynamics; and (ii) an irreducible bimodal quasistatic heat standard deviation $\sigma_{x,\mathrm{qs}}(F) = \sqrt{F(1-F)}\log_2[F/(1-F)]$ ($0.6863$, i.e., $\sigma_{Q,\mathrm{qs}} = 0.6863\,\EL$, at $F=0.75$), verified by $3\times 10^4$-trajectory quantum-jump Monte Carlo ($\langle e^{-\Sigma}\rangle = 0.9997$), together with an $SU(2)$-invariance obstruction forbidding two-level Quantum Mpemba speedups on maximally entangled ancillas.
+Fourth (\emph{Pillar~4}), published break-even bosonic quantum error correction experiments---where single lost $4.5\text{--}8.3\text{ GHz}$ storage-cavity photons deposit $15.5\text{--}28.8\,\EL$ at $20\text{ mK}$ ($6.2\text{--}11.5\,\EL$ even at $T_{\mathrm{eff}} = 50\text{ mK}$) yet preserve logical coherence for $T_L = 0.32\text{--}1.82\text{ ms}$---exclude code-basis-localizing, mode-agnostic gates satisfying $\gamma_{\max}\min(1,\Gamma_{\mathrm{loss}}\tau_{\mathrm{reg}}) \gtrsim T_L^{-1}$, closing $\gamma_{\max} \ge 5.5\times 10^2\text{ s}^{-1}$ across $\eta_{\mathrm{gate}} \le 15.5$ in the latched-register regime ($\tau_{\mathrm{reg}} \gtrsim \Gamma_{\mathrm{loss}}^{-1}$). We conclude with the minimal set of necessary conditions any surviving thermodynamic collapse theory must satisfy.
+\vspace{0.35cm}
+\end{abstract}
+\end{@twocolumnfalse}
+}]
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+Continuous spontaneous localization (CSL) and Ghirardi--Rimini--Weber (GRW) models resolve the quantum measurement problem by supplementing unitary Schr\"odinger evolution with stochastic, mass-proportional localization dynamics~\cite{grw1986,bassi2013}. Because these localization rates act continuously even on isolated systems, they predict spontaneous momentum diffusion and anomalous X-ray or bulk heating that are now tightly constrained by underground detectors, optomechanics, and matter-wave interferometry~\cite{bassi2013}. Recent work in quantum thermodynamics and foundations has therefore investigated whether wavefunction collapse could instead be linked to irreversible entropy production or Landauer dissipation~\cite{landauer1961,reeb2014,melo2026,churilov2026,chung2026,cheung2026zenodo}.
+
+In a \emph{Landauer-gated} collapse ansatz~\cite{cheung2026zenodo}, localization is dormant during reversible unitary evolution and switches on only once irreversible heat $Q$ dissipated into a thermal environment at temperature $T$ crosses a fundamental threshold $E_{\mathrm{gate}} = \eta_{\mathrm{gate}} \EL$, where $\EL \equiv \kB T \ln 2$ is the one-bit Landauer scale and $\eta_{\mathrm{gate}} \sim \mathcal{O}(1)$ spans the Landauer--Reeb--Wolf band~\cite{reeb2014}. Such a threshold suppresses vacuum heating on isolated nuclei, while still localizing macroscopic apparatus records that dissipate $Q \gg \EL$.
+
+While conceptually attractive, turning a threshold intuition into a consistent, linear, completely positive trace-preserving (CPTP) open-system dynamics~\cite{lindblad1976,gorini1976} that respects relativistic causality~\cite{gisin1989,gisin1990}, stochastic quantum thermodynamics~\cite{jarzynski1997,crooks1999,seifert2012,esposito2009}, and existing superconducting and interferometric data~\cite{brune1996,vlastakis2013,hackermuller2004,hornberger2005,sun2014,ofek2016,ni2023,sivak2023} exposes severe structural obstructions. In this paper, we assemble and prove \emph{four exact barriers}---spanning relativistic no-signaling, bosonic pointer fluctuations, finite-temperature Markovian thermodynamics, and bosonic quantum error correction (QEC) data---that close every naive remote-load, few-photon, and isothermal partial-erasure realization of a Landauer collapse gate. All analytic theorems are corroborated by a self-contained numerical verification suite (\texttt{simulate\_landauer\_barriers\_v1.0.py}) solving exact four-party Gorini--Kossakowski--Sudarshan--Lindblad (GKSL) dynamics, full bosonic Fock-space master equations, driven finite-$T$ Davies equations~\cite{davies1974}, and $3\times 10^4$-trajectory quantum-jump Monte Carlo~\cite{plenio1998}.
+
+% =============================================================================
+\section{Pillar 1: Relativistic Causality and the Ancilla-Only Constraint}
+\label{sec:pillar1}
+% =============================================================================
+
+Consider a four-party quantum architecture on $\mathcal{H} = \mathcal{H}_A \otimes \mathcal{H}_S \otimes \mathcal{H}_M \otimes \mathcal{H}_E$, where $A$ is a space-like separated Bell partner entangled with a primary qubit $S$, $M$ is a local measurement ancilla or pointer coupled to $S$ via an optional unitary $U_{SM}$, and $E$ is a thermal calorimeter bath carrying a discretized coarse-grained dissipated-heat register $\{|k\rangle_E\}_{k=0}^{K-1}$ with energy bins $q_k = k\,\Delta q$. To enforce a sharp thermodynamic gate at $E_{\mathrm{gate}} = \eta_{\mathrm{gate}}\EL$, define the discrete activation profile
+\begin{equation}
+  \gamma_{\mathrm{gate}}(q_k) = \gamma_{\max}\,\Theta(q_k - E_{\mathrm{gate}}),
+  \qquad \Theta(0) \equiv 1,
+  \label{eq:gate_step}
+\end{equation}
+where $\gamma_{\max}$ is the post-threshold localization rate.
+
+\subsection{Remote-Bath Signaling No-Go}
+
+A tempting formulation (e.g., routing a readout pulse from $S$ through an $80\text{ dB}$ cryogenic isolator to a distant $40\text{ K}$ resistive load $E$~\cite{cheung2026zenodo}) attaches the collapse projector $\hat{\Pi}_j^{(S)} = |j\rangle\langle j|_S$ ($j \in \{0,1\}$) directly to the distant bath register $|k\rangle\langle k|_E$:
+\begin{equation}
+  \hat{L}_{\mathrm{remote},j} = \sum_{k=0}^{K-1} \sqrt{\gamma_{\mathrm{gate}}(q_k)}\;
+  \hat{I}_A \otimes \hat{\Pi}_j^{(S)} \otimes \hat{I}_M \otimes |k\rangle\langle k|_E.
+  \label{eq:remote_op}
+\end{equation}
+
+\begin{theorem}[Remote-Bath Causality No-Go]
+\label{thm:nogo}
+Suppose $E$ undergoes local dissipation (e.g., a control switch heating load $E$ at rate $\gamma_{\mathrm{fric}}$ via jump operator $\hat{L}_{\mathrm{heat}} = \sqrt{\gamma_{\mathrm{fric}}}\sum_{k=0}^{K-2}|k+1\rangle\langle k|_E$, with no other register-shifting bath dissipators) while $S$ is completely uncoupled from both $M$ and $E$ ($U_{SM} = \hat{I}$ and additive interaction-picture Hamiltonian $\hat{H}_{\mathrm{loc}} = \hat{H}_A + \hat{H}_S + \hat{H}_{ME}$ with $\hat{H}_A = \hat{H}_S = 0$ and $[\hat{H}_{ME}, |k\rangle\langle k|_E] = 0$, e.g., $\hat{H}_{ME} = 0$). Under the GKSL generator $\mathcal{L}(\hat{\rho}) = -\tfrac{i}{\hbar}[\hat{H}_{\mathrm{loc}},\hat{\rho}] + \mathcal{D}[\hat{L}_{\mathrm{heat}}](\hat{\rho}) + \sum_{j=0,1}\mathcal{D}[\hat{L}_{\mathrm{remote},j}](\hat{\rho})$ from Eq.~\eqref{eq:remote_op} (where $\mathcal{D}[\hat{L}](\hat{\rho}) \equiv \hat{L}\hat{\rho}\hat{L}^\dagger - \tfrac{1}{2}\{\hat{L}^\dagger\hat{L},\hat{\rho}\}$) with $\gamma_{\max} > 0$ and $0 < E_{\mathrm{gate}} \le q_{K-1}$, the reduced state $\hat{\rho}_{AS}(t) = \Tr_{ME}[\hat{\rho}(t)]$ depends directly on the local control parameter $\gamma_{\mathrm{fric}}$ at $E$, violating $E \to S$ no-signaling even across infinite electromagnetic isolation.
+\end{theorem}
+
+\begin{proof}
+Define the register-resolved off-diagonal coherence $c_k(t) \equiv \langle 0_A 0_S | \Tr_M[\langle k_E | \hat{\rho}(t) | k_E \rangle] | 1_A 1_S \rangle$ and total coherence $C(t) \equiv \sum_{k=0}^{K-1} c_k(t) = \langle 0_A 0_S | \hat{\rho}_{AS}(t) | 1_A 1_S \rangle$. Because $[\hat{H}_{ME}, |k\rangle\langle k|_E] = 0$ and trace cyclicity give $-\tfrac{i}{\hbar}\Tr_M[\langle k_E|[\hat{H}_{ME},\hat{\rho}]|k_E\rangle] = 0$, evaluating $\mathcal{L}(\hat{\rho})$ gives the exact block equation $\dot{c}_k = \gamma_{\mathrm{fric}}(c_{k-1} - c_k) - \gamma_{\max}\Theta(q_k - E_{\mathrm{gate}})c_k$ (with $c_{-1}\equiv 0$ and zero outgoing drift at $k=K-1$). Summing over $k$ yields the exact decay law and---for any initially uncorrelated register state (e.g., $|\Phi^+_{AS}\rangle \otimes |0_M\rangle \otimes |0_E\rangle$)---the Feynman--Kac representation:
+\begin{align}
+  \dot{C}(t) &= -\gamma_{\max}\sum_{q_k \ge E_{\mathrm{gate}}} c_k(t), \nonumber\\
+  \frac{C(t)}{C(0)} &= \mathbb{E}\!\left[\exp\!\left(-\gamma_{\max}\int_0^t \Theta\big(q(s) - E_{\mathrm{gate}}\big)\,\dd s\right)\right],
+  \label{eq:remote_rate}
+\end{align}
+where the expectation is over the ceiling-truncated classical Poisson heating process $q(s) \in \{q_0,\dots,q_{K-1}\}$ driven locally by $\gamma_{\mathrm{fric}}$ at $E$ (identical to the untruncated Poisson process whenever $q_{K-1} \ge E_{\mathrm{gate}}$). For the uncoupled Bell state $|\Phi^+_{AS}\rangle \otimes |0_M\rangle \otimes |0_E\rangle$, heating $E$ ($\gamma_{\mathrm{fric}} > 0$) makes $\int_0^t \Theta(q(s)-E_{\mathrm{gate}})\,\dd s > 0$ with positive probability, strictly suppressing $\mathcal{V}_{AS}(t) = 2|C(t)| < 1$ (and locally detectable on $S$ alone if $S$ starts in $|+_S\rangle$) without any $S$--$E$ interaction.
+\end{proof}
+
+\subsection{Strictly Local Ancilla-Only Channel and Register Reset}
+
+\begin{theorem}[Causal Ancilla-Only GKSL Channel]
+\label{thm:causal}
+Let the total dynamics on $\mathcal{H}_A \otimes \mathcal{H}_S \otimes \mathcal{H}_M \otimes \mathcal{H}_E$ be governed during the gate interval by an additive local Hamiltonian $\hat{H}_{\mathrm{loc}} = \hat{H}_A + \hat{H}_S + \hat{H}_{ME}$ together with local bath-dissipation operators on $\mathcal{H}_M \otimes \mathcal{H}_E$ and ancilla-only Landauer gate operators
+\begin{equation}
+  \hat{L}_{\mathrm{gate},j} = \sum_{k=0}^{K-1} \sqrt{\gamma_{\mathrm{gate}}(q_k)}\;
+  \hat{I}_A \otimes \hat{I}_S \otimes \hat{\Pi}_j^{(M)} \otimes |k\rangle\langle k|_E,
+  \label{eq:ancilla_op}
+\end{equation}
+for $j \in \{0,1\}$. Then: (i) the resulting map $\Phi_t$ is linear and CPTP; (ii) the marginal states $\hat{\rho}_A(t)$, $\hat{\rho}_S(t)$, and $\hat{\rho}_{AS}(t)$ are strictly invariant under all bath controls on $M$--$E$, satisfying exact no-signaling to both $A$ and $S$; and (iii) in the interaction picture ($\hat{H}_A = \hat{H}_S = 0$, or computational-basis diagonal) starting from $|\Phi^+_{AS}\rangle|0_M\rangle|0_E\rangle$, an uncoupled ancilla ($U_{SM}=\hat{I}$, Arm~1) preserves $\mathcal{V}_{AS}(t) \equiv 1$ identically, whereas pre-entangling $S$ and $M$ via $\mathrm{CNOT}_{SM}$ (Arm~2) and dephasing $M$ in the $|j\rangle_M$ basis irreversibly degrades the restored recoherence $\Vres$ after an ideal reversal $\mathrm{CNOT}_{SM}^\dagger$.
+\end{theorem}
+
+\begin{proof}
+Every jump operator in the $M$--$E$ sector takes the tensor-product form $\hat{I}_A \otimes \hat{I}_S \otimes \hat{K}_\alpha^{(ME)}$. Because $\Tr_{ME}\!\big(\mathcal{D}[\hat{I}_{AS} \otimes \hat{K}_\alpha^{(ME)}](\hat{\rho})\big) = 0$ identically by cyclicity of the partial trace, $\frac{\dd}{\dd t}\hat{\rho}_{AS} = -\frac{i}{\hbar}[\hat{H}_A + \hat{H}_S, \hat{\rho}_{AS}]$, completely independent of $\gamma_{\max}$, $E_{\mathrm{gate}}$, and $\gamma_{\mathrm{fric}}$. Only a subsequent local interaction $U_{SM}^\dagger$ recombining $S$ and $M$ can map ancilla dephasing onto the $A$--$S$ coherence $\Vres$.
+\end{proof}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{simulations/figures_barriers/bfig1_causality_and_pinch.pdf}
+  \caption{\textbf{Pillars 1 and 2.}
+  \textbf{(a)} Exact four-party GKSL integration ($K=64$ heat-register bins, $\Delta q = 0.25\,\EL$, $E_{\mathrm{gate}} = 1.0\,\EL$, $\gamma_{\max} = 15.0$, $t = 0.5$, top-bin pileup $1.42\times 10^{-41}$). The strictly local ancilla-only gate of Eq.~\eqref{eq:ancilla_op} preserves uncoupled $A$--$S$ visibility identically ($\mathcal{V}_{AS} \equiv 1$, green) and obeys exact no-signaling ($\max_{i,j}|(\Delta\hat{\rho}_A)_{ij}| = \max_{i,j}|(\Delta\hat{\rho}_S)_{ij}| < 10^{-15}$), while collapsing entangled Arm~2 recoherence ($1.000 \to 0.253$ at $\gamma_{\mathrm{fric}}=12$, red circles). By contrast, a remote $S$-gate of Eq.~\eqref{eq:remote_op} collapses an \emph{uncoupled} primary system $S$ along the exact same curve ($1.000 \to 0.253$, purple squares), realizing $E \to S$ signaling.
+  \textbf{(b)} Few-photon visibility--fluctuation pinch versus $r \equiv h\nu/(\kB T \ln 2)$. At $r \ll 1$ (shaded left), the optimistic pure-state overlap $\mathcal{V}_{\mathrm{unitary}} = e^{-2/r}$ vanishes before $x=1$ while equilibrium Bose--Einstein fluctuations approach $\sigma_{\mathrm{th}}/\EL \to (\ln 2)^{-1} \approx 1.443$ monotonically from below. At $r \ge 1$ (shaded right), Poisson zero-photon survival $P(n=0) = e^{-1/r}$ washes out sharp thresholds and $S$-acting Fock-counter gates cause parity unmasking ($e^{-2|d|^2} \to e^{-|d|^2}$).}
+  \label{fig:pillar12}
+\end{figure*}
+
+Figure~\ref{fig:pillar12}(a) confirms Theorems~\ref{thm:nogo} and~\ref{thm:causal} numerically using fourth-order Runge--Kutta integration of the exact four-party GKSL equation with $K=64$ register bins ($\Delta q = 0.25\,\EL$, $E_{\mathrm{gate}}=1.0\,\EL$, $\gamma_{\max}=15.0$, $t=0.5$, ensuring negligible boundary pileup $P(K-1) = 1.42\times 10^{-41}$). For the ancilla-only gate, $\Tr(\hat{\rho}) = 1.000000000000000$, minimum eigenvalue $0.000$, and entrywise marginal deviations between $\gamma_{\mathrm{fric}} = 0$ and $\gamma_{\mathrm{fric}} = 12$ satisfy $\max_{i,j}|(\Delta\hat{\rho}_A)_{ij}| = \max_{i,j}|(\Delta\hat{\rho}_S)_{ij}| = 0.000$ to machine precision, while Arm~2 recoherence drops from $1.000000$ to $0.253133$. Switching to the remote $S$-gate collapses the uncoupled Arm~1 system identically ($1.000000 \to 0.253133$).
+
+\begin{remark}[Register Reset Timescale $\tau_{\mathrm{reg}}$]
+\label{rem:reset}
+Equation~\eqref{eq:ancilla_op} assumes $q_k$ counts \emph{newly dissipated} heat during the measurement event. Without a finite register-forgetting (thermalization) timescale $\tau_{\mathrm{reg}}$ defining the temporal integration window over which $q_k$ relaxes back to $0$, ambient blackbody or lattice-phonon exchange in any macroscopic solid (such as a $77\text{ K}$ germanium X-ray detector) would permanently lock $q_k \gg E_{\mathrm{gate}}$, restoring continuous spontaneous localization and defeating the original motivation for a Landauer gate.
+\end{remark}
+
+% =============================================================================
+\section{Pillar 2: The Few-Photon Visibility--Fluctuation Pinch}
+\label{sec:pillar2}
+% =============================================================================
+
+Suppose one attempts to implement the local ancilla $M$ as a single electromagnetic or bosonic pointer mode of frequency $\nu$ coupled dispersively to $S$, displacing the pointer into coherent states $|\pm d\rangle_P$ depending on $|0_S\rangle, |1_S\rangle$, and leaking into a thermal bath at temperature $T$. The physics is controlled by the single-photon Landauer ratio
+\begin{equation}
+  r \equiv \frac{h\nu}{\kB T \ln 2} = \frac{h\nu}{\EL},
+  \label{eq:r_def}
+\end{equation}
+so that the mean dissipated energy normalized to $\EL$ is $x \equiv \langle Q\rangle / \EL = r|d|^2$. Across the entire real line $r \in (0, \infty)$, any sharp threshold at $x = 1$ is caught in a two-sided pinch illustrated in Fig.~\ref{fig:pillar12}(b).
+
+\subsection{High-Frequency Pinch \texorpdfstring{($r \ge 1$)}{(r >= 1)}: Poisson Washout and Parity Unmasking}
+
+When $r \ge 1$, a single photon already exceeds $\EL$. Reaching mean dissipation $x = 1$ requires a sub-unity mean photon number $|d|^2 = 1/r \le 1$. Because a coherent state has Poisson Fock statistics $P(n) = e^{-|d|^2}|d|^{2n}/n!$, the probability that \emph{zero} photons are emitted---failing to trigger any threshold $E_{\mathrm{gate}} > 0$---is $P(n=0) = e^{-|d|^2} = e^{-x/r}$. Shot-by-shot averaging therefore replaces any sharp step at $x=1$ with a smooth exponential tail~\cite{churilov2026}.
+
+Worse still, consider attempting to enforce a Fock-number-resolved threshold directly on $S$ conditioned on emitted bath photon count $n \in \{0,\dots,N_e-1\}$ on $\mathcal{H}_S \otimes \mathcal{H}_P \otimes \mathcal{H}_E$:
+\begin{equation}
+  \hat{L}_{\mathrm{Fock},j}^{(S)} = \sqrt{\gamma_{\max}}\sum_{n \ge n_{\mathrm{th}}} \hat{\Pi}_j^{(S)} \otimes \hat{I}_P \otimes |n\rangle\langle n|_E
+  \quad (j \in \{0,1\}),
+  \label{eq:fock_s_op}
+\end{equation}
+with $n_{\mathrm{th}} = \lceil 1/r \rceil = 1$ for $r \ge 1$. (By Theorem~\ref{thm:causal}, any strictly local operator $\hat{I}_S \otimes \hat{K}_{PE}$ leaves $\hat{\rho}_S$ strictly invariant, preserving $\mathcal{V}_S \equiv e^{-2|d|^2}$ identically.) In standard unitary cavity decay, the off-diagonal coherence of $S$ is suppressed by the pointer overlap $\langle -d | +d \rangle = e^{-2|d|^2} = \sum_{n=0}^{\infty} (-1)^n P(n)$. Acting with $\hat{L}_{\mathrm{Fock},j}^{(S)}$ selectively damps the \emph{alternating-sign} $n \ge 1$ coherence sectors while leaving the positive $n = 0$ sector untouched! Integrating exact three-party cavity decay on $\mathcal{H}_S \otimes \mathcal{H}_P \otimes \mathcal{H}_E$ ($N_p = N_e = 18$, $|d|^2 = 1.0$, $r = 1.73$, $\kappa t = 10.0$) followed by Eq.~\eqref{eq:fock_s_op} ($\gamma_{\max}\tau_{\mathrm{gate}} = 12.0$) yields a \emph{strictly higher} reduced system visibility than unitary evolution:
+\begin{align}
+  \mathcal{V}_{\mathrm{unitary}} &= e^{-2|d|^2} = 0.135335 \nonumber\\
+  \longrightarrow\quad
+  \mathcal{V}_{\mathrm{gated}} &= 0.367861 \approx e^{-|d|^2},
+  \label{eq:parity_unmask}
+\end{align}
+matching the analytic limit $e^{-1} = 0.367879$. This \emph{parity unmasking} illustrates why Fock-conditioned $S$-gates fail on two independent grounds: they violate no-signaling (Pillar~1), and dispersive cavity-QED and superconducting cat-state decay experiments at $r = 4.42$~\cite{brune1996} ($51.1\text{ GHz}$ at $0.8\text{ K}$) and $r \approx 28\text{--}57$~\cite{vlastakis2013} ($8.18\text{ GHz}$ storage cavity at $10\text{--}20\text{ mK}$) follow standard Lindblad decoherence without any anomalous revival toward $e^{-|d|^2}$.
+
+\subsection{Low-Frequency Pinch \texorpdfstring{($r \ll 1$)}{(r << 1)}: Overlap Extinction and Thermal Noise Floor}
+
+Attempting to recover a sharp many-photon threshold by moving to $r \ll 1$ triggers two simultaneous obstructions:
+\begin{enumerate}
+  \item \emph{Unitary overlap extinction:} Reaching $x = r|d|^2 = 1$ requires $|d|^2 = 1/r \gg 1$ photons. Even under the optimistic pure-state overlap bound $\mathcal{V}_{\mathrm{unitary}} = e^{-2|d|^2} = e^{-2/r}$, coherence is already crushed before the gate turns on (e.g., $e^{-20} \approx 2.1\times 10^{-9}$ at $r = 0.1$). Worse, because a vacuum-initialized state with energy $\EL < \kB T \approx h\nu\bar{n}$ would \emph{absorb} heat from the bath at $r \ll 1$, dissipating $\langle Q\rangle = r|d|^2\EL$ requires displacing a thermal equilibrium state $\hat{D}(\pm d)\hat{\rho}_{\mathrm{th}}\hat{D}^\dagger(\pm d)$, whose overlap $\mathcal{V}_{\mathrm{unitary}}^{\mathrm{th}} = \exp[-2|d|^2(2\bar{n}+1)] \ll e^{-2/r}$ vanishes even faster.
+  \item \emph{Irreducible Bose--Einstein fluctuation floor:} An equilibrium bosonic mode at temperature $T$ with occupancy $\bar{n} = (e^{r\ln 2} - 1)^{-1} = (2^r - 1)^{-1}$ has energy variance $\sigma_{\mathrm{th}}^2 = (h\nu)^2 \bar{n}(\bar{n}+1)$. Setting $u \equiv r\ln 2 > 0$,
+  \begin{align}
+    \frac{\sigma_{\mathrm{th}}}{\EL}
+    &= \frac{r\sqrt{2^r}}{2^r - 1}
+     = \frac{1}{\ln 2}\,\frac{u/2}{\sinh(u/2)} \nonumber\\
+    &\xrightarrow{r \to 0^+} \frac{1}{\ln 2} \approx 1.4427,
+    \label{eq:be_floor}
+  \end{align}
+  approaching $1/\ln 2$ monotonically from below (exceeding $1.44$ for all $r \lesssim 0.30$). For two-time equilibrium energy exchange $\Delta E = E_1 - E_2$ between mode and bath in the $r \to 0^+$ limit, $E_1, E_2 \stackrel{\mathrm{i.i.d.}}{\sim} \mathrm{Exp}(\beta)$, so $\Delta E$ follows a Laplace law $\frac{\beta}{2}e^{-\beta|\Delta E|}$ with zero-signal width $\sigma_x^{\mathrm{eq}} = \sqrt{2}/\ln 2 \approx 2.0403$ and an exact false-trigger probability $P(\Delta E \ge \EL) = \tfrac{1}{2}e^{-\ln 2} = 25.0\%$ at zero net work. Crucially, coupling to $N_{\mathrm{eff}} \gg 1$ bath modes \emph{cannot} suppress this floor by $1/\sqrt{N_{\mathrm{eff}}}$: thermal energy fluctuations are extensive ($\sigma_E \propto \sqrt{N_{\mathrm{eff}}}\,\kB T$), so summing $N_{\mathrm{eff}}$ modes against an \emph{intensive} one-bit threshold $\EL = \kB T \ln 2$ worsens thermal washout as $\sqrt{N_{\mathrm{eff}}}$ rather than improving it.
+\end{enumerate}
+
+% =============================================================================
+\section{Pillar 3: Isothermal Coherence--Efficiency and Bimodal Heat Barriers}
+\label{sec:pillar3}
+% =============================================================================
+
+To evade Pillar~2, one may abandon bosonic pointer displacement altogether and attempt a \emph{strictly local isothermal partial erasure} of a two-level ancilla $M$ (entangled with $S$ via $\mathrm{CNOT}_{SM}$ so that $p_0(0) = \tfrac{1}{2}$), driving its ground-state occupation $p_0(t)$ from $\tfrac{1}{2}$ to a fixed partial-reset target $F \in (\tfrac{1}{2}, 1)$ (e.g., $F = 0.75$) over variable duration $\tau$ while maintaining contact with an on-chip bath at temperature $T$. The intuitive hope is that slower driving ($\tau \gg \Gamma^{-1}$) lowers excess dissipation $x_{\mathrm{excess}} \equiv (\langle Q\rangle - Q_{\min})/\EL$ so that the total normalized dissipation $\langle Q\rangle/\EL = Q_{\min}/\EL + x_{\mathrm{excess}}$ falls below $\eta_{\mathrm{gate}}$, producing an ``opposite-slope'' visibility recovery compared to fast driving. We now prove two exact theorems showing that finite-temperature Markovian quantum thermodynamics closes this loophole from both sides.
+
+\subsection{Fisher--Rao Isothermal Coherence Bound}
+
+Consider any two-level ancilla $M$ with commuting diagonal driving Hamiltonian $\hat{H}_M(t) = \varepsilon(t)|1\rangle\langle 1|_M$ coupled to a thermal bath at inverse temperature $\beta = (\kB T)^{-1}$ governed by a time-dependent secular Markovian Davies master equation~\cite{davies1974} with detailed-balance rates $\gamma_\downarrow(t)/\gamma_\uparrow(t) = e^{\beta\varepsilon(t)}$, total relaxation rate $\Gamma(t) = \gamma_\downarrow(t) + \gamma_\uparrow(t) > 0$, instantaneous equilibrium occupation $p_{\mathrm{eq}}(t) = (1 + e^{-\beta\varepsilon(t)})^{-1}$, and optional pure dephasing rate $\gamma_\phi(t) \ge 0$. The ground-state population $p_0(t)$ and off-diagonal coherence transfer factor $\lambda(t)$ defined by $\mathcal{E}_M(|0_M\rangle\langle 1_M|) = \lambda(t)|0_M\rangle\langle 1_M|$ (which equally governs the entangled $S$--$M$ coherence block $\langle 0_S 0_M|\hat{\rho}_{SM}(t)|1_S 1_M\rangle$) obey
+\begin{align}
+  \dot{p}_0(t) &= \Gamma(t)\big[p_{\mathrm{eq}}(t) - p_0(t)\big], \label{eq:davies_pop}\\
+  \dot{\lambda}(t) &= \left[\frac{i\varepsilon(t)}{\hbar} - \frac{\Gamma(t)}{2} - \gamma_\phi(t)\right]\lambda(t), \label{eq:davies_coh}
+\end{align}
+with $\lambda(0) = 1$, while the dimensionless total entropy production $\Sigma_{\mathrm{tot}} = \beta\langle Q_{\mathrm{excess}}\rangle = (\ln 2)\,x_{\mathrm{excess}}$ is the integral of the non-negative instantaneous rate~\cite{seifert2012,esposito2009}
+\begin{equation}
+  \dot{\Sigma}(t) = \dot{p}_0(t)\,\ln\!\left[\frac{p_{\mathrm{eq}}(t)\big(1-p_0(t)\big)}{p_0(t)\big(1-p_{\mathrm{eq}}(t)\big)}\right] \ge 0.
+  \label{eq:sigma_dot}
+\end{equation}
+
+\begin{theorem}[Fisher--Rao Isothermal Coherence Bound]
+\label{thm:fisher_rao}
+For any diagonal driving schedule $\varepsilon(t)$, any positive bath coupling $\Gamma(t)$, and any pure dephasing $\gamma_\phi(t) \ge 0$ taking $p_0(0) = \tfrac{1}{2}$ to $p_0(\tau) = F \in (\tfrac{1}{2}, 1)$ under Eqs.~\eqref{eq:davies_pop}--\eqref{eq:sigma_dot}, the standard-QM coherence factor $\VQM^{\mathrm{isotherm}}(\tau) \equiv |\lambda(\tau)|$ obeys the exact upper bound
+\begin{equation}
+  \VQM^{\mathrm{isotherm}}(\tau) \le \exp\!\left(-\frac{\mathcal{L}(F)^2}{2\ln 2 \cdot x_{\mathrm{excess}}}\right),
+  \label{eq:fr_bound}
+\end{equation}
+where $\mathcal{L}(F) = 2\arcsin\sqrt{F} - \frac{\pi}{2}$ is the exact Fisher--Rao thermodynamic length from $p_0 = \tfrac{1}{2}$ to $F$.
+\end{theorem}
+
+\begin{proof}
+Define the first hitting time $t^* \equiv \inf\{t \in [0,\tau] : p_0(t) = F\}$ and the last exit time $t_0 \equiv \sup\{t \in [0, t^*] : p_0(t) = \tfrac{1}{2}\}$. By continuity, $p_0(t) \in [\tfrac{1}{2}, F]$ on $[t_0, t^*]$. Let $I_+ \equiv \{t \in [t_0, t^*] : \dot{p}_0(t) > 0\}$. By Eq.~\eqref{eq:davies_pop}, every $t \in I_+$ satisfies $\tfrac{1}{2} \le p_0(t) < p_{\mathrm{eq}}(t) < 1$. Applying the Mean Value Theorem to $g(u) = \ln[u/(1-u)]$---whose derivative $g'(u) = [u(1-u)]^{-1}$ is strictly increasing on $[\tfrac{1}{2}, 1)$---yields $\xi(t) \in (p_0(t), p_{\mathrm{eq}}(t))$ such that
+\begin{align}
+  \ln\!\left[\frac{p_{\mathrm{eq}}(1-p_0)}{p_0(1-p_{\mathrm{eq}})}\right]
+  &= \frac{p_{\mathrm{eq}} - p_0}{\xi(1-\xi)} \nonumber\\
+  &\ge \frac{p_{\mathrm{eq}} - p_0}{p_0(1-p_0)}
+  = \frac{\dot{p}_0}{\Gamma\, p_0(1-p_0)}.
+\end{align}
+Multiplying by $\dot{p}_0(t) > 0$ gives $\dot{\Sigma}(t) \ge \dot{p}_0(t)^2 / [\Gamma(t)p_0(t)(1-p_0(t))]$ on $I_+$. Because $\Gamma(t) \ge 0$ and $\dot{\Sigma}(t) \ge 0$ everywhere on $[0,\tau]$, applying Cauchy--Schwarz over $I_+$ yields
+\begin{align}
+  \left(\int_0^\tau \Gamma(t)\,\dd t\right)\Sigma_{\mathrm{tot}}
+  &\ge \left(\int_{I_+} \Gamma\,\dd t\right)\!\left(\int_{I_+} \dot{\Sigma}\,\dd t\right) \nonumber\\
+  &\ge \left(\int_{I_+} \frac{\dot{p}_0\,\dd t}{\sqrt{p_0(1-p_0)}}\right)^2 \nonumber\\
+  &\ge \left(\int_{1/2}^{F} \frac{\dd p}{\sqrt{p(1-p)}}\right)^2 = \mathcal{L}(F)^2,
+\end{align}
+where the final inequality drops the non-positive contribution of $[t_0,t^*]\setminus I_+$ to $\int_{t_0}^{t^*} \frac{\dd}{\dd t}(2\arcsin\sqrt{p_0})\,\dd t = \mathcal{L}(F)$. Substituting $\Sigma_{\mathrm{tot}} = (\ln 2)\,x_{\mathrm{excess}}$ gives $\int_0^\tau \Gamma(t)\,\dd t \ge \mathcal{L}(F)^2 / [(\ln 2)x_{\mathrm{excess}}]$. Integrating Eq.~\eqref{eq:davies_coh} yields $\VQM^{\mathrm{isotherm}}(\tau) = \exp[-\int_0^\tau (\tfrac{1}{2}\Gamma + \gamma_\phi)\,\dd t] \le \exp[-\tfrac{1}{2}\int_0^\tau \Gamma\,\dd t]$, establishing Eq.~\eqref{eq:fr_bound}.
+\end{proof}
+
+For $F = 0.75$ ($p_{\mathrm{reset}} = 0.50$), $\mathcal{L}(0.75) = \pi/6 \approx 0.52360$ and $\mathcal{L}^2/(2\ln 2) = 0.19776 \approx 0.1978$. Theorem~\ref{thm:fisher_rao} reveals a devastating obstruction: \emph{any attempt to reduce excess dissipation $x_{\mathrm{excess}} \ll 1$ by slowing an isothermal reset already crushes standard-QM coherence exponentially toward zero!} For instance, at $x_{\mathrm{excess}} = 0.10$, standard QM forbids $\VQM^{\mathrm{isotherm}} > 0.138$; at $x_{\mathrm{excess}} = 0.05$, $\VQM^{\mathrm{isotherm}} \le 0.0192$. Table~\ref{tab:davies} and Fig.~\ref{fig:pillar3}(a) verify Eq.~\eqref{eq:fr_bound} directly against numerical integration of the exact driven finite-$T$ Davies master equation ($\Gamma(t) = \gamma_0$, linear gap ramp $\varepsilon(t) = \varepsilon_f t/\tau$ tuned so $p_0(\tau) = 0.75$ exactly). Splicing a $T=0$ amplitude-damping baseline ($\VQM = \sqrt{1-p_{\mathrm{reset}}} = 0.707$) onto a finite-$T$ Landauer sweep is therefore thermodynamically inconsistent: at $T=0$, $\EL = 0$ and the Landauer bound degenerates, whereas at finite $T$, detailed balance ties population compression directly to $\int \Gamma\,\dd t$. (In a classical spatial double-well bit of mesoscopic scale $m(\Delta x)^2 \sim 10^{-36}\text{ kg}\cdot\text{m}^2$---e.g., a $10\text{--}30\text{ nm}$ nanoparticle in the high-$T$ regime $\hbar\omega_0 \ll \kB T$ with damping time $\gamma^{-1} \sim 1\,\mu\text{s}$ at $50\text{ mK}$---Caldeira--Leggett decoherence $\Gamma_{\mathrm{dec}} = 2\gamma m\kB T(\Delta x)^2/\hbar^2 \sim 10^{14}\text{ s}^{-1}$ kills inter-well coherence in tens of femtoseconds.)
+
+\begin{table}[t]
+\centering
+\caption{Exact driven finite-$T$ Davies master equation ($F = 0.75$, $\mathcal{L} = \pi/6$, $Q_{\min} = [1 - H_2(0.75)]\EL = 0.1887\,\EL$) versus the analytic Fisher--Rao coherence bound of Eq.~\eqref{eq:fr_bound} (all 10 points plotted in Fig.~\ref{fig:pillar3}(a)).}
+\label{tab:davies}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\gamma_0\tau$ & $x_{\mathrm{tot}}$ & $x_{\mathrm{excess}}$ & $\VQM^{\mathrm{Davies}}$ & $\VQM^{\mathrm{FR\text{-}bound}}$ \\
+\midrule
+0.75 & 3.2433 & 3.0546 & 0.6873 & 0.9373 \\
+0.85 & 1.5041 & 1.3154 & 0.6538 & 0.8604 \\
+1.00 & 0.9895 & 0.8008 & 0.6065 & 0.7812 \\
+1.25 & 0.7076 & 0.5189 & 0.5353 & 0.6831 \\
+1.60 & 0.5456 & 0.3569 & 0.4493 & 0.5746 \\
+2.20 & 0.4232 & 0.2345 & 0.3329 & 0.4303 \\
+3.00 & 0.3495 & 0.1607 & 0.2231 & 0.2922 \\
+4.20 & 0.2975 & 0.1088 & 0.1225 & 0.1623 \\
+6.00 & 0.2617 & 0.0730 & 0.0498 & 0.0666 \\
+8.50 & 0.2387 & 0.0500 & 0.0143 & 0.0192 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{simulations/figures_barriers/bfig2_isothermal_and_bimodal.pdf}
+  \caption{\textbf{Pillar 3.}
+  \textbf{(a)} Exact Fisher--Rao isothermal coherence bound $\VQM^{\mathrm{isotherm}} \le \exp(-0.1978/x_{\mathrm{excess}})$ at $F = 0.75$ (solid blue, forbidden region shaded) compared with numerical integration of the exact driven finite-$T$ Davies master equation (10 red circles, Table~\ref{tab:davies}) and the invalid $T=0$ amplitude-damping baseline $\sqrt{1-p_{\mathrm{reset}}} = 0.707$ (dashed gray). Slowing the protocol to reach $x_{\mathrm{excess}} \ll 1$ already drives standard-QM coherence to zero.
+  \textbf{(b)} Fine-step discrete-time quantum-jump Monte Carlo ($30{,}000$ trajectories, $4000$ exact-transition steps, $\gamma_0\Delta t = 0.02$) of quasistatic partial erasure ($\gamma_0\tau = 80$, $F_{\mathrm{end}} = 0.7447$, $x_{\mathrm{excess}} = 0.0054$). While dimensionless entropy production $\Sigma/\ln 2$ (blue histogram) is narrow and obeys both the Jarzynski identity ($\langle e^{-\Sigma}\rangle = 0.9997$) and linear-response FDT ($\sigma_{\Sigma/\ln 2} = 0.119$ vs.\ FDT $0.125$), the normalized dissipated heat $Q/\EL$ (orange histogram) splits into two irreducible peaks at $-1$ (w.p.\ $0.25$) and $+\log_2(1.5) = +0.585$ (w.p.\ $0.75$) with $\sigma_x = 0.693$ (analytic quasistatic limit $\sigma_{x,\mathrm{qs}} = 0.686$, i.e., $\sigma_{Q,\mathrm{qs}} = 0.686\,\EL$).}
+  \label{fig:pillar3}
+\end{figure*}
+
+\subsection{Irreducible Bimodal Quasistatic Heat Variance}
+
+A second thermodynamic pitfall arises when modeling single-shot fluctuations of the bath heat $Q$ around $\langle Q\rangle$ via a naive linear-response fluctuation--dissipation relation $\sigma_Q^2 \stackrel{?}{=} 2\kB T \langle Q_{\mathrm{excess}}\rangle$, which would suggest that heat fluctuations vanish ($\sigma_Q \to 0$) in the quasistatic limit $x_{\mathrm{excess}} \to 0$.
+
+\begin{theorem}[Irreducible Bimodal Quasistatic Heat Variance]
+\label{thm:bimodal}
+For any isothermal partial erasure taking initial populations $P_0(0)=P_0(1)=\tfrac{1}{2}$ to final populations $P_f(0)=F$, $P_f(1)=1-F$ ($F \in (\tfrac{1}{2}, 1)$), the dimensionless trajectory entropy production $\Sigma = \beta Q + \Delta s_{\mathrm{sys}}$ satisfies $\langle e^{-\Sigma}\rangle = 1$~\cite{jarzynski1997,crooks1999,seifert2012} and concentrates around $0$ as $x_{\mathrm{excess}} \to 0$, whereas the physical bath heat $Q = \beta^{-1}(\Sigma - \Delta s_{\mathrm{sys}})$ converges in distribution to a two-point bimodal law:
+\begin{equation}
+  \frac{Q_{\mathrm{qs}}}{\EL} =
+  \begin{cases}
+    +\log_2(2F) & \text{with probability } F,\\
+    \log_2[2(1-F)] & \text{with probability } 1-F,
+  \end{cases}
+  \label{eq:bimodal}
+\end{equation}
+with mean $\langle Q_{\mathrm{qs}}\rangle/\EL = 1 - H_2(F)$ and strictly non-zero irreducible standard deviation
+\begin{equation}
+  \sigma_{x,\mathrm{qs}}(F) = \sqrt{F(1-F)}\,\log_2\!\left(\frac{F}{1-F}\right).
+  \label{eq:sigma_qs}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Along a quantum-jump trajectory starting in eigenstate $m_0$ and ending in $m_f$, the stochastic system entropy change is $\Delta s_{\mathrm{sys}} = -\ln P_f(m_f) + \ln P_0(m_0) = \ln[1/(2 P_f(m_f))]$~\cite{seifert2012}. Because $f(x) \equiv e^{-x} - 1 + x \ge 0$ for all $x \in \mathbb{R}$ with $f(x)=0$ iff $x=0$, $\langle e^{-\Sigma}\rangle = 1$ implies $\mathbb{E}[f(\Sigma)] = \langle \Sigma\rangle \to 0$ as $x_{\mathrm{excess}} \to 0$; by Markov's inequality, $\Sigma \to 0$ in probability, so $\beta Q_{\mathrm{qs}} = -\Delta s_{\mathrm{sys}} = \ln[2 P_f(m_f)]$. Dividing by $\ln 2$ yields Eq.~\eqref{eq:bimodal}, whose variance for a Bernoulli variable with step $\Delta = \log_2(2F) - \log_2[2(1-F)] = \log_2[F/(1-F)]$ is $F(1-F)\Delta^2$, giving Eq.~\eqref{eq:sigma_qs}.
+\end{proof}
+
+At $F = 0.75$, $Q_{\mathrm{qs}}/\EL$ takes values $+0.5850$ (probability $0.75$) and $-1.0000$ (probability $0.25$), yielding $\sigma_{x,\mathrm{qs}}(0.75) = \frac{\sqrt{3}}{4}\log_2 3 = 0.6863$ (i.e., $\sigma_{Q,\mathrm{qs}} = 0.6863\,\EL$) even at $x_{\mathrm{excess}} = 0$. Figure~\ref{fig:pillar3}(b) confirms Theorem~\ref{thm:bimodal} via $30{,}000$ fine-step discrete-time quantum-jump Monte Carlo trajectories ($4000$ exact two-state exponential transition steps, $\gamma_0\Delta t = 0.02$, $\gamma_0\tau = 80$, $F_{\mathrm{end}} = 0.7447$, $x_{\mathrm{excess}} = 0.0054$): $\langle e^{-\Sigma}\rangle = 0.9997$ and $\sigma_{\Sigma/\ln 2} = 0.1192$ closely match the linear-response FDT prediction $\sqrt{(2/\ln 2)x_{\mathrm{excess}}} = 0.1248$, yet the physical heat width stays pinned at $\sigma_{Q/\EL} = 0.6934$, nearly $6\times$ larger than the naive FDT estimate. Crucially, $\sigma_{x,\mathrm{qs}}(F) \to 0$ \emph{only} in the full-erasure limit $F \to 1$, where standard-QM coherence vanishes identically anyway ($\VQM = 0$).
+
+\subsection{Two-Level Quantum Mpemba Obstruction}
+
+\begin{proposition}[$SU(2)$-Invariance Obstruction to Mpemba Control]
+\label{prop:mpemba}
+When $S$ and a two-level ancilla $M$ are prepared in a maximally entangled Bell state $|\Psi_{SM}\rangle = \tfrac{1}{\sqrt{2}}(|0_S 0_M\rangle + |1_S 1_M\rangle)$, the reduced ancilla state is $\hat{\rho}_M(0) = \tfrac{1}{2}\hat{I}_2$. Because $\hat{U}_M \hat{\rho}_M(0) \hat{U}_M^\dagger = \tfrac{1}{2}\hat{I}_2$ for every $\hat{U}_M \in SU(2)$, no local unitary pre-rotation on $M$ can eliminate the slowest Liouvillian decay mode ($c_1 = 0$) to induce a Quantum Mpemba speedup without enlarging the ancilla dimension to $d_M \ge 3$~\cite{chattopadhyay2026}.
+\end{proposition}
+
+% =============================================================================
+\section{Pillar 4: Published Empirical Exclusions and Cryogenic Constraints}
+\label{sec:pillar4}
+% =============================================================================
+
+Beyond internal causal and thermodynamic obstructions, published superconducting and interferometric experiments strongly constrain the $(\eta_{\mathrm{gate}}, \gamma_{\max}, \tau_{\mathrm{reg}})$ parameter space of Landauer-gated collapse models (Table~\ref{tab:exclusions} and Fig.~\ref{fig:pillar4}).
+
+\begin{table}[t]
+\centering
+\caption{Published empirical exclusions on Landauer-gated collapse parameters in the latched-register regime ($\tau_{\mathrm{reg}} \gtrsim \Gamma_{\mathrm{loss}}^{-1}$). Bosonic QEC values list $Q/\EL$ at $T_{\mathrm{MXC}}=20\text{ mK}$ (and conservative $T_{\mathrm{eff}}=50\text{ mK}$).}
+\label{tab:exclusions}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Platform & $Q/\EL$ ($20$/$50\text{ mK}$) & Excluded $\gamma_{\max}$ & Targeted class \\
+\midrule
+Macro.\ def.~\cite{bassi2013} & $\gg 10^6$ & $< 10^2\text{ s}^{-1}$ & Non-extensive \\
+Sivak~\cite{sivak2023} & $15.5$ ($6.2$) & $\ge 5.5\times 10^2\text{ s}^{-1}$ & Code-basis QEC \\
+Ni~\cite{ni2023} & $22.6$ ($9.0$) & $\ge 1.2\times 10^3\text{ s}^{-1}$ & Code-basis QEC \\
+Ofek~\cite{ofek2016} & $28.8$ ($11.5$) & $\ge 3.1\times 10^3\text{ s}^{-1}$ & Code-basis QEC \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Bosonic Quantum Error Correction Photon-Jump Survival}
+
+Following open-loop quantum non-demolition (QND) parity tracking of single-photon jumps~\cite{sun2014}, break-even superconducting bosonic QEC experiments~\cite{ofek2016,ni2023,sivak2023} encode logical superpositions in high-$Q$ microwave storage cavities inside $T_{\mathrm{MXC}} \approx 20\text{ mK}$ dilution refrigerators ($\EL/h = (\kB T_{\mathrm{MXC}}\ln 2)/h = 0.289\text{ GHz}$). Specifically, Ofek \textit{et al.}~\cite{ofek2016} operate an $8.31\text{ GHz}$ cat-code storage cavity ($T_1 = 250\,\mu\text{s}$, logical lifetime $T_L = 0.32\text{ ms}$), Ni \textit{et al.}~\cite{ni2023} operate a $6.532\text{ GHz}$ binomial-code storage cavity (bare $T_1 = 0.58\text{ ms}$, achieving 2-layer QEC logical lifetime $T_L = 0.81\text{ ms}$, or $0.76\text{ ms}$ for 1-layer QEC), and Sivak \textit{et al.}~\cite{sivak2023} operate a $4.479\text{ GHz}$ GKP storage cavity ($\kappa^{-1} = 606\,\mu\text{s}$, $\bar{n} \approx 3.7\text{--}5$, logical lifetime $T_L = 1.82\text{ ms}$). Every single-photon loss event into the $20\text{ mK}$ bath irreversibly dissipates
+\begin{equation}
+  \frac{Q_{\mathrm{photon}}}{\EL} = \frac{h\nu}{\kB T \ln 2} \approx 15.5\text{--}28.8
+  \quad (\text{at } T_{\mathrm{MXC}} = 20\text{ mK}),
+  \label{eq:qec_photon}
+\end{equation}
+and even under a conservative elevated effective bath temperature $T_{\mathrm{eff}} = 50\text{ mK}$ ($\EL/h = 0.722\text{ GHz}$, accounting for surface-oxide two-level-system heating), each lost photon still deposits $6.2\text{--}11.5\,\EL$---more than $3\times$ above the Landauer--Reeb--Wolf band $\eta_{\mathrm{gate}} \in [1, 2]$.
+
+Crucially, incorporating the finite register-forgetting timescale $\tau_{\mathrm{reg}}$ of Remark~\ref{rem:reset} reveals the exact open-system survival condition. Photon jumps occur at Poisson rate $\Gamma_{\mathrm{loss}} = \kappa\bar{n}$ ($\approx 6\text{--}8\times 10^3\text{ s}^{-1}$, mean inter-jump interval $\sim 125\text{--}165\,\mu\text{s}$ in Sivak~\cite{sivak2023}). Each jump turns the gate ON for duration $\sim \tau_{\mathrm{reg}}$, collapsing the logical state with probability $1 - e^{-\gamma_{\max}\tau_{\mathrm{reg}}}$ and inducing an effective logical decoherence rate
+\begin{equation}
+  \Gamma_{\mathrm{eff}} = \Gamma_{\mathrm{loss}}\big(1 - e^{-\gamma_{\max}\tau_{\mathrm{reg}}}\big),
+  \label{eq:tau_reg_duty}
+\end{equation}
+when $\tau_{\mathrm{reg}} \ll \Gamma_{\mathrm{loss}}^{-1}$, or continuous decay at rate $\gamma_{\max}$ once $\tau_{\mathrm{reg}} \gtrsim \Gamma_{\mathrm{loss}}^{-1}$ (the \emph{latched-register regime}). Surviving logical lifetime $T_L$ therefore strictly excludes the fast-collapse regime $\gamma_{\max}\tau_{\mathrm{reg}} \gtrsim 1$ (which would cap $T_L \le \Gamma_{\mathrm{loss}}^{-1} \approx 0.15\text{ ms} \ll 1.82\text{ ms}$) and bounds
+\begin{equation}
+  \gamma_{\max}\,\min\!\big(1,\,\Gamma_{\mathrm{loss}}\tau_{\mathrm{reg}}\big) \lesssim T_L^{-1}.
+  \label{eq:qec_bound}
+\end{equation}
+In the latched-register regime ($\tau_{\mathrm{reg}} \gtrsim 150\,\mu\text{s}$), Sivak~\cite{sivak2023} directly excludes $\gamma_{\max} \ge T_L^{-1} = 5.5\times 10^2\text{ s}^{-1}$ across $\eta_{\mathrm{gate}} \le 15.5$ ($\le 6.2$ at $T_{\mathrm{eff}} = 50\text{ mK}$). Three scope caveats are essential: (1) if $\tau_{\mathrm{reg}} \ll 150\,\mu\text{s}$, Eq.~\eqref{eq:qec_bound} relaxes by $(\Gamma_{\mathrm{loss}}\tau_{\mathrm{reg}})^{-1}$; (2) by the Knill--Laflamme condition, the bound specifically targets gates whose cavity projector $\hat{\Pi}_j^{(M)}$ localizes the \emph{logical code basis} (e.g., Fock-number or quadrature states), whereas a gate projecting strictly onto the QEC error-syndrome/parity subspace is corrected by QEC (similarly, repeated transmon ancilla resets dissipating $\gg 10^2\,\EL$ survive Pillar~1's ancilla-only gate because QND syndrome extraction disentangles the ancilla prior to reset); and (3) the macroscopic definiteness lower bound $\gamma_{\max} \ge 10^2\text{ s}^{-1}$ ($\tau_{\mathrm{loc}} \le 10\text{ ms}$~\cite{bassi2013})---which pinches the latched-register sliver down to $10^2 \le \gamma_{\max} \le 5.5\times 10^2\text{ s}^{-1}$ in Fig.~\ref{fig:pillar4}---applies specifically to \emph{non-extensive} (constant-ceiling) single-rate models of Eq.~\eqref{eq:gate_step}, whereas extensive multi-mode rate amplification ($\Gamma_{\mathrm{macro}} = N\gamma_{\max}$) lowers the per-mode floor to $10^2/N\text{ s}^{-1}$.
+
+\subsection{Hot-Molecule Interferometry and Cryogenic Hardware Constraints}
+
+By contrast, hot-$C_{70}$ Talbot--Lau interferometry~\cite{hackermuller2004} (total flight time $\sim 4\text{ ms}$ across $76\text{ cm}$) does \emph{not} furnish a clean latched-register bound in the low-heating regime ($T_m \sim 1000\text{--}1500\text{ K}$): as established in the companion theory analysis~\cite{hornberger2005}, $C_{70}$'s $1.6\text{ eV}$ HOMO--LUMO gap and weak vibrational IR transition matrix elements restrict pure mid-IR emission to $\bar{N}_{\mathrm{IR}} \ll 1$ photons per $4\text{ ms}$ flight, while above $2000\text{ K}$ visible electronic thermal photons already decohere the fringes within standard QM. Break-even bosonic QEC therefore provides the decisive empirical upper bound.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{simulations/figures_barriers/bfig3_empirical_exclusions.pdf}
+  \caption{\textbf{Pillar 4:} Empirical exclusion map in the $(\eta_{\mathrm{gate}}, \gamma_{\max})$ plane in the latched-register regime ($\tau_{\mathrm{reg}} \gtrsim \Gamma_{\mathrm{loss}}^{-1}$, i.e., $\gtrsim 150\,\mu\text{s}$ for Sivak/Ofek and $\gtrsim 290\,\mu\text{s}$ for Ni). Break-even bosonic QEC photon-jump survival (Sivak~2023~\cite{sivak2023}, solid red, $T_L=1.82\text{ ms}$, $15.5\,\EL$ at $20\text{ mK}$ and $6.2\,\EL$ conservative $T_{\mathrm{eff}}=50\text{ mK}$ dotted vertical cutoff; Ni~2023~\cite{ni2023}, dash-dotted coral, 2-layer $T_L=0.81\text{ ms}$, $22.6\,\EL$; Ofek~2016~\cite{ofek2016}, dashed dark red, $T_L=0.32\text{ ms}$, $28.8\,\EL$) excludes code-basis-localizing mode-agnostic gates down to $\gamma_{\max} \ge 5.5\times 10^2\text{ s}^{-1}$. Also shown: the Landauer--Reeb--Wolf band $\eta_{\mathrm{gate}} \in [1,2]$ (orange) and the non-extensive macroscopic definiteness floor ($\gamma_{\max} \ge 10^2\text{ s}^{-1}$, gray).}
+  \label{fig:pillar4}
+\end{figure}
+
+Finally, two practical cryogenic constraints foreclose naive experimental shortcuts around Pillars~1--3: (i) Routing readout signals from a $20\text{ mK}$ qubit to a $40\text{ K}$ load not only violates Pillar~1 if gated on $S$ (and requires transitioning from NbTi coax, $T_c \approx 9.2\text{ K}$, to lossy CuNi/stainless steel above $4\text{ K}$), but floods the mixing-chamber stage with $\sim 140$ thermal blackbody photons per mode if coupled without cryogenic isolation. (ii) Operating coherent $5\text{--}7\text{ GHz}$ superconducting transmon or fluxonium ancillas at $T = 4.2\text{ K}$ to boost $\EL$ is blocked first by \emph{thermal saturation} ($\kB T/h = 87.5\text{ GHz} \gg \nu \implies \bar{n}_{\mathrm{th}} \approx 12\text{--}17$, washing out the two-level manifold) alongside catastrophic quasiparticle generation (aluminum is normal above $T_c \approx 1.2\text{ K}$); recent Landauer-limit erasure at $4.2\text{ K}$~\cite{fridman2026} operates in a classical superconducting flux-vortex memory bit rather than a coherent quantum superposition.
+
+% =============================================================================
+\section{Necessary Conditions for Any Surviving Model}
+\label{sec:roadmap}
+% =============================================================================
+
+Our four barriers do not prove that thermodynamic objective collapse is logically impossible; rather, they sharply define the remaining mathematical and experimental corridor in which a viable theory can live. Any future Landauer-gated collapse proposal must simultaneously satisfy four necessary conditions:
+
+\begin{enumerate}
+  \item \emph{Strict Locality and Register Reset (Pillar~1):} Localization operators must act exclusively on the local dissipating ancilla/apparatus subsystem ($\hat{I}_A \otimes \hat{I}_S \otimes \hat{\Pi}_j^{(M)} \otimes |k\rangle\langle k|_E$) with an explicit finite forgetting timescale $\tau_{\mathrm{reg}}$ preventing ambient phonon lock-in.
+  \item \emph{Escape from Isothermal Markovian Compression (Pillars~2--3):} Because coherent bosonic readout hits the $r$-pinch (Pillar~2) and finite-$T$ Markovian isothermal two-level erasure hits the Fisher--Rao coherence wall $\VQM^{\mathrm{isotherm}} \le \exp[-\mathcal{L}^2/(2\ln 2\cdot x_{\mathrm{excess}})]$ (Theorem~\ref{thm:fisher_rao}), a testable protocol must either use non-Markovian/non-isothermal dynamics, enlarge the ancilla ($d_M \ge 3$~\cite{chattopadhyay2026,mishra2026}), or operate at \emph{fixed} duration $\tau_{\mathrm{erase}}$ while sweeping the temperature $T_E$ of an engineered narrowband hot-photon bath (decoupled from the qubit substrate to avoid bulk quasiparticle/TLS shifts) with primary thermometry and benchmarking strictly against the exact finite-$T$ Davies/Redfield $\VQM^{\mathrm{exact}}(T_E)$ baseline.
+  \item \emph{Exact Trajectory Heat Statistics without Nonlinear Signaling (Pillar~3):} Single-shot threshold activation must convolve the gate with the exact trajectory heat distribution $P(Q)$---retaining the irreducible bimodal quasistatic standard deviation $\sigma_{x,\mathrm{qs}}(F)$ of Theorem~\ref{thm:bimodal}---rather than substituting Gaussian FDT widths valid only for $\Sigma$. Crucially, one \emph{cannot} evade Theorem~\ref{thm:bimodal} by gating directly on $\Sigma = \beta Q + \Delta s_{\mathrm{sys}}$: because $\Delta s_{\mathrm{sys}} = -\ln P_f(m_f) + \ln P_0(m_0)$ depends nonlinearly on the quantum state $\hat{\rho}$, inserting $\Sigma$ into a collapse rate breaks linear CPTP evolution and re-triggers Gisin's superluminal signaling theorem~\cite{gisin1989,gisin1990}.
+  \item \emph{Consistency with Bosonic QEC (Pillar~4):} To survive break-even bosonic QEC~\cite{ofek2016,ni2023,sivak2023} within the Landauer--Reeb--Wolf threshold band $\eta_{\mathrm{gate}} \sim \mathcal{O}(1)$, a Landauer-gated model must occupy one of four explicit escape hatches: (a) fine-tuning a latched non-extensive rate into $10^2 \le \gamma_{\max} \le 5.5\times 10^2\text{ s}^{-1}$; (b) employing an ultrashort register-forgetting time $\tau_{\mathrm{reg}} \ll (\kappa\bar{n})^{-1} \sim 150\,\mu\text{s}$; (c) adopting extensive multi-mode rate amplification ($\Gamma_{\mathrm{macro}} = N\gamma_{\max}$); or (d) supplying a strictly \emph{linear} microscopic selection rule (such as a Knill--Laflamme-compatible syndrome basis or a linear multi-copy/GKSL realization of branch-distinguishing redundancy~\cite{churilov2026,chung2026,tank2025}, carefully avoiding nonlinear mutual-information functionals $I(S:E)$ that violate Refs.~\cite{gisin1989,gisin1990}).
+\end{enumerate}
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =============================================================================
+
+Linking wavefunction collapse to the Landauer dissipation scale $\EL = \kB T \ln 2$ is an attractive physical hypothesis, but subjecting it to exact open-quantum-system and stochastic-thermodynamics analysis reveals four interlocking barriers: remote-bath $E \to S$ signaling (Theorem~\ref{thm:nogo}), the few-photon visibility--fluctuation pinch (Section~\ref{sec:pillar2}), the exact Fisher--Rao isothermal coherence bound and irreducible bimodal quasistatic heat variance (Theorems~\ref{thm:fisher_rao}--\ref{thm:bimodal}), and break-even bosonic QEC photon-jump survival parameterized by $\tau_{\mathrm{reg}}$ (Section~\ref{sec:pillar4}). Together, these results rule out naive remote-load, few-photon, and isothermal partial-erasure Landauer collapse models and establish quantitative benchmarks that any future thermodynamic collapse theory must clear.
+
+\paragraph{Code and Data Availability.} All numerical verifications (four-party $K=64$, $\gamma_{\max}=15.0$ GKSL RK4 causality tests, three-party $N_p=N_e=18$ bosonic parity unmasking, Table~\ref{tab:davies} exact driven Davies integration, $30{,}000$-trajectory fine-step quantum-jump Monte Carlo, and Figs.~\ref{fig:pillar12}--\ref{fig:pillar4}) are reproduced by the standalone, OS-independent PEP~723 script \texttt{simulate\_landauer\_barriers\_v1.0.py} (dependencies: \texttt{numpy}, \texttt{matplotlib}).
+
+\paragraph{Acknowledgments.} The author thanks Maxim~V.~Churilov for stimulating correspondence on Gibbs bath bookkeeping, outgoing-field calibration, and single-photon shot-by-shot fluctuations that directly catalyzed the investigation of Pillars~1 and~2.
+
+{\small
+\begin{thebibliography}{30}
+\setlength{\itemsep}{1.6pt}
+\setlength{\parskip}{0pt}
+\bibitem{grw1986} G. C. Ghirardi, A. Rimini, and T. Weber, ``Unified dynamics for microscopic and macroscopic systems,'' \textit{Phys. Rev. D} \textbf{34}, 470--491 (1986).
+\bibitem{bassi2013} A. Bassi, K. Lochan, S. Satin, T. P. Singh, and H. Ulbricht, ``Models of wave-function collapse, underlying theories, and experimental tests,'' \textit{Rev. Mod. Phys.} \textbf{85}, 471--527 (2013).
+\bibitem{landauer1961} R. Landauer, ``Irreversibility and heat generation in the computing process,'' \textit{IBM J. Res. Dev.} \textbf{5}, 183--191 (1961).
+\bibitem{reeb2014} D. Reeb and M. M. Wolf, ``An improved Landauer principle with finite-size corrections,'' \textit{New J. Phys.} \textbf{16}, 103011 (2014).
+\bibitem{melo2026} P. B. Melo, P. V. Paraguass\'u, S. Artini, G. Lo Monaco, S. Donadi, and M. Paternostro, ``Non-equilibrium thermodynamics of collapse models in the strongly non-Gaussian regime,'' \textit{New J. Phys.} (2026), doi:10.1088/1367-2630/aec500 (arXiv:2606.06259).
+\bibitem{churilov2026} M. V. Churilov, ``The locality gap: a thermodynamic law for objective facts,'' arXiv:2608.05753 (2026).
+\bibitem{chung2026} W. Chung, ``The thermodynamic budget of objectivity,'' arXiv:2611.34909 (2026).
+\bibitem{cheung2026zenodo} K. K. F. Cheung, ``Beyond wavefunction collapse: a timeless phase-boundary model with a Landauer thermodynamic gate,'' Zenodo Preprint (2026), doi:10.5281/zenodo.24745133.
+\bibitem{lindblad1976} G. Lindblad, ``On the generators of quantum dynamical semigroups,'' \textit{Commun. Math. Phys.} \textbf{48}, 119--130 (1976).
+\bibitem{gorini1976} V. Gorini, A. Kossakowski, and E. C. G. Sudarshan, ``Completely positive dynamical semigroups of $N$-level systems,'' \textit{J. Math. Phys.} \textbf{17}, 821--825 (1976).
+\bibitem{gisin1989} N. Gisin, ``Stochastic quantum dynamics and relativity,'' \textit{Helv. Phys. Acta} \textbf{62}, 363--371 (1989).
+\bibitem{gisin1990} N. Gisin, ``Weinberg's non-linear quantum mechanics and supraluminal communications,'' \textit{Phys. Lett. A} \textbf{143}, 1--2 (1990).
+\bibitem{jarzynski1997} C. Jarzynski, ``Nonequilibrium equality for free energy differences,'' \textit{Phys. Rev. Lett.} \textbf{78}, 2690--2693 (1997).
+\bibitem{crooks1999} G. E. Crooks, ``Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences,'' \textit{Phys. Rev. E} \textbf{60}, 2721--2726 (1999).
+\bibitem{seifert2012} U. Seifert, ``Stochastic thermodynamics, fluctuation theorems and molecular machines,'' \textit{Rep. Prog. Phys.} \textbf{75}, 126001 (2012).
+\bibitem{esposito2009} M. Esposito, U. Harbola, and S. Mukamel, ``Nonequilibrium fluctuations, fluctuation theorems, and counting statistics in quantum systems,'' \textit{Rev. Mod. Phys.} \textbf{81}, 1665--1702 (2009).
+\bibitem{brune1996} M. Brune \textit{et al.}, ``Observing the progressive decoherence of the `meter' in a quantum measurement,'' \textit{Phys. Rev. Lett.} \textbf{77}, 4887--4890 (1996).
+\bibitem{vlastakis2013} B. Vlastakis \textit{et al.}, ``Deterministically encoding quantum information using 100-photon Schr\"odinger cat states,'' \textit{Science} \textbf{342}, 607--610 (2013).
+\bibitem{hackermuller2004} L. Hackerm\"uller, K. Hornberger, B. Brezger, A. Zeilinger, and M. Arndt, ``Decoherence of matter waves by thermal emission of radiation,'' \textit{Nature} \textbf{427}, 711--714 (2004).
+\bibitem{hornberger2005} K. Hornberger, L. Hackerm\"uller, and M. Arndt, ``Influence of molecular temperature on the coherence of fullerenes in a near-field interferometer,'' \textit{Phys. Rev. A} \textbf{71}, 023601 (2005).
+\bibitem{sun2014} L. Sun \textit{et al.}, ``Tracking photon jumps with repeated quantum non-demolition parity measurements,'' \textit{Nature} \textbf{511}, 444--448 (2014).
+\bibitem{ofek2016} N. Ofek \textit{et al.}, ``Extending the lifetime of a quantum bit with error correction in superconducting circuits,'' \textit{Nature} \textbf{536}, 441--445 (2016).
+\bibitem{ni2023} Z. Ni \textit{et al.}, ``Beating the break-even point with a discrete-variable-encoded logical qubit,'' \textit{Nature} \textbf{616}, 56--60 (2023).
+\bibitem{sivak2023} V. V. Sivak \textit{et al.}, ``Real-time quantum error correction beyond break-even,'' \textit{Nature} \textbf{616}, 50--55 (2023).
+\bibitem{davies1974} E. B. Davies, ``Markovian master equations,'' \textit{Commun. Math. Phys.} \textbf{39}, 91--110 (1974).
+\bibitem{plenio1998} M. B. Plenio and P. L. Knight, ``The quantum-jump approach to dissipative dynamics in quantum optics,'' \textit{Rev. Mod. Phys.} \textbf{70}, 101--144 (1998).
+\bibitem{chattopadhyay2026} P. Chattopadhyay, ``Quantum Mpemba speedups in the thermodynamics of Landauer erasure,'' arXiv:2608.16254 (2026).
+\bibitem{fridman2026} N. Fridman \textit{et al.}, ``Approaching Landauer's limit in a single superconducting vortex memory bit,'' \textit{Nat. Commun.} \textbf{17}(1), 11101 (2026), doi:10.1038/s41467-026-77988-x (arXiv:2610.37753).
+\bibitem{mishra2026} A. Mishra and A. Senthilkumar, ``Finite-resource cooling of qudits beyond thermodynamic length,'' arXiv:2610.40709 (2026).
+\bibitem{tank2025} A. B. Tank, ``Functional information in quantum Darwinism: an operational measure of objectivity,'' arXiv:2509.17775 (2025).
+\end{thebibliography}
+}
+
+\end{document}

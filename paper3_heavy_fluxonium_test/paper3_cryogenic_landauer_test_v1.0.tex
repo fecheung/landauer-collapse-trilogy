@@ -1,0 +1,359 @@
+\documentclass[twocolumn,10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{bm}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\geometry{
+  top=18mm,
+  bottom=19mm,
+  left=15mm,
+  right=15mm,
+  columnsep=6.5mm
+}
+
+\raggedbottom
+
+% Compact, clean captions without external caption.sty (TinyTeX-1 compatible)
+\makeatletter
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\footnotesize\textbf{#1:} #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    {\footnotesize\textbf{#1:} #2\par}
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+\makeatother
+
+% Compact section headings with raggedright to prevent stretched uppercase spacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -0.6ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}%
+  {\raggedright\normalfont\normalsize\bfseries\MakeUppercase}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}%
+  {\raggedright\normalfont\small\bfseries}}
+\makeatother
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\EL}{E_{\mathrm{L}}}
+\newcommand{\VQM}{\mathcal{V}_{\mathrm{QM}}}
+\newcommand{\VLan}{\mathcal{V}_{\mathrm{Lan}}}
+
+\title{\vspace{-1.0cm}\Large\bfseries Minimal Circuit-QED Test of Landauer-Gated\\Wavefunction Collapse Using Heavy Fluxonium}
+
+\author{\normalsize Kam Kwong Felix Cheung\\[2pt]
+\footnotesize\textit{Independent Researcher, Sydney, Australia}}
+
+\date{\footnotesize\today}
+
+\begin{document}
+
+\twocolumn[{
+\begin{@twocolumnfalse}
+\maketitle
+\vspace{-0.5cm}
+\begin{abstract}
+\noindent
+Previous work established four structural, thermodynamic, and empirical barriers tightly constraining Landauer-gated wavefunction collapse models ($E_{\mathrm{gate}} = \eta_{\mathrm{gate}}\kB T \ln 2$) [Cheung, Zenodo 24831023 (2026)] while proving that all falsifiable deviations from standard quantum theory reside strictly in the irreversible instrument sector [Cheung, Zenodo 24889925 (2026)]. Here we construct and analyze the minimal circuit-QED experiment capable of probing the surviving corridor without violating relativistic no-signaling, isothermal Fisher--Rao coherence walls, or break-even bosonic quantum error correction (QEC) bounds.
+First, we prove a \emph{Rank-1 Jump Occlusion Theorem}: in any causal ancilla-only realization where dissipation acts through a rank-1 jump $\hat{J}_- = |\phi_g\rangle\langle \phi_e|$ ($\langle\phi_g|\phi_e\rangle = 0$) with $|\phi_g\rangle$ inside one branch projector, undriven dynamics ($\Omega = 0$) enforces $\Delta\mathcal{V}_{ASM} \equiv 0$ identically (verified to $\le 1.55 \times 10^{-12}$), while even under coherent repumping ($\Omega \neq 0$) the emitted sector $k \ge 1$ is strictly $AS\mid M$ separable (partial-transpose negativity $= 0$); for $d_M = 3$, 2D-radiating $\oplus$ 1D-dark decompositions remain occluded even at $\Omega \neq 0$, establishing $d_M \ge 4$ as the minimal dimension for genuine branch-coherent cycling.
+Second, we show that a single heavy-fluxonium artificial atom biased at small flux offset $\delta\Phi_{\mathrm{ext}} = 250\,\mu\Phi_0$ past $\Phi_0/2$ locks $>99.996\%$ into localized persistent-current wells $\mathcal{H}_R = \mathrm{span}\{|g_R\rangle,|e_R\rangle\}$ and $\mathcal{H}_L = \mathrm{span}\{|g_L\rangle,|e_L\rangle\}$: in the canonical local-well phase gauge ($|e'_L\rangle = -|e_L\rangle$), capacitive drive and decay share identical dipole sign and magnitude ($1.06602$, asymmetry $1.65\times 10^{-6}$), while remaining immune to well-mixing under realistic $1\,\mu\Phi_0$ $1/f$ flux noise ($T_{2,b}^* = 29.1\,\mu\text{s}$ without mid-protocol echo, plasmon splitting $\delta\nu = 11.61\text{ kHz}$ at $\bar{\nu}_p = 4.0029\text{ GHz}$).
+Third, integrating the exact four-party GKSL master equation and two-branch Plenio--Knight quantum-jump trajectories ($g^{(2)}(0)=0$ single-emitter antibunching) across narrowband waveguide temperatures $T_E \in [60, 440]\text{ mK}$, we verify exact no-signaling ($\max|\Delta\hat{\rho}_{AS}| = 0$) and predict an \emph{upward} visibility kink across $T_{c,1} = 277.2\text{ mK}$ even at per-jump collapse probability $p_{\mathrm{coll}} = 0.050 < 0.0824$ (Sivak \textit{et al.} QEC ceiling): a $+0.484$ step under Class~I discrete resets, or a $+0.191$ warming climb ($\partial\VLan/\partial T_E > 0$) under Class~II continuous relaxation $q(t) = q_0 e^{-t/\tau_{\mathrm{reg}}}$.
+With ON/OFF Rabi controls ($\Delta\mathcal{V}_{\mathrm{diff}} = +0.181$) and linear $T_{c,2} = 350.8\text{ mK}$ scaling at $5.066\text{ GHz}$, a $4\times 10^4$-shot protocol reaches $5\sigma$ sensitivity down to $p_{\mathrm{coll}} \ge 0.32\%$ ($25.8\times$ below Sivak~2023) across $\eta_{\mathrm{gate}} \in [1,2]$.
+\vspace{0.35cm}
+\end{abstract}
+\end{@twocolumnfalse}
+}]
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+% =============================================================================
+
+Continuous spontaneous localization (CSL) and Ghirardi--Rimini--Weber (GRW) models resolve the quantum measurement problem by supplementing unitary dynamics with persistent stochastic localization~\cite{grw1986,bassi2013}, predicting spontaneous diffusion that faces mounting pressure from optomechanical and underground non-interferometric searches. A thermodynamically motivated alternative, explored in an open monograph~\cite{cheung2026monograph} alongside related entropy-gated objectivity proposals~\cite{churilov2026,melo2026,chung2026}, conjectures that objective collapse activates only once heat $Q$ dissipated into a thermal environment at temperature $T$ crosses the Landauer--Reeb--Wolf scale $E_{\mathrm{gate}} = \eta_{\mathrm{gate}}\EL(T)$ ($\EL \equiv \kB T\ln 2$, $\eta_{\mathrm{gate}} \in [1,2]$)~\cite{landauer1961,reeb2014}.
+
+Two companion foundational studies sharply separated this proposal into its kinematic and thermodynamic sectors~\cite{cheung2026barriers,cheung2026bulk}. Paper~2~\cite{cheung2026bulk} proved a \emph{Reversible Empirical Equivalence Theorem}: when all unitary, Page--Wootters, and local microcausal QFT structures are formulated consistently, no falsifiable deviation from standard QM or QFT can arise outside the irreversible instrument sector. Conversely, Paper~1~\cite{cheung2026barriers} established four barriers closing naive Landauer-gated collapse models:
+\begin{enumerate}
+  \item \emph{Causality (Pillar~1):} Lindblad jump operators~\cite{lindblad1976,gorini1976} acting on primary system $S$ conditioned on remote calorimeter bin $E$ violate no-signaling~\cite{gisin1989,gisin1990}; localization must act strictly on the dissipating ancilla manifold ($\hat{I}_{AS} \otimes \hat{\Pi}_j^{(M)} \otimes |k\rangle\langle k|_E$) with finite register-forgetting time $\tau_{\mathrm{reg}}$.
+  \item \emph{Few-Photon Pinch (Pillar~2):} Across $r \equiv h\nu/(\kB T\ln 2)$, coherent pointer interferometry faces Poisson shot washout at $r \ge 1$ and Boltzmann overlap extinction ($\le e^{-2/r}$) plus Bose--Einstein noise at $r \ll 1$.
+  \item \emph{Isothermal Thermo Wall (Pillar~3):} Slow isothermal partial erasure on a two-level ancilla hits an exact Fisher--Rao coherence bound ($\VQM^{\mathrm{isotherm}} \to 0$) and irreducible bimodal quasistatic heat variance, while $SU(2)$ invariance blocks two-level Mpemba control without $d_M \ge 3$~\cite{chattopadhyay2026,mishra2026}.
+  \item \emph{Bosonic QEC Exclusion (Pillar~4):} Break-even storage cavities~\cite{ofek2016,ni2023,sivak2023} survive single $4.5\text{--}8.3\text{ GHz}$ photon jumps depositing $15.5\text{--}28.8\,\EL$ at $20\text{ mK}$ ($6.2\text{--}11.5\,\EL$ at $T_{\mathrm{eff}} = 50\text{ mK}$). From Paper~1 Eq.~(18), $\Gamma_{\mathrm{eff}} = \Gamma_{\mathrm{loss}} p_{\mathrm{coll}} \le T_L^{-1}$ bounds the per-jump collapse probability of any ultrashort-reset ($\tau_{\mathrm{reg}} \ll \Gamma_{\mathrm{loss}}^{-1} \approx 150\,\mu\text{s}$) code-basis model against Sivak \textit{et al.}~\cite{sivak2023} ($T_L = 1.82\text{ ms}$) to
+  \begin{equation}
+    p_{\mathrm{coll}} \le (\Gamma_{\mathrm{loss}} T_L)^{-1} = 0.150 / 1.82 = 8.24\%,
+    \label{eq:sivak_ceil}
+  \end{equation}
+  (or $7.91\%$ upon substituting Paper~1's linearized Eq.~(19) ceiling back into $1 - e^{-\gamma_{\max}\tau_{\mathrm{reg}}}$), unless localization targets only Knill--Laflamme parity syndromes~\cite{knill1997}.
+\end{enumerate}
+
+Here we convert Paper~1's surviving corridor into a concrete circuit-QED experiment. Holding a heavy-fluxonium chip~\cite{manucharyan2009,earnest2018,lin2018,somoroff2023} at $20\text{ mK}$ and fixed protocol duration $\tau$, we sweep the temperature $T_E \in [60, 440]\text{ mK}$ of a Purcell-filtered narrowband waveguide across $r(T_c) = 1$ ($T_c = 277.2\text{ mK}$ at $\bar{\nu}_p = 4.0029\text{ GHz}$). After proving why $d_M \le 3$ ancillas suffer Rank-1 Jump Occlusion and why localized persistent-current wells at $\delta\Phi_{\mathrm{ext}} = 250\,\mu\Phi_0$ eliminate both $\Phi_0/2$ flux-noise fragility and $\pi$-phase-flip dephasing, we derive a background-free upward warming-kink test reaching $25.8\times$ below Sivak~2023.
+
+% =============================================================================
+\section{Rank-1 Jump Occlusion and Minimal Ancilla Dimension}
+\label{sec:rank1}
+% =============================================================================
+
+Consider the four-party bipartite entanglement circuit probing a causal ancilla-only gate: an isolated remote qubit $A$, a local qubit $S$, a radiating ancilla $M$ ($d_M = \dim\mathcal{H}_M$), and a narrowband waveguide calorimeter $E$. During $t \in [0,\tau]$, $A$ and $S$ remain decoupled ($\hat{H}_{AS} = \hat{H}_{SM} = 0$) while $M$ dissipates into $E$. Each Landauer Lindblad operator takes the causal form $\hat{L}_{\mathrm{gate},j,k} = \sqrt{\gamma_{\max}}\,\hat{I}_{AS} \otimes \hat{\Pi}_j^{(M)} \otimes |k\rangle\langle k|_E$, where orthogonal ancilla projectors $\hat{\Pi}_0^{(M)} + \hat{\Pi}_1^{(M)} = \hat{I}_M$ activate on threshold register bins $q_k \ge \eta_{\mathrm{gate}}\EL(T_E)$.
+
+\begin{theorem}[Rank-1 Jump Occlusion]
+\label{thm:rank1}
+Suppose $M$ couples to $E$ via a transition jump operator $\hat{J}_-$ whose image has rank~$1$, i.e., $\hat{J}_- = |\phi_g\rangle\langle \phi_e|$ with normalized orthogonal vectors $\langle\phi_g|\phi_e\rangle = 0$, and $|\phi_g\rangle$ lies inside a single branch projector ($\hat{\Pi}_0^{(M)}|\phi_g\rangle = |\phi_g\rangle$, $\hat{\Pi}_1^{(M)}|\phi_g\rangle = 0$). Then:
+\begin{enumerate}
+  \item \emph{For $d_M = 2$} ($\hat{\Pi}_0^{(M)} = |g\rangle\langle g|$, $\hat{\Pi}_1^{(M)} = |e\rangle\langle e|$): every dissipative jump entering the emitted sector ($k > 0$) projects the composite state onto a separable $AS \mid M$ product $|\phi_g\rangle\langle\phi_g|_M \otimes \hat{\sigma}_{AS}$ (partial-transpose negativity $\equiv 0$). When $\Omega = 0$ (no coherent repumping), $\mathcal{D}_{\mathrm{gate}}[\hat{\rho}_k] \equiv 0$ on $k > 0$ and $\mathcal{V}_{\mathrm{Lan}}(T_E) \equiv \mathcal{V}_{\mathrm{QM}}(T_E)$ identically ($\Delta\mathcal{V}_{ASM} \equiv 0$); even if coherent repumping $\Omega \neq 0$ subsequently drives single-qubit $|g\rangle\langle e|_M$ coherence inside $k > 0$, $AS \mid M$ entanglement stays strictly zero, so any residual $\Delta\mathcal{V}_{ASM}$ measures only local single-qubit $M$ dephasing ($\Delta\mathcal{V}_{AS} \equiv 0$, since all $M$-independent $AS$ observables remain untouched).
+  \item \emph{For $d_M = 3$}: no orthogonal partition $\mathcal{H}_M = \mathcal{H}_0 \oplus \mathcal{H}_1$ can sustain branch-preserving radiative transitions on both branches ($\dim\mathcal{H}_{0,g} + \dim\mathcal{H}_{0,e} + \dim\mathcal{H}_{1,g} + \dim\mathcal{H}_{1,e} \ge 4 > 3$). In a 2D-radiating $\oplus$ 1D-dark decomposition ($\mathcal{H}_0 = \mathrm{span}\{|g_0\rangle,|e_0\rangle\}$, $\mathcal{H}_1 = \mathrm{span}\{|d_1\rangle\}$), $\hat{J}_- = |g_0\rangle\langle e_0| \oplus 0$ satisfies $\mathcal{D}_{\mathrm{gate}}[\hat{\rho}_k] \equiv 0$ on $k > 0$ even when coherently driven ($\Omega \neq 0$ inside $\mathcal{H}_0$), yielding $\Delta\mathcal{V}_{ASM} \equiv 0$ identically; conversely, non-branch-preserving rank-2 cascades ($\hat{a}_3 = |0\rangle\langle 1| + \sqrt{2}|1\rangle\langle 2|$) or $\Lambda$-decays collapse branch coherence within standard QM in at most two jumps ($\mathrm{rank}(\hat{a}_3^2) = 1$).
+\end{enumerate}
+Thus $d_M = 4$ is the strict minimal dimension enabling continuous, branch-coherent multi-photon cycling ($\Delta\mathcal{V}_{ASM} > 0$).
+\end{theorem}
+
+\begin{proof}
+Write $\hat{\rho}(t) = \sum_k \hat{\rho}_k(t) \otimes |k\rangle\langle k|_E$. Any upward emission step $k-1 \to k$ triggered by $\hat{J}_- = |\phi_g\rangle\langle\phi_e|$ yields $\hat{J}_- \hat{\rho}_{k-1} \hat{J}_-^\dagger = |\phi_g\rangle\langle\phi_g|_M \otimes \hat{\sigma}_{AS}$ ($\hat{\sigma}_{AS} = \langle\phi_e|\hat{\rho}_{k-1}|\phi_e\rangle$). Because $\langle\phi_g|\phi_e\rangle = 0$, the no-jump commutator $-\frac{1}{2}\{\hat{J}_-^\dagger\hat{J}_-, \hat{\rho}_k\}$ introduces no $|g\rangle\langle e|$ off-diagonals; hence for $\Omega = 0$, $\hat{\rho}_k$ ($k > 0$) commutes with $\hat{\Pi}_{0,1}^{(M)}$ so $\mathcal{D}_{\mathrm{gate}}[\hat{\rho}_k] = \gamma_{\max}(\sum_\alpha\hat{\Pi}_\alpha^{(M)}\hat{\rho}_k\hat{\Pi}_\alpha^{(M)} - \hat{\rho}_k) \equiv 0$. When $\Omega \neq 0$ acts locally as $\hat{I}_{AS} \otimes \hat{H}_M$ on $k > 0$, local unitaries and local projections preserve the separable cone $AS \mid M$ ($\mathcal{N}_{AS|M}(\hat{\rho}_{k>0}) = 0$) while tracing out $M$ gives $\Delta\mathcal{V}_{AS} \equiv 0$. For $d_M = 3$, $\dim\mathcal{H}_0 + \dim\mathcal{H}_1 = 3$ leaves at most one branch of dimension $\ge 2$; in the 2D-radiating $\oplus$ 1D-dark partition, every emitted state ($k > 0$) satisfies $\mathrm{supp}_M(\hat{\rho}_k) \subseteq \mathcal{H}_0 = \mathrm{im}(\hat{\Pi}_0^{(M)})$ even under arbitrary local driving inside $\mathcal{H}_0$, so $\mathcal{D}_{\mathrm{gate}}[\hat{\rho}_k] \equiv 0$ for all $\Omega$. For a $d_M = 3$ cascade $\hat{a}_3$, $\hat{a}_3^2 = \sqrt{2}|0\rangle\langle 2|$ has rank~$1$, collapsing branch coherence within standard QM in $\le 2$ jumps. Likewise, any finite-temperature absorption jump $\hat{J}_+ = |\phi_e\rangle\langle\phi_g|$ is also rank-$1$, mapping into $|\phi_e\rangle\langle\phi_e|_M \otimes \hat{\sigma}'_{AS}$, preserving $AS\mid M$ separability, commuting with $\hat{\Pi}_{0,1}^{(M)}$ when $\Omega = 0$, and remaining strictly inside $\mathcal{H}_0$ for $d_M = 3$. Setting $d_M = 4$ ($\mathcal{H}_0 \oplus \mathcal{H}_1$ with $\dim\mathcal{H}_\alpha = 2$) supports rank-2 branch-preserving $\hat{J}_- = \hat{\sigma}_{-,0} \oplus \hat{\sigma}_{-,1}$ preserving $AS \mid M$ coherence across arbitrary emission/absorption cycles whenever $q < E_{\mathrm{gate}}$.
+\end{proof}
+
+Module~1 verifies every case numerically via exact GKSL integration ($K=7$, $\gamma_{\max} = 10\,\mu\text{s}^{-1}$, Fig.~\ref{fig:fluxonium_rank}(b)): for $d_M = 2$ at $\Omega = 0$, $\max|\VQM - \VLan| = 1.55 \times 10^{-12}$ across $T_E \in [50, 450]\text{ mK}$; at $T_E = 140\text{ mK}$ with $\Omega = 4\,\mu\text{s}^{-1}$, $\Delta\mathcal{V}_{ASM} = 0.0288$ yet post-jump $S\mid M$ negativity is $0.00$ ($< 10^{-13}$); and for $d_M = 3$ (2D+1D dark) with $\Omega = 4\,\mu\text{s}^{-1}$, $\Delta\mathcal{V}_{ASM} = 0.00$ ($< 10^{-10}$). Note how Theorem~\ref{thm:rank1} sharpens Paper~1 Proposition~1~\cite{cheung2026barriers}: while $d_M = 3$ breaks $SU(2)$ Mpemba invariance~\cite{chattopadhyay2026}, branch-coherent cycling demands $d_M \ge 4$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{simulations/figures_paper3/p3fig1_fluxonium_and_rank_occlusion.pdf}
+  \caption{\textbf{Localized heavy-fluxonium $d_M = 4$ manifold and Rank-1 Jump Occlusion.}
+  \textbf{(a)} Exact $140$-level shifted double-well potential $V(\varphi')$ and lowest three intra-well plasmon doublets ($|g_{R,L}\rangle$, $|e_{R,L}\rangle$, and true second plasmon $|f_{R,L}\rangle$ at $m=6,7$) for Device~1 ($E_J/h = 10.0\text{ GHz}$, $E_C/h = 0.22\text{ GHz}$, $E_L/h = 0.20\text{ GHz}$) at intentional flux offset $\delta\Phi_{\mathrm{ext}} = 250\,\mu\Phi_0$. In the canonical local-well gauge, capacitive coupling $\hat{n}$ drives intra-well plasmon transitions at $\bar{\nu}_p = 4.0029\text{ GHz}$ with matched dipole magnitudes ($1.06602$, asymmetry $1.65 \times 10^{-6}$), tiny splitting $\delta\nu = 11.61\text{ kHz}$, and anharmonicity $\alpha_f/2\pi = -251.15\text{ MHz}$.
+  \textbf{(b)} Numerical proof of Theorem~\ref{thm:rank1}: rank-1 $d_M = 2, 3$ models remain occluded ($\le 10^{-10}$, red triangles), whereas the $d_M = 4$ heavy-fluxonium protocol achieves $+0.484$ contrast (Class~I, solid blue) or $+0.200$ cold contrast (Class~II, dashed orange) strictly inside Sivak \textit{et al.}'s $p_{\mathrm{coll}} = 0.05 < 0.0824$ window.}
+  \label{fig:fluxonium_rank}
+\end{figure*}
+
+% =============================================================================
+\section{Localized Heavy-Fluxonium Wells at \texorpdfstring{$\delta\Phi_{\mathrm{ext}} = 250\,\mu\Phi_0$}{250 uPhi0}}
+\label{sec:fluxonium}
+% =============================================================================
+
+A single heavy-fluxonium artificial atom~\cite{manucharyan2009,earnest2018,lin2018,somoroff2023} naturally embeds both orthogonal two-level branches in one low-disorder superconducting loop. In shifted phase $\hat{\varphi}' = \hat{\varphi} - \pi$, its Hamiltonian is
+\begin{equation}
+  \hat{H}_{\mathrm{HF}} = 4 E_C \hat{n}^2 + \frac{1}{2}E_L (\hat{\varphi}' - \delta\varphi_{\mathrm{ext}})^2 + E_J \cos\hat{\varphi}',
+  \label{eq:hf_ham}
+\end{equation}
+where $\delta\varphi_{\mathrm{ext}} = 2\pi\,\delta\Phi_{\mathrm{ext}}/\Phi_0$ and $[\hat{\varphi}', \hat{n}] = i$. Exact $140$-level diagonalization exposes a critical hardware hazard at the exact half-flux point ($\delta\Phi_{\mathrm{ext}} = 0$): because exponential barrier suppression forces the ground tunnel splitting down to $\Delta_g/2\pi = 0.326\text{ kHz}$ (Device~1), typical dilution-fridge $1/f$ flux noise ($\delta\Phi_{\mathrm{rms}} \sim 1\text{--}3\,\mu\Phi_0 \implies 7.7\text{--}23\text{ kHz}$ well bias) stochastically mixes the delocalized parity eigenstates $|g_\pm\rangle$, destroying parity-basis coherence within microseconds unless sub-$0.1\,\mu\Phi_0$ flux locking is maintained.
+
+Instead, we bias Eq.~\eqref{eq:hf_ham} at a deliberate small DC offset \textbf{$\delta\Phi_{\mathrm{ext}} = 250\,\mu\Phi_0$} ($\delta\varphi_{\mathrm{ext}} = 1.571 \times 10^{-3}\text{ rad}$), tilting the ground wells by $E_{g_L} - E_{g_R} = 1.931\text{ MHz} \gg \Delta_g, \Delta_e$ so eigenstates localize $>99.996\%$ inside persistent-current wells $\mathcal{H}_R = \mathrm{span}\{|g_R\rangle, |e_R\rangle\}$ ($\langle\hat{\varphi}'\rangle = +3.073, +3.054$) and $\mathcal{H}_L = \mathrm{span}\{|g_L\rangle, |e_L\rangle\}$ ($\langle\hat{\varphi}'\rangle = -3.073, -3.054$).
+
+\begin{theorem}[Canonical Local-Well Gauge Symmetry]
+\label{thm:well_gauge}
+At $\delta\Phi_{\mathrm{ext}} = 250\,\mu\Phi_0$ in Eq.~\eqref{eq:hf_ham}, the localized manifolds $\mathcal{H}_R$ and $\mathcal{H}_L$ form orthogonal $d_M = 4$ branch sectors ($\hat{\Pi}_R^{(M)} = |g_R\rangle\langle g_R| + |e_R\rangle\langle e_R|$, $\hat{\Pi}_L^{(M)} = |g_L\rangle\langle g_L| + |e_L\rangle\langle e_L|$) satisfying:
+\begin{enumerate}
+  \item \emph{Cancellation of the Opposite-Sign Dipole Flip:} Although $\mathcal{P}\hat{n}\mathcal{P}^{-1} = -\hat{n}$ gives opposite raw signs $\langle g_R|\hat{n}|e_R\rangle = -\langle g_L|\hat{n}|e_L\rangle$ in an un-gauged phase convention, both the capacitive drive $\hat{H}_{\mathrm{drive}} \propto \hat{n}$ and decay $\hat{L}_- \propto \hat{n}$ transform identically under the canonical local-well phase gauge $|e'_L\rangle \equiv -|e_L\rangle$, yielding identical positive transition amplitudes $\langle g_R|\hat{n}|e_R\rangle = \langle g_L|\hat{n}|e'_L\rangle = +i n_p$ (relative asymmetry $1.65 \times 10^{-6}$ for Device~1) with zero $\pi$-phase-flip dephasing.
+  \item \emph{Exponential Inter-Well Suppression:} Tunneling overlap suppresses cross-well capacitive rates $(n_{\mathrm{inter}}/n_{\mathrm{intra}})^2 = 3.37 \times 10^{-5}$ (Device~1) and $8.04 \times 10^{-7}$ (Device~2).
+  \item \emph{Controlled $1/f$ Flux-Noise Budget:} Because $1\,\mu\Phi_0$ RMS flux noise shifts $E_{g_L}-E_{g_R}$ by $\delta\nu_\Phi = 7.72\text{ kHz}$ ($\ll 1.931\text{ MHz}$ bias), well-mixing vanishes and slow noise yields pure quasistatic Gaussian dephasing $T_{2,b}^* = \sqrt{2}/(2\pi\delta\nu_\Phi) = 29.15\,\mu\text{s}$ ($\exp[-(10/29.15)^2] = 0.889$ at $\tau = 10\,\mu\text{s}$ without any mid-protocol echo).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact $140$-level heavy-fluxonium parameters at $\delta\Phi_{\mathrm{ext}} = 250\,\mu\Phi_0$ (Module~2; $N=140$ vs.\ $180$ convergence $3.47 \times 10^{-12}\text{ GHz}$).}
+\label{tab:devices}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.45cm} c c @{}}
+\toprule
+Circuit Parameter / Observable & Device 1 & Device 2 \\
+\midrule
+$(E_J, E_C, E_L)/h$ (GHz) & $(10.0,\,0.22,\,0.20)$ & $(14.0,\,0.25,\,0.20)$ \\
+Ground well bias $(E_{g_L}-E_{g_R})/h$ (MHz) & $1.931$ & $1.943$ \\
+Mean plasmon freq.\ $\bar{\nu}_p$ (GHz) & $4.0029$ & $5.0662$ \\
+Predicted $T_c = h\bar{\nu}_p/(\kB\ln 2)$ (mK) & $277.2$ & $350.8$ \\
+Differential splitting $\delta\nu_{\mathrm{well}}$ (kHz) & $11.61$ & $7.33$ \\
+Plasmon $|f_{R,L}\rangle$ ($m=6,7$) $\alpha_f/2\pi$ (MHz) & $-251.15$ & $-280.75$ \\
+Plasmon dipole $|\langle e|\hat{n}|f_{\mathrm{pl}}\rangle|$ & $1.4366$ & $1.5450$ \\
+$3\pi$-fluxon ($m=4,5$) $\bar{E}_{4,5}/h$ (GHz) & $7.723$ & $7.774$ \\
+Intra-well dipoles $n_{b0}, n_{b1}$ & $1.06602, 1.06602$ & $1.12514, 1.12514$ \\
+Dipole asymmetry $|n_{b0}-n_{b1}|/n_p$ & $1.65 \times 10^{-6}$ & $8.02 \times 10^{-7}$ \\
+Cross-well leakage $(n_{\mathrm{inter}}/n_{\mathrm{intra}})^2$ & $3.37 \times 10^{-5}$ & $8.04 \times 10^{-7}$ \\
+Flux sensitivity $\partial\Delta E_g/\partial\Phi$ ($\text{kHz}/\mu\Phi_0$) & $7.72$ & $7.77$ \\
+Bare $T_{2,b}^*$ at $1\,\mu\Phi_0$ RMS ($\mu\text{s}$) & $29.15$ & $28.96$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:devices} documents every $140$-level circuit metric from Module~2 (verified to $3.47 \times 10^{-12}\text{ GHz}$ against $N=180$). Crucially, spectral inspection separates the outer-well $3\pi$-fluxon states ($m=4,5$, $\sqrt{\langle\hat{\varphi}'^2\rangle} \approx 9.23$, dark coupling $n_{e,\mathrm{fl}} = 2.88\times 10^{-4}$) from the true second intra-well plasmon doublet $|f_{R,L}\rangle$ ($m=6,7$, $\sqrt{\langle\hat{\varphi}'^2\rangle} = 3.22$, anharmonicity $\alpha_f/2\pi = -251.15\text{ MHz}$, and large dipole $|\langle e|\hat{n}|f_{\mathrm{pl}}\rangle| = 1.4366$), whose thermal leakage is explicitly suppressed in Section~\ref{sec:hardware}. A bias sweep from $0$ to $500\,\mu\Phi_0$ confirms monotonic cross-well suppression past $\delta\Phi_{\mathrm{ext}} \ge 50\,\mu\Phi_0$, while linear scaling $T_{c,2}/T_{c,1} = \bar{\nu}_{p,2}/\bar{\nu}_{p,1}$ holds to machine precision ($< 10^{-15}$).
+
+% =============================================================================
+\section{Four-Party Open-System Dynamics and Register Classes}
+\label{sec:dynamics}
+% =============================================================================
+
+At $t = 0$, the composite circuit prepares the entangled GHZ state $|\Psi_{\mathrm{GHZ}}\rangle = \frac{1}{\sqrt{2}}(|0_A 0_S\rangle |g_R\rangle + |1_A 1_S\rangle |g_L\rangle)\otimes |0\rangle_E$ (or the Arm~1 product control $\frac{1}{\sqrt{2}}(|0_A 0_S\rangle + |1_A 1_S\rangle)\otimes |g_R\rangle\otimes |0\rangle_E$). Working in the doubly rotating frame of the ground-well bias $(E_{g_L}-E_{g_R})$ and mean plasmon frequency $\bar{\omega}_p$, the reduced ancilla Hamiltonian reduces cleanly to $\hat{H}_{\mathrm{HF}}^{(4)} = \mathrm{diag}(0, +\hbar\delta\omega/2, 0, -\hbar\delta\omega/2)$ in ordered basis $\{|g_R\rangle, |e_R\rangle, |g_L\rangle, |e'_L\rangle\}$ ($\delta\omega = 2\pi\delta\nu_{\mathrm{well}}$) with \emph{no} mid-protocol echo pulse. A resonant drive $\hat{H}_{\mathrm{drive}} = \frac{\hbar\Omega}{2}(\hat{L}_- + \hat{L}_+)$ ($\Omega = 4.0\,\mu\text{s}^{-1}$, $\hat{L}_- = |g_R\rangle\langle e_R| + |g_L\rangle\langle e'_L|$) cycles transitions across the engineered narrowband waveguide at temperature $T_E$ ($\gamma_{\mathrm{emit}} = 2.0\,\mu\text{s}^{-1}$, linewidth $318.3\text{ kHz} \gg \delta\nu_{\mathrm{well}}$) for duration $\tau = 10\,\mu\text{s}$.
+
+We benchmark both natural register-forgetting classes below $\tau_{\mathrm{reg}} = 10\text{ ns} \ll 150\,\mu\text{s}$, identically calibrated to $p_{\mathrm{coll}} = 0.050 < 0.0824$ at $r_{\mathrm{Sivak}} = 15.51$ ($4.479\text{ GHz}$ at $20\text{ mK}$~\cite{sivak2023}):
+
+\begin{theorem}[Causality and Register-Forgetting Universality Classes]
+\label{thm:classes}
+Assuming $A$ and $S$ evolve freely ($\hat{H}_{AS} = \hat{H}_{SM} = 0$) during $t \in [0,\tau]$:
+\begin{enumerate}
+  \item \emph{Exact Four-Party No-Signaling:} Under both Class~I and Class~II generators below, $\Tr_{ME}[\mathcal{L}_{\mathrm{gate}}(\hat{\rho})] \equiv 0$ and all Hamiltonian/dissipative terms act as $\hat{I}_{AS} \otimes (\cdot)_{ME}$, closing $\dot{\hat{\rho}}_{AS}(t) = 0$ identically ($\partial\hat{\rho}_{AS}/\partial\gamma_{\max} \equiv 0$, Arm~1 $\mathcal{V}_{AS} \equiv 1$).
+  \item \emph{Class~I (Discrete Poisson Reset GKSL):} On $\mathcal{S}(\mathcal{H}_{ASM} \otimes \mathcal{H}_E)$ with jump $\hat{L}_{\mathrm{rst}} = \sqrt{\gamma_{\mathrm{reg}}}\sum_{k\ge 1}|k-1\rangle\langle k|_E$ ($\gamma_{\mathrm{reg}} = 1/\tau_{\mathrm{reg}}$),
+  \begin{equation}
+    \dot{\hat{\rho}} = -\frac{i}{\hbar}[\hat{H}_{\mathrm{HF}}^{(4)} + \hat{H}_{\mathrm{drive}}, \hat{\rho}] + \mathcal{L}_{\mathrm{emit}}[\hat{\rho}] + \mathcal{L}_{\mathrm{rst}}[\hat{\rho}] + \mathcal{L}_{\mathrm{gate}}[\hat{\rho}],
+    \label{eq:gksl4}
+  \end{equation}
+  where $\gamma_{\max}^{\mathrm{Pois}} = \gamma_{\mathrm{reg}}p_{\mathrm{coll}}/(1-p_{\mathrm{coll}}) = 5.263\,\mu\text{s}^{-1}$, each photon jump above $T_c$ incurs collapse probability $p_{\mathrm{coll}}$, producing a sharp upward step in $\VLan^{\mathrm{Pois}}(T_E)$ at $T_c = h\bar{\nu}_p/(\eta_{\mathrm{gate}}\kB\ln 2)$.
+  \item \emph{Class~II (Hybrid Quantum--Classical Exponential Relaxation):} On $\mathcal{S}(\mathcal{H}_{ASM})\otimes L^1(\mathbb{R}_{\ge 0})$ parameterized by continuous register heat $q(t) \ge 0$ relaxing as $q(t) = q_0 e^{-t/\tau_{\mathrm{reg}}}$, the density distribution $\hat{\rho}(q,t)$ obeys the linear, trace-preserving advection-jump PDE
+  \begin{equation}
+  \begin{split}
+    \partial_t \hat{\rho}(q) &= \mathcal{L}_{\mathrm{int}}[\hat{\rho}](q) + \frac{1}{\tau_{\mathrm{reg}}}\partial_q[q\,\hat{\rho}(q)] \\
+    &\quad + \Theta(q - E_{\mathrm{gate}})\mathcal{D}_{\mathrm{gate}}[\hat{\rho}(q)],
+  \end{split}
+    \label{eq:advect_class2}
+  \end{equation}
+  where $\mathcal{L}_{\mathrm{int}}$ contains $-\frac{i}{\hbar}[\hat{H}_{\mathrm{HF}}^{(4)} + \hat{H}_{\mathrm{drive}}, \cdot]$ and $\pm h\bar{\nu}_p$ emission/absorption shifts. With $\gamma_{\max}^{\mathrm{Exp}} = -\ln(1-p_{\mathrm{coll}})/(\tau_{\mathrm{reg}}\ln r_{\mathrm{Sivak}}) = 1.871\,\mu\text{s}^{-1}$, single-jump dwell above $E_{\mathrm{gate}}$ vanishes logarithmically as $T_E \to T_c^-$,
+  \begin{equation}
+    t_{\mathrm{above}}(r) = \tau_{\mathrm{reg}}\ln\!\left(\frac{r}{\eta_{\mathrm{gate}}}\right) \quad (r > \eta_{\mathrm{gate}}),
+    \label{eq:t_above_exp}
+  \end{equation}
+  producing per-jump probability $p_{\mathrm{hit}}(T_E) = 1 - (1-p_{\mathrm{coll}})^{\ln(r/\eta_{\mathrm{gate}})/\ln r_{\mathrm{Sivak}}}$ and a monotonic \emph{positive warming slope} $\partial\VLan^{\mathrm{Exp}}/\partial T_E > 0$ across $T_E < T_c$ with a sharp cusp at $T_E = T_c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Claim~1 holds because every operator in $\hat{H}_{\mathrm{HF}}^{(4)}+\hat{H}_{\mathrm{drive}}$, $\mathcal{L}_{\mathrm{emit}}$, $\mathcal{L}_{\mathrm{rst}} / \partial_q$, and $\mathcal{L}_{\mathrm{gate}}$ acts trivially on $A\otimes S$ while $\Tr_M[\mathcal{D}_{\mathrm{gate}}(\hat{\rho}_k)] = \gamma_{\max}\Tr_M[(\sum_\alpha (\hat{\Pi}_\alpha^{(M)})^2 - \hat{I}_M)\hat{\rho}_k] = 0$, leaving $\partial_t\Tr_{ME}[\hat{\rho}] \equiv 0$. Claim~2 follows from the Poisson race $\gamma_{\max}^{\mathrm{Pois}}/(\gamma_{\mathrm{reg}} + \gamma_{\max}^{\mathrm{Pois}}) = p_{\mathrm{coll}}$ for $k=1$ active ($r \ge \eta_{\mathrm{gate}}$) vs.\ inactive ($r < \eta_{\mathrm{gate}}$). For Claim~3, $\frac{1}{\tau_{\mathrm{reg}}}\partial_q[q\,\hat{\rho}(q)]$ solves to deterministic decay $q(t) = q_0 e^{-t/\tau_{\mathrm{reg}}}$ between jumps; crossing $r\EL e^{-t/\tau_{\mathrm{reg}}} = \eta_{\mathrm{gate}}\EL$ gives Eq.~\eqref{eq:t_above_exp} and $1 - \exp(-\gamma_{\max}^{\mathrm{Exp}} t_{\mathrm{above}})$ while preserving complete positivity and linearity~\cite{gisin1989,gisin1990}.
+\end{proof}
+
+\begin{remark}[Single-Emitter Antibunching Suppresses Sub-Threshold Pile-Up]
+\label{rem:antibunch}
+Because the fluxonium plasmon radiator drops to $|g_{R,L}\rangle$ upon each photon emission ($g^{(2)}(0)=0$) and requires $\sim \Omega^{-1} \approx 250\text{ ns} \gg \tau_{\mathrm{reg}} = 10\text{ ns}$ to repump, multi-photon register pile-up above $T_c$ ($r < 1$) is suppressed to $\Delta\mathcal{V} \le 4.1 \times 10^{-5}$ across both exact Class~I GKSL (Module~3, $3.99\times 10^{-5}$ at $440\text{ mK}$) and MC (Module~4, $1.54\times 10^{-5}$ at $310\text{ mK}$ for Device~1; $4.08\times 10^{-5}$ at $365\text{ mK}$ for Device~2), and $< 2\times 10^{-6}$ in Class~II.
+\end{remark}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{simulations/figures_paper3/p3fig2_visibility_kink_and_controls.pdf}
+  \caption{\textbf{Cryogenic upward visibility kink and built-in differential controls ($p_{\mathrm{coll}} = 0.050 < 0.0824$).}
+  \textbf{(a)} Device~1 ($4.0029\text{ GHz}$) tripartite visibility $\mathcal{V}_{ASM}(T_E)$ across $T_E \in [60, 440]\text{ mK}$ ($\tau = 10\,\mu\text{s}$, $T_{2,b}^* = 29.15\,\mu\text{s}$ at $1\,\mu\Phi_0$, $\Omega = 4\,\mu\text{s}^{-1}$, $\eta_{\mathrm{gate}}=1$). Exact standard QM (black, $\VQM = 0.8878\text{--}0.8881$) stays flat, while Class~I discrete resets (blue circles, exact GKSL) jump by $+0.484$ at $T_{c,1} = 277.2\text{ mK}$ and Class~II continuous relaxation (orange squares, $4{,}000$-trajectory Plenio--Knight MC with $95\%$ CIs) climbs monotonically by $+0.191$ ($0.6885 \to 0.8792$) with positive warming slope $\partial\mathcal{V}/\partial T_E > 0$.
+  \textbf{(b)} Built-in experimental vetoes: turning OFF the Rabi drive ($\Omega = 0$, green triangles) suppresses cold emission, producing a $+0.181$ ON/OFF differential at $60\text{ mK}$; meanwhile Device~2 ($\bar{\nu}_{p,2} = 5.0662\text{ GHz}$) shifts both the Class~I step (pink circles) and Class~II cusp (blue diamonds) linearly to $T_{c,2} = 350.8\text{ mK}$.}
+  \label{fig:kink_controls}
+\end{figure*}
+
+Full $16 \times 16 \times 6$ four-party verification (Module~3) confirms $\max|\hat{\rho}_{AS}^{\mathrm{ON}} - \hat{\rho}_{AS}^{\mathrm{OFF}}| = 0$, Arm~1 $\mathcal{V}_{AS} = 1.000000$, trace error $8.88 \times 10^{-16}$, and top register bin occupancy $8.69 \times 10^{-29}$. Across all $13$ temperatures (summarized in Table~\ref{tab:gksl_mc}), exact Plenio--Knight~\cite{plenio1998} trajectory MC reproduces Class~I GKSL to $\max|\mathcal{V}_{\mathrm{GKSL}} - \mathcal{V}_{\mathrm{MC}}^{\mathrm{Pois}}| = 0.0044$.
+
+\begin{table}[t]
+\centering
+\caption{Device~1 verification ledger ($p_{\mathrm{coll}}=0.05$, $\eta_{\mathrm{gate}}=1$, $T_{2,b}^*=29.15\,\mu\text{s}$). $\Delta\mathcal{V}_{\mathrm{ON-OFF}}^{\mathrm{Exp}} \equiv \Delta\mathcal{V}_{\mathrm{ON}}^{\mathrm{Exp}} - \Delta\mathcal{V}_{\mathrm{OFF}}^{\mathrm{Exp}}$ agrees closely with raw observable $\mathcal{V}_{\mathrm{OFF}}^{\mathrm{Exp}} - \mathcal{V}_{\mathrm{ON}}^{\mathrm{Exp}}$ ($+0.1812$ at $60\text{ mK}$).}
+\label{tab:gksl_mc}
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{} c c c c c c @{}}
+\toprule
+$T_E$ (mK) & $r$ & $\VQM^{\mathrm{GKSL}}$ & $\VLan^{\mathrm{Pois}}$ (GKSL/MC) & $\VLan^{\mathrm{Exp}}$ (MC) & $\Delta\mathcal{V}_{\mathrm{ON-OFF}}^{\mathrm{Exp}}$ \\
+\midrule
+$60$  & $4.62$ & $0.8881$ & $0.5636$/$0.5632$ & $0.6885$ & $+0.1811$ \\
+$140$ & $1.98$ & $0.8879$ & $0.5082$/$0.5059$ & $0.7704$ & $+0.0605$ \\
+$220$ & $1.26$ & $0.8878$ & $0.4429$/$0.4441$ & $0.8362$ & $+0.0143$ \\
+$268$ & $1.03$ & $0.8879$ & $0.4039$/$0.4053$ & $0.8792$ & $+0.0018$ \\
+$286$ & $0.97$ & $0.8879$ & $0.8879$/$0.8879$ & $0.8879$ & $0.0000$ \\
+$365$ & $0.76$ & $0.8880$ & $0.8879$/$0.8879$ & $0.8879$ & $0.0000$ \\
+$440$ & $0.63$ & $0.8880$ & $0.8880$/$0.8880$ & $0.8880$ & $0.0000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{Hardware Protocol, Readout, and Exact \texorpdfstring{$5\sigma$}{5-sigma} Reach}
+\label{sec:hardware}
+% =============================================================================
+
+To prevent aluminum gap collapse and thermal saturation on the qubit chip~\cite{cheung2026barriers}, the heavy-fluxonium package stays anchored at $T_{\mathrm{MXC}} = 20\text{ mK}$ ($x_{\mathrm{qp}} \sim 10^{-9}$) while coupling capacitively ($\propto \hat{n}$) through a three-pole lumped-element Butterworth Purcell filter ($\mathrm{BW} = 25\text{ MHz}$) and Eccosorb IR stage to a narrowband $50\,\Omega$ microwave bath swept across $T_E \in [60, 440]\text{ mK}$:
+\begin{enumerate}
+  \item \emph{State Preparation and Basis-Symmetric Readout:} At $t = 0$, a flux-tunable inductive coupler generates $(|0_A 0_S\rangle|g_R\rangle + |1_A 1_S\rangle|g_L\rangle)/\sqrt{2}$ and is switched OFF during $[0, \tau]$, leaving $A$ and $S$ isolated from the $T_E$ waveguide. At $t = \tau$, because $|e_R\rangle$ and $|e'_L\rangle$ carry $35\text{--}48\%$ population under $\Omega = 4\,\mu\text{s}^{-1}$ (and cannot passively decay at $440\text{ mK}$ where $\bar{n} = 1.83$), two synchronized, phase-locked stimulated Raman tone pairs couple via the lowest shared tunnel-hybridized doublet ($m=8,9$ at $11.21\text{ GHz}$ from $|g_{R,L}\rangle$ and $7.21\text{ GHz}$ from $|e_{R,L}\rangle$, with $11.7\text{ MHz}$ splitting and transfer products $\langle g_R|\hat{n}|8\rangle\langle 8|\hat{n}|g_L\rangle = +7.53\times 10^{-4}$ vs.\ $\langle e_R|\hat{n}|8\rangle\langle 8|\hat{n}|e'_L\rangle = -1.14\times 10^{-3}$; detuning selective to $m=8$ relative to $11.7\text{ MHz}$ avoids destructive cancellation from $m=9$), injected through a dedicated $20\text{ mK}$ drive port bypassing the $4.003\text{ GHz}$ Purcell filter and independently calibrated in amplitude and relative phase to preserve the canonical $|e'_L\rangle = -|e_L\rangle$ gauge across $\{|g_R\rangle \leftrightarrow |g_L\rangle\}$ and $\{|e_R\rangle \leftrightarrow |e'_L\rangle\}$, followed by gated inductively ($\hat{\varphi}'$-) coupled dispersive readout of $\hat{Z}_{\mathrm{well}}$ ($\langle g_{R,L}|\hat{\varphi}'|g_{R,L}\rangle \approx \langle e_{R,L}|\hat{\varphi}'|e_{R,L}\rangle = \pm 3.06$), yielding the exact tripartite stabilizer $\mathcal{V}_{ASM} = |\langle \hat{X}_A \hat{X}_S \hat{Z}_{\mathrm{well}}\rangle|$ with no need to empty $|e_{R,L}\rangle$.
+  \item \emph{3-Pole Lumped Butterworth Rejection of True $|f_{R,L}\rangle$:} For Device~1's true second plasmon doublet ($m=6,7$, $\nu_{ef} = 3.7518\text{ GHz}$, $|\alpha_f|/2\pi = 251.15\text{ MHz}$, $|\langle e|\hat{n}|f_{\mathrm{pl}}\rangle| = 1.4366$, $\gamma_{ef}^{\mathrm{unfilt}} = 3.63\,\mu\text{s}^{-1}$), our 3-pole lumped Butterworth filter ($|H(\Delta f)|^2 = [1 + (2\Delta f/\mathrm{BW})^6]^{-1}$) gives $78.2\text{ dB}$ attenuation without spurious $2\bar{\nu}_p$ CPW harmonics, holding hot $450\text{ mK}$ excitation to $\Gamma_{e\to f}^{\mathrm{hot}} = 1.12 \times 10^{-7}\,\mu\text{s}^{-1}$ ($\text{leakage} = 5.05 \times 10^{-7}$ over $10\,\mu\text{s}$ and $1.52 \times 10^{-6}$ over $30\,\mu\text{s}$; cold internal $20\text{ mK}$ filter floor $\bar{n}_{\mathrm{BE}} = 1.23 \times 10^{-4}$).
+  \item \emph{Heated Waveguide Load $T_E$, Control Flux, and Primary Thermometry:} Rather than risking bulk cable heating, only a thermally isolated heated $50\,\Omega$ resistor~\cite{ronzani2018} linked via superconducting NbTi coax (with $>20\text{ mK}$ margin above $20\text{ mK}$ MXC for clean $60\text{ mK}$ baseline settling) varies the physical photon-absorbing bath temperature $T_E \in [60, 440]\text{ mK}$ governing $E_{\mathrm{gate}}(T_E)$, whereas band-limited synthetic microwave noise injected through cold attenuators terminating at $20\text{ mK}$ serves strictly as a standard-QM photon-flux control matching $\bar{n}(T_E)$ at fixed physical absorber temperature $20\text{ mK}$. Both configurations are calibrated \textit{in situ} across the full $[60, 440]\text{ mK}$ span by detailed-balance plasmon thermometry $\bar{n}/(\bar{n}+1) = e^{-h\bar{\nu}_p/\kB T_E}$ (extending Scigliuzzo \textit{et al.}~\cite{scigliuzzo2020}).
+  \item \emph{Three Built-In False-Positive Vetoes:} True Landauer collapse must simultaneously display (i) the \textbf{Rabi ON/OFF contrast} ($+0.181$ at $60\text{ mK}$), (ii) \textbf{linear threshold scaling} $T_{c,2}/T_{c,1} = 1.266$ ($\bar{\nu}_{p,2}/\bar{\nu}_{p,1}$, $277.2 \to 350.8\text{ mK}$, Fig.~\ref{fig:kink_controls}(b)), and (iii) \textbf{Arm~1 no-signaling} ($\mathcal{V}_{AS} \equiv 1$).
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{simulations/figures_paper3/p3fig3_sensitivity_and_exclusion_reach.pdf}
+  \caption{\textbf{Exact $5\sigma$ exclusion reach and GKSL detuning robustness.}
+  \textbf{(a)} Projected $5\sigma$ reach in the $(\eta_{\mathrm{gate}}, p_{\mathrm{coll}})$ plane vs.\ Sivak \textit{et al.}'s exact QEC ceiling ($p_{\mathrm{coll}} \le 8.24\%$, solid red; defined at $\eta_{\mathrm{gate}}=1$, $r_{\mathrm{Sivak}}=15.51$) across $\eta_{\mathrm{gate}} \in [1,2]$ (gold band). Using exact tripartite shot noise $\sigma_{\mathrm{stat}} = \sqrt{1-\mathcal{V}^2}/\sqrt{N_{\mathrm{shots}}}$ ($N_{\mathrm{shots}} = 4\times 10^4$), bare $\tau = 10\,\mu\text{s}$ ($\VQM = 0.8881$, $\sigma_{\mathrm{sys}} = 0.010$) reaches $p_{\mathrm{coll}} \ge 0.66\%$ (Class~I, solid blue) and $1.18\%\text{--}2.14\%$ (Class~II, dashed orange); differential ON/OFF at flux-shielded $\tau = 30\,\mu\text{s}$ ($T_{2,b} = 80\,\mu\text{s}$, $\VQM = 0.6853$, $\sqrt{2}$ shot noise, $\sigma_{\mathrm{sys}}=0.003$) reaches $0.18\%$ (Class~I) and $0.32\%\text{--}0.58\%$ (Class~II, dash-dotted green)---$25.8\times$ below Sivak~2023.
+  \textbf{(b)} Exact four-party GKSL contrast $\Delta\mathcal{V}(60\text{ mK})$ vs.\ $\delta\nu_{\mathrm{well}}$ using exact 2-level detuned optical-Bloch emission rates ($\Omega = 4\,\mu\text{s}^{-1}$): Device~1 ($\delta\nu = 11.61\text{ kHz}$, dotted green) preserves $3.9\times$ margin above the $5\sigma$ threshold ($0.0513$, dashed gray) even at $\tau = 10\,\mu\text{s}$.}
+  \label{fig:reach_sens}
+\end{figure*}
+
+Module~5 evaluates exact $5\sigma$ statistical plus systematic reach using true tripartite stabilizer shot noise $\sigma_{\mathrm{stat}}(\mathcal{V}) = \sqrt{1-\mathcal{V}^2}/\sqrt{N_{\mathrm{shots}}}$ (including the exact $\sqrt{2}$ differential multiplier) and solving the exact nonlinear differential excess $\mathcal{V}_{\mathrm{QM},\mathrm{ON}}(1 - e^{-R_{\mathrm{on}}\tau p_{\mathrm{hit}}}) - \mathcal{V}_{\mathrm{QM},\mathrm{OFF}}(1 - e^{-R_{\mathrm{off}}\tau p_{\mathrm{hit}}})$ from $2\times 2$ optical-Bloch rates at $60\text{ mK}$ ($R_{\mathrm{on}} = 0.9037\,\mu\text{s}^{-1}$, $R_{\mathrm{off}} = 0.0778\,\mu\text{s}^{-1}$ at $\tau = 10\,\mu\text{s}$; $R_{\mathrm{on}} = 0.9140\,\mu\text{s}^{-1}$, $R_{\mathrm{off}} = 0.0803\,\mu\text{s}^{-1}$ at $\tau = 30\,\mu\text{s}$). At $N_{\mathrm{shots}} = 4\times 10^4$ ($\sim 8\text{ s}$ per point at $5\text{ kHz}$), a bare $\tau = 10\,\mu\text{s}$ sweep ($T_{2,b}^* = 29.15\,\mu\text{s}$, $\VQM = 0.8881$, $\sigma_{\mathrm{sys,abs}} = 0.010 \implies \Delta\mathcal{V}_{5\sigma}^{\mathrm{abs}} = 0.0513$) probes $p_{\mathrm{coll}} \ge 0.66\%$ (Class~I) and $1.18\%\text{--}2.14\%$ (Class~II across $\eta_{\mathrm{gate}} \in [1,2]$). Under standard flux-shielded or echoed $T_{2,b} = 80\,\mu\text{s}$ at $\tau = 30\,\mu\text{s}$ ($\VQM = 0.6853$, $\sigma_{\mathrm{stat,diff}} = 0.00515$, $\sigma_{\mathrm{sys,diff}} = 0.003 \implies \Delta\mathcal{V}_{5\sigma}^{\mathrm{diff}} = 0.0298$), differential ON/OFF reach drops to $0.18\%$ (Class~I) and \textbf{$0.32\%\text{--}0.58\%$} (Class~II)---$25.8\times$ below Sivak~2023 (and even a fast $N_{\mathrm{shots}} = 10^4$ run reaches $0.33\%$ Class~I and $0.59\%\text{--}1.07\%$ Class~II, $14.0\times$ below Sivak~2023). Exact GKSL + optical-Bloch evaluation in Fig.~\ref{fig:reach_sens}(b) shows Rabi spin-locking keeps $\Delta\mathcal{V} > 0.136$ past $\delta\nu = 220\text{ kHz}$.
+
+% =============================================================================
+\section{Scope, Caveats, and Falsifiability Summary}
+\label{sec:scope}
+% =============================================================================
+
+Consistent with Papers~1 and~2~\cite{cheung2026barriers,cheung2026bulk}, an empirical null result ($\VLan(T_E) = \VQM(T_E)$ within $5\sigma$, i.e., $\Delta\mathcal{V} < 0.030$, excluding $p_{\mathrm{coll}} \ge 0.32\%$ across $T_E \in [60, 440]\text{ mK}$) closes the primary single-circuit causal Landauer window ($d_M \ge 4$, $\eta_{\mathrm{gate}} \in [1,2]$, $\tau_{\mathrm{reg}} \sim 10\text{ ns}$), subject to five explicit boundaries:
+\begin{enumerate}
+  \item \emph{Local Resistor $T_E$ vs.\ Substrate $T_{\mathrm{MXC}}$:} Our $T_c$ kink assumes $E_{\mathrm{gate}}$ evaluates $T$ at the local photon-absorbing waveguide load $T_E$ rather than the $20\text{ mK}$ silicon chip; if $T_{\mathrm{MXC}}$ instead governs collapse, $r \approx 13.9$ stays locked across the sweep, removing the $T_E$ kink while still leaving a temperature-independent $+0.18$ Rabi ON/OFF differential step.
+  \item \emph{Register Reset Timescales ($\tau_{\mathrm{reg}}$):} At sub-nanosecond resets ($\tau_{\mathrm{reg}} < 10^{-11}\text{ s}$) with bounded $\gamma_{\max} \le 10^8\text{ s}^{-1}$, per-jump $p_{\mathrm{coll}}$ falls below $10^{-3}$; conversely, at slow $\tau_{\mathrm{reg}} \gtrsim \Omega^{-1} \approx 250\text{ ns}$ sub-threshold pile-up softens the $T_c$ step, and in the latched regime $\tau_{\mathrm{reg}} \gtrsim 150\,\mu\text{s}$, Paper~1 Pillar~4 already caps non-extensive $\gamma_{\max} \le 550\text{ s}^{-1}$ ($\gamma_{\max}\tau \le 0.017$ at $30\,\mu\text{s}$, below $5\sigma$).
+  \item \emph{Rectified vs.\ Signed Calorimeter Bookkeeping:} Modules~3 and~4 rectify $q \ge 0$ upon thermal absorption from vacuum, differing from signed $q \in \mathbb{R}$ fluctuations by $< 0.2\%$ at $\tau_{\mathrm{reg}} = 10\text{ ns}$ (larger only if $\tau_{\mathrm{reg}} \gtrsim \Omega^{-1}$).
+  \item \emph{Extensive Rate Amplification:} Models requiring $N \gg 10^3$ photons or macroscopic mass/mode scaling ($N\gamma_{\max}$~\cite{fridman2026,tank2025}) remain invisible to few-photon microwave tests.
+  \item \emph{Syndrome-Only Projectors:} Projectors confined purely to Knill--Laflamme parity syndromes~\cite{knill1997} rather than the two-dimensional well subspaces $\mathcal{H}_R \oplus \mathcal{H}_L$ leave branch coherence unperturbed~\cite{sun2014,sivak2023}.
+\end{enumerate}
+
+% =============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+% =============================================================================
+
+Uniting Paper~1's barriers~\cite{cheung2026barriers} and Paper~2's equivalence theorem~\cite{cheung2026bulk}, we proved that causal rank-1 ancillas in $d_M \le 3$ cannot sustain branch-entangled Landauer cycling ($\Delta\mathcal{V}_{ASM} \equiv 0$ or zero post-jump $AS\mid M$ negativity, Theorem~\ref{thm:rank1}). Biasing a heavy fluxonium at $\delta\Phi_{\mathrm{ext}} = 250\,\mu\Phi_0$ overcomes both Rank-1 occlusion and $\Phi_0/2$ flux fragility via its canonical local-well manifolds $\mathcal{H}_R \oplus \mathcal{H}_L$ (Theorem~\ref{thm:well_gauge}), producing an antibunched, no-signaling upward visibility step ($+0.484$) or positive warming slope ($+0.191$) at $T_c = 277.2\text{ mK}$ (Theorem~\ref{thm:classes}). Protected by 3-pole Butterworth $|f_{R,L}\rangle$ filtering and built-in ON/OFF and $T_c \propto \bar{\nu}_p$ controls, existing cQED hardware can test the surviving $\eta_{\mathrm{gate}} \in [1,2]$ Landauer corridor $25.8\times$ below current QEC bounds.
+
+\paragraph{Code and Data Availability.} All five verification modules, JSON results (\nolinkurl{cryogenic_landauer_v1.0_results.json}), and vector figures (Figs.~\ref{fig:fluxonium_rank}--\ref{fig:reach_sens}) are generated deterministically by the standalone zero-SciPy PEP~723 script \nolinkurl{simulate_cryogenic_landauer_v1.0.py} (\texttt{numpy>=1.26} and \texttt{matplotlib>=3.8}, fixed seed \texttt{20261206}).
+
+{\small
+\begin{thebibliography}{30}
+\setlength{\itemsep}{1.6pt}
+\setlength{\parskip}{0pt}
+\bibitem{grw1986} G. C. Ghirardi, A. Rimini, and T. Weber, ``Unified dynamics for microscopic and macroscopic systems,'' \textit{Phys. Rev. D} \textbf{34}, 470--491 (1986).
+\bibitem{bassi2013} A. Bassi, K. Lochan, S. Satin, T. P. Singh, and H. Ulbricht, ``Models of wave-function collapse, underlying theories, and experimental tests,'' \textit{Rev. Mod. Phys.} \textbf{85}, 471--527 (2013).
+\bibitem{cheung2026monograph} K. K. F. Cheung, ``Beyond wavefunction collapse: a timeless phase-boundary model with a Landauer thermodynamic gate,'' Zenodo Preprint (2026), doi:10.5281/zenodo.24745133.
+\bibitem{churilov2026} M. V. Churilov, ``The locality gap: a thermodynamic law for objective facts,'' arXiv:2608.05753 (2026).
+\bibitem{melo2026} P. B. Melo, P. V. Paraguass\'u, S. Artini, G. Lo Monaco, S. Donadi, and M. Paternostro, ``Non-equilibrium thermodynamics of collapse models in the strongly non-Gaussian regime,'' \textit{New J. Phys.} (2026), doi:10.1088/1367-2630/aec500 (arXiv:2606.06259).
+\bibitem{chung2026} W. Chung, ``The thermodynamic budget of objectivity,'' arXiv:2611.34909 (2026).
+\bibitem{landauer1961} R. Landauer, ``Irreversibility and heat generation in the computing process,'' \textit{IBM J. Res. Dev.} \textbf{5}, 183--191 (1961).
+\bibitem{reeb2014} D. Reeb and M. M. Wolf, ``An improved Landauer principle with finite-size corrections,'' \textit{New J. Phys.} \textbf{16}, 103011 (2014).
+\bibitem{cheung2026barriers} K. K. F. Cheung, ``Four causal and thermodynamic barriers to Landauer-gated wavefunction collapse,'' Zenodo Preprint (2026), doi:10.5281/zenodo.24831023.
+\bibitem{cheung2026bulk} K. K. F. Cheung, ``Timeless pre-geometric bulk--boundary quantum mechanics: structural obstructions, exact projection theorems, and covariant instrument bounds,'' Zenodo Preprint (2026), doi:10.5281/zenodo.24889925.
+\bibitem{lindblad1976} G. Lindblad, ``On the generators of quantum dynamical semigroups,'' \textit{Commun. Math. Phys.} \textbf{48}, 119--130 (1976).
+\bibitem{gorini1976} V. Gorini, A. Kossakowski, and E. C. G. Sudarshan, ``Completely positive dynamical semigroups of $N$-level systems,'' \textit{J. Math. Phys.} \textbf{17}, 821--825 (1976).
+\bibitem{gisin1989} N. Gisin, ``Stochastic quantum dynamics and relativity,'' \textit{Helv. Phys. Acta} \textbf{62}, 363--371 (1989).
+\bibitem{gisin1990} N. Gisin, ``Weinberg's non-linear quantum mechanics and supraluminal communications,'' \textit{Phys. Lett. A} \textbf{143}, 1--2 (1990).
+\bibitem{chattopadhyay2026} P. Chattopadhyay, ``Quantum Mpemba speedups in the thermodynamics of Landauer erasure,'' arXiv:2608.16254 (2026).
+\bibitem{mishra2026} A. Mishra and A. Senthilkumar, ``Finite-resource cooling of qudits beyond thermodynamic length,'' arXiv:2610.40709 (2026).
+\bibitem{ofek2016} N. Ofek \textit{et al.}, ``Extending the lifetime of a quantum bit with error correction in superconducting circuits,'' \textit{Nature} \textbf{536}, 441--445 (2016).
+\bibitem{ni2023} Z. Ni \textit{et al.}, ``Beating the break-even point with a discrete-variable-encoded logical qubit,'' \textit{Nature} \textbf{616}, 56--60 (2023).
+\bibitem{sivak2023} V. V. Sivak \textit{et al.}, ``Real-time quantum error correction beyond break-even,'' \textit{Nature} \textbf{616}, 50--55 (2023).
+\bibitem{knill1997} E. Knill and R. Laflamme, ``Theory of quantum error-correcting codes,'' \textit{Phys. Rev. A} \textbf{55}, 900--911 (1997).
+\bibitem{manucharyan2009} V. E. Manucharyan, J. Koch, L. I. Glazman, and M. H. Devoret, ``Fluxonium: single Cooper-pair circuit free of charge offsets,'' \textit{Science} \textbf{326}, 113--116 (2009).
+\bibitem{earnest2018} N. Earnest \textit{et al.}, ``Realization of a $\Lambda$ system with metastable states of a capacitively shunted fluxonium,'' \textit{Phys. Rev. Lett.} \textbf{120}, 150504 (2018).
+\bibitem{lin2018} Y.-H. Lin \textit{et al.}, ``Demonstration of protection of a superconducting qubit from energy decay,'' \textit{Phys. Rev. Lett.} \textbf{120}, 150503 (2018).
+\bibitem{somoroff2023} A. Somoroff \textit{et al.}, ``Millisecond coherence in a superconducting qubit,'' \textit{Phys. Rev. Lett.} \textbf{130}, 267001 (2023).
+\bibitem{plenio1998} M. B. Plenio and P. L. Knight, ``The quantum-jump approach to dissipative dynamics in quantum optics,'' \textit{Rev. Mod. Phys.} \textbf{70}, 101--144 (1998).
+\bibitem{ronzani2018} A. Ronzani \textit{et al.}, ``Tunable photonic heat transport in a quantum heat valve,'' \textit{Nat. Phys.} \textbf{14}, 991--995 (2018).
+\bibitem{scigliuzzo2020} M. Scigliuzzo \textit{et al.}, ``Primary thermometry of propagating microwaves in the quantum regime,'' \textit{Phys. Rev. X} \textbf{10}, 041054 (2020).
+\bibitem{fridman2026} N. Fridman \textit{et al.}, ``Approaching Landauer's limit in a single superconducting vortex memory bit,'' \textit{Nat. Commun.} \textbf{17}(1), 11101 (2026), doi:10.1038/s41467-026-77988-x (arXiv:2610.37753).
+\bibitem{tank2025} A. B. Tank, ``Functional information in quantum Darwinism: an operational measure of objectivity,'' arXiv:2509.17775 (2025).
+\bibitem{sun2014} L. Sun \textit{et al.}, ``Tracking photon jumps with repeated quantum non-demolition parity measurements,'' \textit{Nature} \textbf{511}, 444--448 (2014).
+\end{thebibliography}
+}
+
+\end{document}

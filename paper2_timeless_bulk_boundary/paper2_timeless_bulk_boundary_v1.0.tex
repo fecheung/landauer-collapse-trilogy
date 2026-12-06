@@ -1,0 +1,477 @@
+\documentclass[twocolumn,10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{bm}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\geometry{
+  top=18mm,
+  bottom=19mm,
+  left=15mm,
+  right=15mm,
+  columnsep=6.5mm
+}
+
+\raggedbottom
+
+% Compact, clean captions without external caption.sty (TinyTeX-1 compatible)
+\makeatletter
+\long\def\@makecaption#1#2{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\footnotesize\textbf{#1:} #2}%
+  \ifdim \wd\@tempboxa >\hsize
+    {\footnotesize\textbf{#1:} #2\par}
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+\makeatother
+
+% Compact section headings with raggedright to eliminate stretched uppercase spacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -0.6ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}%
+  {\raggedright\normalfont\normalsize\bfseries\MakeUppercase}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.6ex \@plus -0.4ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}%
+  {\raggedright\normalfont\small\bfseries}}
+\makeatother
+
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Hbulk}{\mathcal{H}_{\mathrm{bulk}}}
+\newcommand{\Hkin}{\mathcal{H}_{\mathrm{kin}}}
+\newcommand{\Mbound}{\partial\mathcal{B}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\kket}[1]{|#1\rangle\!\rangle}
+\newcommand{\bbra}[1]{\langle\!\langle#1|}
+
+\title{\vspace{-1.0cm}\Large\bfseries Timeless Pre-Geometric Bulk--Boundary Quantum Mechanics:\\Structural Obstructions, Exact Projection Theorems, and Covariant Instrument Bounds}
+
+\author{\normalsize Kam Kwong Felix Cheung\\[2pt]
+\footnotesize\textit{Independent Researcher, Sydney, Australia}}
+
+\date{\footnotesize\today}
+
+\begin{document}
+
+\twocolumn[{
+\begin{@twocolumnfalse}
+\maketitle
+\vspace{-0.5cm}
+\begin{abstract}
+\noindent
+Bulk--boundary formulations of quantum mechanics attempt to ground unitary spacetime wave evolution and internal spinor phase geometry in a timeless, pre-geometric bulk ontology $\mathcal{B}$ whose observable excitations appear on a $(3+1)$D Lorentzian boundary $\Mbound$. Following our companion thermodynamic audit of Landauer-gated collapse dynamics [Cheung, Zenodo 24831023 (2026)], we subject the kinematic timeless-bulk sector of the phase-boundary model [Cheung, Zenodo 24745133 (2026)] to a first-principles mathematical, quantum-field-theoretic, and empirical stress test.
+First, we establish \emph{four exact structural no-go propositions} ruling out naive realizations: (i) an identically zero bulk metric tensor ($g_{ij}^{\mathrm{bulk}} \equiv 0$) yields a degenerate pullback $\iota^* g^{\mathrm{bulk}} = 0$ incompatible with Lorentzian boundary geometry and contradicts external coordinate-time differentiation $\dd/\dd t$; (ii) strictly conserved integer bulk particle occupancy $N_{\mathrm{bulk}}$ is incompatible with interacting local $U(1)$ quantum electrodynamics ($[\hat{N}_{\mathrm{tot}}, \hat{H}_{\mathrm{int}}] \neq 0$ even at zero dissipation $\dot{S}=0$, excluded by $g/2$ to $0.13\text{ ppt}$ [$\delta a_e = 1.3\times 10^{-13}$] and the $1057.8\text{ MHz}$ hydrogen Lamb shift) and with observer-dependent Rindler--Unruh Bogoliubov vacua; (iii) compact $SU(2) \cong S^3$ yields single-particle $4\pi$ rotational holonomy but neither relativistic chirality nor spin--statistics alone, and by Brouwer's Invariance of Domain and Montina's $2d-2$ bound no continuous injective $\psi$-ontic map embeds $\mathbb{C}P^{d-1}$ into the four-dimensional manifold $S^1 \times S^3$ for $d \ge 3$ ($\pi_1$ obstruction at $d=3$; dimensional obstruction for every $4$-manifold at $d \ge 4$); and (iv) retroactive bulk depletion along the past light cone $J^-(X)$ fails to account for spacelike loophole-free Bell correlations without retrocausality, violates the contracted Bianchi identity $\nabla_\mu G^{\mu\nu}=0$ on $\partial J^-(X)$, and distorts Born-rule branching ratios under asymmetric detector dissipation ($\dot{S}_1 \neq \dot{S}_2$).
+Second, we construct \emph{five exact theorems} that rigorously upgrade the surviving architecture: (1)~Page--Wootters rigged-Hilbert-space constraint projection ($\hat{\mathcal{C}}\kket{\Psi_{\mathrm{bulk}}}=0$) with a Riemannian emergent Fubini--Study / Quantum Fisher Information pullback metric on $\mathbb{P}(\mathcal{H}_S)$ ($g_{tt}^{\mathrm{FS}} = (\Delta E/\hbar)^2$); (2)~Hopf fibration ($S^1 \hookrightarrow S^3 \to S^2$, first Chern number $c_1 = -1$) extended to non-compact $SL(2,\mathbb{C})$ chiral spinor bundles and a neutral principal $U(1)_{\mathrm{EM}}$ Maxwell connection; (3)~exact relativistic bulk invariants ($\hat{Q}_{\mathrm{EM}}$, $(-1)^{\hat{F}}$, $\Tr\hat{\rho}_{\mathrm{bulk}}=1$) with low-energy integer-$N$ recovery and exact Bisognano--Wichmann algebraic KMS compatibility; (4)~algebraic microcausal Bell--CHSH saturation ($S = 2\sqrt{2}$) with exact no-signaling, smeared unconditional local stress-energy conservation ($\nabla_\mu(\hat{T}^{\mu\nu}_{\mathrm{sys}}+\hat{T}^{\mu\nu}_{\mathrm{bath}})=0$), and bounded bath-isometry Kraus Born-rule completion; and (5)~projective bulk $\psi$-onticity on $\mathbb{P}(\Hbulk)$ together with a candid \emph{Reversible Empirical Equivalence Theorem} proving that all falsifiable deviations from standard QM/QFT reside strictly in the irreversible instrument sector. All exact algebraic, spectral, and discrete-plaquette topological identities are verified to machine precision ($10^{-13}$--$10^{-17}$, and $\le 10^{-6}$ for finite-step loop holonomy) by a standalone zero-SciPy Python suite.
+\vspace{0.35cm}
+\end{abstract}
+\end{@twocolumnfalse}
+}]
+
+% =============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Exploratory proposals that embed $(3+1)$D quantum dynamics inside a timeless, pre-geometric bulk space $\mathcal{B}$ whose observable events occur on a Lorentzian boundary $\Mbound$---such as the phase-boundary model introduced in Ref.~\cite{cheung2026monograph}---split cleanly into two distinct physical sectors. The \emph{irreversible measurement sector} posits that macroscopic localization is triggered when local bath entropy production crosses the Landauer threshold ($\Delta S \ge \kB \ln 2$). In a companion paper~\cite{cheung2026barriers}, we audited that thermodynamic gate sector from first principles and established four exact causal, quantum-thermodynamic, and bosonic-QEC barriers constraining any viable thermodynamic collapse mechanism.
+
+The present work performs the complementary first-principles audit of the \emph{reversible kinematic sector}: the timeless zero-metric bulk $\mathcal{B}$, internal $U(1)$ and $SU(2) \cong S^3$ phase topology, boundary projection kernel $K(\mathbf{x}, t)$, relativistic spinor and gauge extensions, multi-particle entanglement, and curved-spacetime covariance~\cite{cheung2026monograph}. Any foundational ontology seeking to survive scrutiny from mathematical physics, algebraic quantum field theory (AQFT), and precision experimental phenomenology must pass two non-negotiable tests: (i)~it must contain no internal geometric, group-theoretic, dimensional, or causal contradictions, and (ii)~it must draw an honest line between genuine derivations, empirical equivalence to standard quantum theory, and experimentally falsified deformations.
+
+We adopt a single, consistent West-Coast metric signature $(+,-,-,-)$ in SI units throughout this paper ($x^\mu = (ct, \mathbf{x})$, $\partial_\mu = (c^{-1}\partial_t, \nabla)$, $A^\mu = (\Phi/c, \mathbf{A})$, $A_\mu = (\Phi/c, -\mathbf{A})$, timelike 4-velocity $u^\mu u_\mu = +c^2$, and 4-momentum $P^\mu = (E/c, \mathbf{p})$ so that comoving proper heat is $\Delta Q_{\mathrm{proper}} = u_\nu \Delta P^\nu_{\mathrm{bath}}$). Using this unified convention, Section~\ref{sec:nogo} proves four structural no-go propositions that rigorously eliminate the broken elements of the exploratory postulates in Ref.~\cite{cheung2026monograph}. Sections~\ref{sec:pw}--\ref{sec:pbr} then construct five exact mathematical theorems establishing the upgraded timeless pre-geometric bulk--boundary formalism, verified across five deterministic numerical modules in Section~\ref{sec:numerics}. Section~\ref{sec:discussion} synthesizes the empirical equivalence boundary between reversible bulk kinematics and irreversible boundary instruments.
+
+% =============================================================================
+\section{Four Structural Obstructions to Naive Timeless Bulk Postulates}
+\label{sec:nogo}
+
+We first isolate four exact obstructions that arise whenever a timeless bulk--boundary ontology is formulated using a literal zero-metric manifold, strictly conserved total particle number, a finite-dimensional internal phase manifold, or past-light-cone depletion.
+
+\subsection{Obstruction 1: Degenerate Zero-Metric Manifolds and Coordinate-Time Contradiction}
+
+\begin{proposition}[Zero-Metric Degeneracy and Pullback Failure]
+\label{prop:zerometric}
+Let $\mathcal{B}$ be a smooth manifold equipped with an identically vanishing symmetric $(0,2)$-tensor $g^{\mathrm{bulk}} \equiv 0$, and let $\iota: \Mbound \hookrightarrow \mathcal{B}$ be the smooth inclusion of a $(3+1)$-dimensional boundary submanifold. Then:
+\begin{enumerate}
+  \item[(i)] $\det(g^{\mathrm{bulk}}) \equiv 0$, so $\mathcal{B}$ possesses no inverse metric, no unique Levi-Civita connection (the Koszul formula degenerates), no Laplace--Beltrami operator, and identically vanishing Riemannian volume form $\sqrt{|g^{\mathrm{bulk}}|}\,\dd^n x \equiv 0$;
+  \item[(ii)] the induced boundary metric obtained by pullback vanishes identically, $\iota^* g^{\mathrm{bulk}} \equiv 0$, and therefore cannot induce a non-degenerate $(3+1)$D Lorentzian metric $g_{\mu\nu}^{\Mbound}$ of signature $(+,-,-,-)$;
+  \item[(iii)] differentiating a bulk invariant or bulk state with respect to an external boundary inertial coordinate $t$ (e.g., $\dd N_{\mathrm{bulk}}/\dd t$ or $\dd\hat{\rho}_{\mathrm{bulk}}/\dd t$) contradicts strict bulk timelessness and breaks manifest Lorentz covariance by singling out a preferred foliation $\Sigma_t \subset \Mbound$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any tangent vectors $X, Y \in T_p(\Mbound)$, $(\iota^* g^{\mathrm{bulk}})_p(X, Y) = g^{\mathrm{bulk}}_{\iota(p)}(\dd\iota_p X, \dd\iota_p Y) = 0$, whereas a Lorentzian metric has non-zero signature $(+,-,-,-)$ and $\det(g^{\Mbound}) < 0$. Moreover, if a bulk object is defined on a timeless space lacking an external time parameter, any nontrivial evolution equation $\dd\mathcal{O}_{\mathrm{bulk}}/\dd t \neq 0$ necessarily reintroduces an external background clock $t$ and integrates over a 3D Cauchy slice $\Sigma_t$ rather than the $(3+1)$D spacetime manifold $\Mbound$.
+\end{proof}
+
+Proposition~\ref{prop:zerometric} demonstrates that a ``pre-geometric'' bulk cannot be realized as a pseudo-Riemannian manifold with $g_{ij}^{\mathrm{bulk}} = 0$; it must instead be formulated as a metric-independent Hilbert constraint space (Section~\ref{sec:pw}) or a metric-independent topological field theory.
+
+\subsection{Obstruction 2: Integer Particle Occupancy versus Relativistic Interacting QFT and Unruh Vacua}
+
+\begin{proposition}[Failure of Fixed $N_{\mathrm{bulk}}$ in Relativistic QFT and Non-Inertial Frames]
+\label{prop:nbulk}
+Let $\hat{H}_{\mathrm{QED}} = \hat{H}_0 + \hat{H}_{\mathrm{int}}$ be local relativistic quantum electrodynamics on a Cauchy slice $\Sigma_t \subset \Mbound$, with SI-consistent minimal coupling $D_\mu = \partial_\mu + \frac{iq}{\hbar}A_\mu$ and interaction Hamiltonian
+\begin{equation}
+\label{eq:qed_hint}
+\hat{H}_{\mathrm{int}} = q c \int_{\Sigma_t} \hat{\bar{\Psi}}(x)\,\gamma^\mu \hat{A}_\mu(x)\,\hat{\Psi}(x)\,\dd^3 x,
+\end{equation}
+and let $\hat{N}_{\mathrm{tot}} = \hat{N}_{e^-} + \hat{N}_{e^+} + \hat{N}_\gamma$ be the total free-field particle number operator. Then:
+\begin{enumerate}
+  \item[(i)] $[\hat{N}_{\mathrm{tot}}, \hat{H}_{\mathrm{int}}] \neq 0$, so strictly unitary ($\dot{S}=0$) evolution changes $\langle \hat{N}_{\mathrm{tot}}(t)\rangle$ via real and virtual photon emission/absorption ($\Delta N_\gamma = \pm 1$) and pair creation/annihilation ($\Delta N_{e^\pm} = \pm 2$);
+  \item[(ii)] in flat Minkowski spacetime, the Minkowski vacuum $\ket{0_M}$ satisfies $\hat{N}_M \ket{0_M} = 0$, whereas for a uniformly accelerated Rindler observer ($a > 0$) a normalized (or regulated) Bogoliubov-transformed bosonic Rindler mode of frequency $\omega$ yields a strictly positive Planckian expectation $\bra{0_M}\hat{N}_R(\omega)\ket{0_M} = [\exp(2\pi c \omega / a) - 1]^{-1} > 0$~\cite{unruh1976,bisognano1975,bisognano1976};
+  \item[(iii)] by the Reeh--Schlieder~\cite{reeh1961} and Malament~\cite{malament1996} theorems, no strictly localized positive-energy relativistic single-particle position observable exists, precluding a Lorentz-covariant fixed-$N$ spatial density $|K(\mathbf{x}, t)|^2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Expanding $\hat{\Psi}$ in fermion ($\hat{c}$) and antifermion ($\hat{d}^\dagger$) modes and $\hat{A}_\mu$ in photon ($\hat{a}, \hat{a}^\dagger$) modes yields trilinear vertices $\hat{c}^\dagger \hat{c}\hat{a}^\dagger$ ($\Delta N_{\mathrm{tot}}=+1$), $\hat{c}^\dagger \hat{d}^\dagger \hat{a}$ ($\Delta N_{\mathrm{tot}}=+1$), and $\hat{c}^\dagger \hat{d}^\dagger \hat{a}^\dagger$ ($\Delta N_{\mathrm{tot}}=+3$), none of which commute with $\hat{N}_{\mathrm{tot}}$. Note also that omitting the factor $c$ in Eq.~\eqref{eq:qed_hint} (as in Ref.~\cite{cheung2026monograph}) yields dimensions of momentum ($\mathrm{J\,s\,m}^{-1}$) rather than energy ($\mathrm{J}$), and omitting antifermion occupancy $\hat{d}^\dagger\hat{d}$ breaks charge conjugation and $U(1)_{\mathrm{EM}}$ current conservation. For (ii), the Rindler--Minkowski Bogoliubov coefficient satisfies $|\beta_\omega|^2 = (e^{2\pi c \omega/a} - 1)^{-1} > 0$, so tying bulk particle depletion $\Gamma$ to $T_{\mathrm{Unruh}} = \hbar a/(2\pi c \kB)$ renders bulk depletion frame-dependent.
+\end{proof}
+
+Experimentally, fixed-$N_{\mathrm{bulk}}$ unitary dynamics is excluded to extreme significance by existing zero-dissipation precision benchmarks: the isolated single-electron magnetic moment measured to $0.13\text{ ppt}$ in $g/2$ ($a_e = g/2 - 1 = 0.001\,159\,652\,180\,59(13)$, i.e., $\delta a_e = 1.3\times 10^{-13}$ or $0.11\text{ ppb}$ in $a_e$) in a Penning trap~\cite{fan2023} (driven by five-loop virtual photon and $e^+e^-$ vacuum polarization, whereas fixed-$N$ Dirac theory predicts $a_e = 0$), the atomic hydrogen $2S_{1/2}$--$2P_{1/2}$ Lamb shift ($\approx 1057.8\text{ MHz}$)~\cite{bezginov2019}, unitary parametric down-conversion ($1\gamma \to 2\gamma$), and cavity-QED vacuum Rabi oscillations.
+
+\subsection{Obstruction 3: Finite-Dimensional Internal Manifolds versus Chirality, Spin--Statistics, and PBR Onticity}
+
+\begin{proposition}[Group-Theoretic and Topological Dimension Obstructions]
+\label{prop:dimension}
+Consider a bulk ontology whose internal phase variables reside on the compact manifold $\Lambda_{\mathrm{int}} = S^1 \times S^3$ (optionally indexed by discrete $N \in \mathbb{Z}_{\ge 0}$, real manifold dimension $\dim_{\mathbb{R}} \Lambda_{\mathrm{int}} = 4$). Then:
+\begin{enumerate}
+  \item[(i)] \emph{No relativistic chirality:} Because the fundamental representation $\mathbf{2}$ of compact $SU(2) \cong S^3$ is pseudoreal ($\mathbf{2} \cong \bar{\mathbf{2}}$) and excludes Lorentz boosts, $SU(2)$ acts identically on left- and right-handed Weyl spinors $K_L, K_R$ and cannot generate chiral splitting;
+  \item[(ii)] \emph{No standalone spin--statistics:} $\pi_1(SO(3)) = \mathbb{Z}_2$ implies only that a single spin-$1/2$ state acquires $-1$ under a $2\pi$ spatial rotation; exchange antisymmetry of identical fermions requires additional relativistic microcausality and positive energy~\cite{streater1964} or an explicit topological soliton field theory in $d=3$~\cite{finkelstein1968};
+  \item[(iii)] \emph{Brouwer--Montina ontic-dimension and $\pi_1$ bounds:} For any $d$-dimensional quantum Hilbert space $\mathcal{H}_S \cong \mathbb{C}^d$, the projective ray space $\mathbb{C}P^{d-1}$ is a closed, connected smooth manifold of real dimension $2d - 2$. By Brouwer's Invariance of Domain, no continuous injective $\psi$-ontic embedding $\Phi: \mathbb{C}P^{d-1} \hookrightarrow M^k \times \mathbb{Z}_{\ge 0}$ exists into any $k$-manifold whenever $2d - 2 > k$; likewise, by Montina's theorem~\cite{montina2008}, any Markovian ontological model reproducing $d$-dimensional quantum dynamics requires at least $2d - 2$ real continuous ontic variables. For $\Lambda_{\mathrm{int}} = S^1 \times S^3$ ($k = 4$), continuous embedding already fails topologically at $d = 3$ (one qutrit, $\mathbb{C}P^2 \not\cong S^1 \times S^3$ since $\pi_1(\mathbb{C}P^2)=0 \neq \mathbb{Z} = \pi_1(S^1\times S^3)$), and fails dimensionally for every $4$-manifold at $d \ge 4$ (two qubits require $2d-2 = 6 > 4$; $L^2(\mathbb{R}^3)$ requires $\infty$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (i) follows because $\sigma_2 (-\boldsymbol{\sigma}^*)\sigma_2 = \boldsymbol{\sigma}$, making $\mathbf{2}$ and $\bar{\mathbf{2}}$ unitarily equivalent under $SU(2)$, whereas under non-compact $SL(2,\mathbb{C})$ boosts $\exp(\mp \frac{1}{2}\boldsymbol{\eta}\cdot\boldsymbol{\sigma})$ the $(1/2,0)$ and $(0,1/2)$ representations are inequivalent. For part (ii), non-relativistic spin-$1/2$ bosons (and spin-$1/2$ bosonic Pauli--Villars regulator fields) transform faithfully under $SU(2)$ without obeying Pauli exclusion (conversely, Faddeev--Popov ghosts are spin-$0$ scalars transforming trivially under $SU(2)$ while anticommuting). For part (iii), connectedness of $\mathbb{C}P^{d-1}$ confines any continuous injection $\Phi: \mathbb{C}P^{d-1} \to M^k \times \mathbb{Z}_{\ge 0}$ to a single connected component $M^k \times \{N_0\}$. When $2d - 2 > k$, pick $x_0 \in \mathbb{C}P^{d-1}$ and a coordinate chart $(V, \psi)$ of $M^k$ around $\Phi(x_0)$ with $\psi(V) \subset \mathbb{R}^k$; by continuity of $\Phi$, choose an open coordinate ball $(U, \phi)$ around $x_0$ satisfying $U \subset \Phi^{-1}(V)$ and $\phi(U) = \mathbb{R}^{2d-2}$. Composing with the inclusion $\iota_0: \mathbb{R}^k \hookrightarrow \mathbb{R}^k \times \{0\}^{2d-2-k} \subset \mathbb{R}^{2d-2}$ yields a continuous injection $\iota_0 \circ \psi \circ \Phi \circ \phi^{-1}: \mathbb{R}^{2d-2} \to \mathbb{R}^{2d-2}$ whose image has empty interior, contradicting Brouwer's Invariance of Domain (matching Montina's Markovian bound~\cite{montina2008}). At $d = 3$ ($2d - 2 = k = 4$), Brouwer's Invariance of Domain makes $\Phi(\mathbb{C}P^2)$ open in $S^1\times S^3$, while compactness of $\mathbb{C}P^2$ and Hausdorffness of $S^1\times S^3$ make it closed; by connectedness of $S^1\times S^3$, $\Phi$ would be a homeomorphism $\mathbb{C}P^2 \cong S^1 \times S^3$, contradicting $\pi_1(\mathbb{C}P^2) = 0 \neq \mathbb{Z} = \pi_1(S^1\times S^3)$.
+\end{proof}
+
+\subsection{Obstruction 4: Past Light-Cone Depletion versus Spacelike Bell Tests, General Covariance, and the Born Rule}
+
+\begin{proposition}[Past Light-Cone Depletion and Competing-Risks Born-Rule Breakdown]
+\label{prop:pastcone}
+Suppose a localized boundary detection event $X \in \Mbound$ updates the bulk state and boundary stress-energy tensor $T^{\mu\nu}_{\mathrm{boundary}}$ retroactively along the causal past light cone $J^-(X)$ with local exit hazard rate $\Gamma_i(\mathbf{x}, t) = \gamma_0 \rho_i(\mathbf{x}, t)(\dot{S}_i/\kB)\Theta(\Delta S_i - \kB\ln 2)$. Then:
+\begin{enumerate}
+  \item[(i)] \emph{Spacelike Bell dilemma:} For spacelike-separated Bell measurements $X_A, X_B$ ($X_A \notin J^\pm(X_B)$), updating along $J^-(X_A)$ does not intersect $X_B$; reproducing loophole-free Bell violations ($S > 2$~\cite{hensen2015,storz2023}) via $J^-(X_A)$ requires retrocausal propagation back to the common source $X_0 \in J^-(X_A)\cap J^-(X_B)$, violating Measurement Independence $P(\lambda_0|x,y) = P(\lambda_0)$;
+  \item[(ii)] \emph{Bianchi-identity shockwave:} Modifying $T^{\mu\nu}_{\mathrm{boundary}}$ discontinuously across the null hypersurface $\partial J^-(X)$ where $T^{\mu\nu}_{\mathrm{bath}} = 0$ generates, for generic non-null-dust stress-energy ($[T^{\mu\nu}]k_\mu \neq 0$), a three-dimensional distributional divergence $\nabla_\mu(T^{\mu\nu}_{\mathrm{boundary}} + T^{\mu\nu}_{\mathrm{bath}}) \neq 0$ away from $X$, incompatible with Einstein's contracted Bianchi identity $\nabla_\mu G^{\mu\nu} = 0$ and not canceled by a four-dimensional point impulse at past vertices;
+  \item[(iii)] \emph{Born-rule distortion:} For two competing detectors $D_1, D_2$ with true Born weights $(p_1, p_2)$ ($p_1 + p_2 = 1$) and constant post-threshold dissipation rates $\dot{S}_1, \dot{S}_2 > 0$, competing first-passage hazard rates yield branching ratio
+  \begin{equation}
+  \label{eq:born_hazard}
+  P_{\mathrm{haz}}(D_1) = \frac{p_1 \dot{S}_1}{p_1 \dot{S}_1 + p_2 \dot{S}_2} \neq p_1 \quad (\dot{S}_1 \neq \dot{S}_2),
+  \end{equation}
+  while integrating a finite $1$-bit transition $\int(\dot{S}/\kB)\dd t = \ln 2$ gives a nonlinear click probability $P_{\mathrm{sat}}(p_1) = 1 - 2^{-\gamma_0 p_1} \neq p_1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), since $X_B \notin J^-(X_A)$, any causal path from $X_A$ to $X_B$ restricted to $J^-(X_A)$ must traverse $J^-(X_A)$ backward to $J^-(X_A)\cap J^-(X_B)$ before propagating forward to $X_B$. For (ii), across any smooth null boundary $\partial J^-(X)$ with normal $k_\mu$, a generic step jump $[T^{\mu\nu}]$ with $[T^{\mu\nu}]k_\mu \neq 0$ produces a surface-supported divergence $[T^{\mu\nu}]k_\mu\,\delta_{\partial J^-(X)}$; moreover, in SI units with $x^0 = ct$, a covariant point-source impulse requires $\frac{c}{\sqrt{-g}}\Delta P^\nu \delta^{(4)}(x - X)$ (correcting both the missing $1/\sqrt{-g}$ and missing factor $c$ in Ref.~\cite{cheung2026monograph}). For (iii), competing exponential waiting times $T_i \sim \mathrm{Exp}(\lambda_i)$ with $\lambda_i \propto p_i \dot{S}_i$ satisfy $\Pr(T_1 < T_2) = \lambda_1 / (\lambda_1 + \lambda_2)$, giving Eq.~\eqref{eq:born_hazard}; for a single mode with integrated hazard $\gamma_0 p_1 \ln 2$, $P_{\mathrm{sat}}(p_1) = 1 - \exp(-\gamma_0 p_1 \ln 2) = 1 - 2^{-\gamma_0 p_1}$ is strictly concave in $p_1$ and therefore cannot reproduce the linear Born rule on $(0,1)$ (lying strictly below $p_1$ everywhere on $(0,1)$ for $\gamma_0 \le (\ln 2)^{-1}$, and matching $p_1$ at most at a single isolated crossing for $\gamma_0 > (\ln 2)^{-1}$; e.g., $P_{\mathrm{sat}}(0.30) = 0.1877$ and $P_{\mathrm{sat}}(0.50) = 0.2929$ at $\gamma_0 = 1$).
+\end{proof}
+
+% =============================================================================
+\section{Theorem 1: Timeless Pre-Geometric Bulk Constraint and Emergent Information Metric}
+\label{sec:pw}
+
+Obstruction~1 is resolved by replacing the degenerate zero-metric manifold $g_{ij}^{\mathrm{bulk}} = 0$ with a \emph{pre-geometric physical constraint Hilbert space} $\Hbulk$ defined in the Page--Wootters relational formalism~\cite{page1983} and its relativistic Tomonaga--Schwinger extension~\cite{tomonaga1946,schwinger1948}. Because an ideal continuum clock operator $\hat{P}_C$ on $L^2(\mathbb{R})$ has purely continuous spectrum (so $\ker(\hat{\mathcal{C}}) \cap \Hkin = \{0\}$), rigorous continuum solutions reside in the dual space $\Phi'$ of a Gelfand triple (rigged Hilbert space) $\Phi \subset \Hkin \subset \Phi'$, whereas finite periodic clocks $\mathcal{H}_C = \mathbb{C}^{N_C}$ admit exact finite-norm null spaces $\ker(\hat{\mathcal{C}}) \subset \Hkin$ whenever $\operatorname{spec}(\hat{H}_S) \subset \operatorname{spec}(-\hat{P}_C)$ (as verified numerically in Module~1).
+
+\begin{theorem}[Timeless Bulk Projection and Emergent Fubini--Study Information Metric]
+\label{thm:pw}
+Let $\Phi \subset \Hkin = \mathcal{H}_C \otimes \mathcal{H}_S \subset \Phi'$ be a rigged kinematical Hilbert space comprising an ideal clock register $\mathcal{H}_C$ (with $[\hat{T}_C, \hat{P}_C] = i\hbar\hat{I}_C$, $\bra{t}_C \hat{P}_C = -i\hbar\partial_t \bra{t}_C$) and a quantum system $\mathcal{H}_S$ with self-adjoint Hamiltonian $\hat{H}_S$. Define the timeless bulk space $\Hbulk \equiv \{\kket{\Psi} \in \Phi' : \hat{\mathcal{C}}\kket{\Psi} = 0,\; \bra{t_0}_C\kket{\Psi} \in \mathcal{H}_S\}$ (a condition independent of $t_0$ by unitarity of $e^{-i\hat{H}_S t/\hbar}$) via
+\begin{equation}
+\label{eq:pw_constraint}
+\hat{\mathcal{C}}\kket{\Psi_{\mathrm{bulk}}} \equiv \left(\hat{P}_C \otimes \hat{I}_S + \hat{I}_C \otimes \hat{H}_S\right)\kket{\Psi_{\mathrm{bulk}}} = 0,
+\end{equation}
+equipped with the $t_0$-independent physical inner product $\langle\!\langle\Psi_0|\Psi_1\rangle\!\rangle_{\mathrm{phys}} \equiv \langle\!\langle\Psi_0|(\ket{t_0}_C\bra{t_0}_C \otimes \hat{I}_S)|\Psi_1\rangle\!\rangle$, and define the conditional boundary projection $\mathcal{P}_t: \Hbulk \to \mathcal{H}_S$ by $\ket{\psi(t)}_S \equiv \mathcal{P}_t\kket{\Psi_{\mathrm{bulk}}} = \bra{t}_C\kket{\Psi_{\mathrm{bulk}}}$ (coordinate kernel $K(\mathbf{x}, t) \equiv (\bra{t}_C \otimes \bra{\mathbf{x}}_S)\kket{\Psi_{\mathrm{bulk}}}$, normalized with $\|\ket{\psi(0)}_S\| = 1$). Then:
+\begin{enumerate}
+  \item[(i)] \emph{Strict bulk timelessness:} $\kket{\Psi_{\mathrm{bulk}}}$ is strictly invariant under the constraint flow $e^{-i\hat{\mathcal{C}}s/\hbar}\kket{\Psi_{\mathrm{bulk}}} = \kket{\Psi_{\mathrm{bulk}}}$ for all $s \in \mathbb{R}$, without any bulk spacetime metric $g_{ij}^{\mathrm{bulk}}$;
+  \item[(ii)] \emph{Derived boundary dynamics:} $\ket{\psi(t)}_S$ obeys the exact Schrödinger equation
+  \begin{equation}
+  \label{eq:pw_schrodinger}
+  i\hbar\frac{\partial}{\partial t}\ket{\psi(t)}_S = \hat{H}_S \ket{\psi(t)}_S, \qquad \|\ket{\psi(t)}_S\| = 1,
+  \end{equation}
+  and on a fixed flat Minkowski boundary $\Mbound = \mathbb{R}^{1,3}$ with formally Hermitian Dirac operator $\gamma^0\hat{\mathcal{C}}_{\mathrm{D}} = \gamma^0(i\hbar\gamma^\mu D_\mu - mc)$, any solution $K(x)$ obeys the covariant Kirchhoff--Huygens Cauchy integral $K(x) = \int_\Sigma \dd\Sigma_\mu(y)\,S(x,y)\gamma^\mu K_\Sigma(y)$ for future-directed surface element $\dd\Sigma_\mu(y)$ and causal homogeneous propagator $S(x,y) = i\hbar[S_R(x,y) - S_A(x,y)]$ (where $(i\hbar\gamma^\mu D_{x,\mu}-mc)S_{R/A}(x,y)=\delta^{(4)}(x-y)I_4$), satisfying $(i\hbar\gamma^\mu D_{x,\mu}-mc)S(x,y)=0$ and $S(t,\mathbf{x};t,\mathbf{y})=\gamma^0\delta^{(3)}(\mathbf{x}-\mathbf{y})$;
+  \item[(iii)] \emph{Riemannian emergent boundary information metric:} For any smooth unit-normalized parameter family $\theta^\mu \mapsto [\ket{\psi(\theta)}_S] \in \mathbb{P}(\mathcal{H}_S)$ generated by conditional projection (in particular $\theta^0 = t$ via $\ket{\psi(t)}_S = \mathcal{P}_t\kket{\Psi_{\mathrm{bulk}}}$), the pullback of the Fubini--Study metric on $\mathbb{P}(\mathcal{H}_S)$ defines a positive-semidefinite \emph{Riemannian} information-geometric metric tensor (proportional to the Quantum Fisher Information $I_{\mu\nu} = 4 g_{\mu\nu}^{\mathrm{FS}}$~\cite{braunstein1994}):
+  \begin{equation}
+  \label{eq:qfi_metric}
+  g_{\mu\nu}^{\mathrm{FS}}(\theta) = \operatorname{Re}\!\left(\langle\partial_\mu\psi|\partial_\nu\psi\rangle - \langle\partial_\mu\psi|\psi\rangle\langle\psi|\partial_\nu\psi\rangle\right).
+  \end{equation}
+  Along the emergent clock coordinate $t$, $g_{tt}^{\mathrm{FS}}(t) = (\Delta E / \hbar)^2 = \mathrm{const.} > 0$ for every non-stationary state, vanishing identically if and only if $\ket{\psi(0)}_S$ is an energy eigenstate ($\Delta E = 0$). (Note that $g_{\mu\nu}^{\mathrm{FS}}$ is a positive-semidefinite statistical metric on state space, distinct from the Lorentzian spacetime metric $g_{\mu\nu}^{\Mbound}$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Applying $\bra{t}_C$ to Eq.~\eqref{eq:pw_constraint} gives $(-i\hbar\partial_t + \hat{H}_S)\bra{t}_C\kket{\Psi_{\mathrm{bulk}}} = 0$, yielding Eq.~\eqref{eq:pw_schrodinger} without assuming any dispersion ansatz or pulling a dummy momentum variable outside a Fourier integral (fixing the calculus slip in Ref.~\cite{cheung2026monograph}). Self-adjointness of $\hat{H}_S$ ensures $\ket{\psi(t)}_S = e^{-i\hat{H}_S t/\hbar}\ket{\psi(0)}_S$, constant unit norm $\|\ket{\psi(t)}_S\| = \|\ket{\psi(0)}_S\| = 1$, and $t_0$-independence of $\langle\!\langle\Psi_0|\Psi_1\rangle\!\rangle_{\mathrm{phys}} = \langle\psi_0(t_0)|\psi_1(t_0)\rangle_S$. For the relativistic Dirac identity, applying Stokes' theorem to the bilinear current $J^\mu(y) = S_R(x,y)\gamma^\mu K(y)$ (conserved for $y \neq x$) over a slab bounded by $\Sigma$ and a Cauchy slice $\Sigma_f$ strictly to the future of $x$ ($x \in I^+(\Sigma)\cap I^-(\Sigma_f)$, so $x$ lies in the open interior and $S_R(x,y) = 0$ on $\Sigma_f$) uses $i\hbar\partial_{y,\mu}[S_R(x,y)\gamma^\mu K(y)] = -\delta^{(4)}(x-y)K(y)$ to yield $K(x) = i\hbar\int_\Sigma \dd\Sigma_\mu(y)\,S_R(x,y)\gamma^\mu K_\Sigma(y) = \int_\Sigma \dd\Sigma_\mu(y)\,S(x,y)\gamma^\mu K_\Sigma(y)$ (since $S_A(x,y)=0$ for $x\in I^+(\Sigma)$; the past case $x \in I^-(\Sigma)$ follows identically via $S_A(x,y)$ over a slab bounded below by a Cauchy slice strictly to the past of $x$ and above by $\Sigma$). Finally, substituting $\partial_t\ket{\psi} = -\frac{i}{\hbar}\hat{H}_S\ket{\psi}$ with unit norm into Eq.~\eqref{eq:qfi_metric} yields $g_{tt}^{\mathrm{FS}} = \hbar^{-2}(\langle\hat{H}_S^2\rangle - \langle\hat{H}_S\rangle^2) = (\Delta E/\hbar)^2$, replacing the degenerate zero pullback $\iota^* g^{\mathrm{bulk}} = 0$ with a well-defined statistical line element $\dd s_{\mathrm{FS}} = (\Delta E/\hbar)\dd t$.
+\end{proof}
+
+% =============================================================================
+\section{Theorem 2: Hopf Fibration and Relativistic Spinor--Gauge Upgrade}
+\label{sec:hopf}
+
+To salvage the $U(1)$ and $SU(2) \cong S^3$ phase-topology intuition of Ref.~\cite{cheung2026monograph} while eliminating every group-theoretic error in Obstruction~3, we unify $U(1)$ and $S^3$ via the Hopf fibration and extend the bundle to $\mathrm{Spin}^+(1,3) \cong SL(2,\mathbb{C})$ plus a dynamical principal $U(1)_{\mathrm{EM}}$ connection.
+
+\begin{theorem}[Hopf Monopole Holonomy and $SL(2,\mathbb{C})$ Chiral--Gauge Extension]
+\label{thm:hopf}
+\leavevmode
+\begin{enumerate}
+  \item[(i)] \emph{Hopf fibration and $4\pi$ spinor holonomy:} Identifying normalized two-component spinors $\chi \in \mathbb{C}^2$ ($\chi^\dagger\chi = 1$) with $S^3 \cong SU(2)$, quotienting by the overall $U(1)$ phase $\chi \sim e^{i\theta}\chi$ defines the exact principal $U(1)$-bundle (Hopf fibration)
+  \begin{equation}
+  \label{eq:hopf}
+  \begin{aligned}
+  U(1) \cong S^1 \hookrightarrow S^3 &\xrightarrow{\;\pi\;} \mathbb{C}P^1 \cong S^2, \\
+  \pi(\chi) &= \chi^\dagger\bm{\sigma}\chi = \mathbf{n}.
+  \end{aligned}
+  \end{equation}
+  In the local section $\chi(\vartheta,\varphi) = [\cos(\vartheta/2), e^{i\varphi}\sin(\vartheta/2)]^{\mathsf{T}}$, the canonical Berry--Simon connection $\mathcal{A} = i\chi^\dagger\dd\chi = -\sin^2(\vartheta/2)\,\dd\varphi$ has monopole curvature $\mathcal{F} = \dd\mathcal{A} = -\frac{1}{2}\sin\vartheta\,\dd\vartheta\wedge\dd\varphi$ and first Chern number $c_1 = \frac{1}{2\pi}\int_{S^2}\mathcal{F} = -1$. Transporting $\chi$ around a latitude loop enclosing solid angle $\Omega(\vartheta) = 2\pi(1-\cos\vartheta)$ yields exact Berry phase $\gamma_B(\vartheta) = -\frac{1}{2}\Omega(\vartheta)$~\cite{berry1984}; on the equator ($\Omega=2\pi$), $e^{i\gamma_B} = -1$, reproducing the same topological $-1$ spinor double-cover sign factor probed dynamically via $2\pi$ Larmor precession ($e^{-i\pi\sigma_z} = -I_2$) in neutron $4\pi$ interferometry~\cite{rauch1975,werner1975}.
+  \item[(ii)] \emph{Relativistic chirality via $SL(2,\mathbb{C})$ and Weyl--Dirac resolution:} Relativistic spin-$1/2$ boundary fields transform under $\mathrm{Spin}^+(1,3) \cong SL(2,\mathbb{C})$ (diffeomorphic as a manifold to $S^3 \times \mathbb{R}^3$), whose boosts $\exp(\mp\frac{1}{2}\bm{\eta}\cdot\bm{\sigma})$ split the bispinor $\Psi_{\mathrm{W}} = [K_L, K_R]^{\mathsf{T}}$ into inequivalent chiral representations $(\tfrac{1}{2},0)\oplus(0,\tfrac{1}{2})$. For a positive-helicity fermion boosted along $+z$ with rapidity $\eta = \operatorname{artanh}(v/c)$, the normalized Weyl weights satisfy
+  \begin{equation}
+  \label{eq:weyl_boost}
+  \frac{\|K_L(\eta)\|^2}{\|\Psi\|^2} = \frac{1}{1+e^{2\eta}}, \qquad \frac{\|K_R(\eta)\|^2}{\|\Psi\|^2} = \frac{1}{1+e^{-2\eta}},
+  \end{equation}
+  whereas transforming to the Dirac representation via $U_{\mathrm{W}\to\mathrm{D}} = \frac{1}{\sqrt{2}}\left(\begin{smallmatrix} I_2 & I_2 \\ -I_2 & I_2 \end{smallmatrix}\right)$ gives upper-component weight $\|\varphi_{\mathrm{up}}(\eta)\|^2/\|\Psi\|^2 = (1 + \operatorname{sech}\eta)/2$. At rest ($\eta = 0$), Weyl components are strictly equal ($\|K_L\|^2 = \|K_R\|^2 = 0.50$), whereas Dirac $\|\varphi_{\mathrm{up}}\|^2 = 1.00$---correcting the representation mismatch in Ref.~\cite{cheung2026monograph}.
+  \item[(iii)] \emph{Electromagnetic gauge connection versus photon helicity:} The electromagnetic 4-potential $A_\mu = (\Phi/c, -\mathbf{A})$ is an electrically neutral connection 1-form on a principal $U(1)_{\mathrm{EM}}$ bundle over $\Mbound$ (transforming inhomogeneously as $A_\mu \to A_\mu + \partial_\mu\alpha$, while charged matter transforms as $\Psi \to e^{-iq\alpha/\hbar}\Psi$). Massless spin-$1$ photons carry spacetime Poincaré little-group $SO(2)\subset ISO(2)$ helicity $\lambda = \pm 1$ and require the SI-consistent gauge-invariant Maxwell kinetic action $S_{\mathrm{EM}} = -\frac{1}{4\mu_0 c}\int_{\Mbound} F_{\mu\nu}F^{\mu\nu}\sqrt{-g}\,\dd^4 x$ ($F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$, dimensions $\mathrm{J\,s}$) to generate Maxwell dynamics $\nabla_\mu F^{\mu\nu} = \mu_0 J^\nu$.
+  \item[(iv)] \emph{Spin--statistics boundary condition:} Multi-fermion antisymmetry $K_{s_1 s_2}(\mathbf{x}_1,\mathbf{x}_2,t) = -K_{s_2 s_1}(\mathbf{x}_2,\mathbf{x}_1,t)$ (which exchanges both spatial coordinates and spin indices simultaneously, allowing symmetric spatial orbitals in spin-singlet $\mathrm{H}_2$ and resolving the internal contradiction of Ref.~\cite{cheung2026monograph}) follows on $(3+1)$D $\Mbound$ from relativistic microcausality and positive energy~\cite{streater1964}, not from $S^3$ rotational periodicity alone.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct substitution of $\chi(\vartheta,\varphi)$ gives $\mathcal{A}_\varphi = i\chi^\dagger\partial_\varphi\chi = -\sin^2(\vartheta/2)$ and $\partial_\vartheta\mathcal{A}_\varphi = -\frac{1}{2}\sin\vartheta$, so $c_1 = \frac{1}{2\pi}\int_0^{2\pi}\dd\varphi\int_0^\pi(-\frac{1}{2}\sin\vartheta)\dd\vartheta = -1$. In the Weyl representation ($\alpha_z = \mathrm{diag}(-\sigma_z,+\sigma_z)$, $\beta_{\mathrm{W}} = \left(\begin{smallmatrix}0&I_2\\I_2&0\end{smallmatrix}\right)$), applying the $SL(2,\mathbb{C})$ boost $S_{\mathrm{W}}(\eta) = \mathrm{diag}(e^{-\eta\sigma_z/2}, e^{+\eta\sigma_z/2})$ to the rest eigenstate $\frac{1}{\sqrt{2}}[1,0,1,0]^{\mathsf{T}}$ yields $[e^{-\eta/2},0,e^{+\eta/2},0]^{\mathsf{T}}/\sqrt{2\cosh\eta}$, satisfying $(mc^2\sinh\eta\,\alpha_z + mc^2\beta_{\mathrm{W}})\Psi_{\mathrm{W}} = (mc^2\cosh\eta)\Psi_{\mathrm{W}}$ and Eq.~\eqref{eq:weyl_boost}. Applying $U_{\mathrm{W}\to\mathrm{D}}$ yields $\varphi_{\mathrm{up}} = \frac{\cosh(\eta/2)}{\sqrt{\cosh\eta}}[1,0]^{\mathsf{T}}$ with squared norm $(1+\operatorname{sech}\eta)/2$, while any compact $SU(2)$ rotation $\mathrm{diag}(U,U)$ leaves $\|K_L\|^2 = \|K_R\|^2 = 0.50$ invariant. Under $A_\mu \to A_\mu + \partial_\mu\alpha$ and $\Psi \to e^{-iq\alpha/\hbar}\Psi$, $D_\mu\Psi = (\partial_\mu + \frac{iq}{\hbar}A_\mu)\Psi$ transforms covariantly as $e^{-iq\alpha/\hbar}D_\mu\Psi$, and with $\dd^4 x = c\,\dd t\,\dd^3 x$ the prefactor $(4\mu_0 c)^{-1}$ ensures $[S_{\mathrm{EM}}] = \mathrm{J\,s}$. Part (iv) follows from the Streater--Wightman theorem~\cite{streater1964}.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{simulations/figures/fig1_timeless_pw_and_hopf.pdf}
+\caption{Verification of Theorems~\ref{thm:pw} and~\ref{thm:hopf} (Modules~1 and~2, seed \texttt{20261206}). (a)~Non-circular Page--Wootters null-space solve of the full $512\times 512$ constraint $\hat{\mathcal{C}}\kket{\Psi_{\mathrm{bulk}}}=0$ ($N_C=128$, 4-level coupled Hermitian $\hat{H}_S$): conditional boundary projections $P_j(t_n)=|\langle j|\mathcal{P}_{t_n}\Psi_{\mathrm{bulk}}\rangle|^2$ (open markers) reproduce independent unitary Schrödinger evolution (lines) to $4.85\times 10^{-14}$, with constraint residual $\|\hat{\mathcal{C}}\kket{\Psi_{\mathrm{bulk}}}\|=9.6\times 10^{-14}$ and constant emergent Fubini--Study metric $g_{tt}^{\mathrm{FS}} = 1.133\,\omega_0^2$. (b)~Normalized spinor weights under $SL(2,\mathbb{C})$ boosts vs.\ compact $SU(2)\cong S^3$: compact $S^3$ rotations lock $\|K_L\|^2=\|K_R\|^2=0.50$, whereas $SL(2,\mathbb{C})$ boosts drive chiral splitting ($\|K_R\|^2\to 1$, $\|K_L\|^2\to 0$). At rest ($\eta=0$), Weyl $\|K_L\|^2=\|K_R\|^2=0.50$ contrasts with Dirac upper-component dominance $\|\varphi_{\mathrm{up}}\|^2=1.00$.}
+\label{fig:pw_hopf}
+\end{figure*}
+
+% =============================================================================
+\section{Theorem 3: Relativistic Bulk Invariants and Unruh--Bogoliubov Compatibility}
+\label{sec:qed}
+
+Obstruction~2 proves that integer particle count $N_{\mathrm{bulk}}$ cannot be a fundamental relativistic bulk invariant. Theorem~\ref{thm:qed} replaces $N_{\mathrm{bulk}}$ with exact gauge-invariant superselection operators and resolves the Unruh horizon paradox rigorously at the algebraic AQFT level.
+
+\begin{theorem}[Exact Relativistic Bulk Invariants and Bisognano--Wichmann KMS Compatibility]
+\label{thm:qed}
+In UV/IR-regulated second-quantized relativistic QED governed by Eq.~\eqref{eq:qed_hint} (and its continuum algebraic limit on $\Mbound$):
+\begin{enumerate}
+  \item[(i)] \emph{Exact conserved bulk invariants:} The global state trace $\Tr(\hat{\rho}_{\mathrm{bulk}}) = 1$, the normal-ordered asymptotic/regulated electric charge operator (including antifermions $\hat{d}^\dagger\hat{d}$)
+  \begin{equation}
+  \label{eq:qem}
+  \hat{Q}_{\mathrm{EM}} = q \sum_{s}\int \frac{\dd^3 p}{(2\pi\hbar)^3}\left(\hat{c}^\dagger_{\mathbf{p},s}\hat{c}_{\mathbf{p},s} - \hat{d}^\dagger_{\mathbf{p},s}\hat{d}_{\mathbf{p},s}\right),
+  \end{equation}
+  fermion-parity superselection $(-1)^{\hat{F}}$, and on flat Minkowski $\Mbound = \mathbb{R}^{1,3}$ the interacting Poincaré Casimirs $(\hat{P}^2, \hat{W}^2)$ strictly commute with $\hat{H}_{\mathrm{QED}}$: $[\hat{Q}_{\mathrm{EM}}, \hat{H}_{\mathrm{QED}}] = [(-1)^{\hat{F}}, \hat{H}_{\mathrm{QED}}] = 0$ (noting Haag's theorem caveat that continuum interacting QED lives in a unitarily inequivalent representation from free Fock space).
+  \item[(ii)] \emph{Non-relativistic EFT recovery:} In the low-energy matter sector ($E \ll 2mc^2$) where antiparticle excitations decouple ($\langle \hat{d}^\dagger\hat{d}\rangle \to 0$), the conserved bulk charge $\hat{Q}_{\mathrm{EM}}/q$ reduces identically to conserved integer fermion occupancy $N_{\mathrm{matter}} \in \mathbb{Z}_{\ge 0}$, recovering the non-relativistic regime of Postulate~1 as a rigorous effective field theory limit.
+  \item[(iii)] \emph{Bisognano--Wichmann KMS compatibility and regulated free-mode decomposition:} For interacting QED on $\mathbb{R}^{1,3}$, restricting the pure, timeless, charge-zero Minkowski vacuum algebraic state $\omega_M$ to the local gauge-invariant Type~$\mathrm{III}_1$ right Rindler wedge von Neumann algebra $\mathcal{A}(\mathcal{W}_R)$ yields an exact \emph{algebraic} Bisognano--Wichmann thermal KMS state with respect to the observer's proper-time-parametrized wedge Lorentz boost automorphism ($\eta = a\tau/c$) at inverse temperature $\beta_U = 2\pi c / (\hbar a)$ (dimensionless rapidity KMS parameter $2\pi$)~\cite{unruh1976,bisognano1975,bisognano1976}, while preserving global vacuum purity and global charge $\hat{Q}_{\mathrm{EM}} = 0$. In the regulated free-field sector where individual Rindler modes $\omega$ admit Fock factorizations, a single bosonic (photon) Rindler mode reduces to
+  \begin{equation}
+  \label{eq:unruh_kms}
+  \begin{aligned}
+  \hat{\rho}_{R,\omega} &= \Tr_{L,\omega}\!\left(\kket{\Omega_M}\bbra{\Omega_M}_\omega\right) \\
+  &= (1 - e^{-u})\sum_{n=0}^{\infty} e^{-nu}\ket{n}_\omega\bra{n}_\omega,
+  \end{aligned}
+  \end{equation}
+  with $u = \hbar\omega/(\kB T_U) = 2\pi c \omega / a$, Bose--Einstein occupancy $\langle\hat{N}_R(\omega)\rangle = (e^u - 1)^{-1}$, and single-mode entanglement entropy $S(\hat{\rho}_{R,\omega})/\kB = \frac{u}{e^u-1} - \ln(1 - e^{-u})$ (with free Dirac fermion modes obeying the Pauli counterpart $\hat{\rho}_{R,\omega}^F = (1+e^{-u})^{-1}\sum_{n=0}^1 e^{-nu}\ket{n}_\omega\bra{n}_\omega$, $\langle\hat{N}_R^F(\omega)\rangle = (e^u+1)^{-1}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Unitary evolution preserves $\Tr(\hat{\rho}_{\mathrm{bulk}}) = 1$ identically, and relativistic covariance of the interacting QED action ensures commutation of the full Poincaré generators (and hence Casimirs $\hat{P}^2, \hat{W}^2$) with $\hat{H}_{\mathrm{QED}}$ on $\mathbb{R}^{1,3}$. Every term in $\hat{\bar{\Psi}}\gamma^\mu\hat{A}_\mu\hat{\Psi}$ pairs one creation/annihilation operator of charge $+q$ ($\hat{c}^\dagger$ or $\hat{d}$) with one of charge $-q$ ($\hat{c}$ or $\hat{d}^\dagger$), leaving $\hat{Q}_{\mathrm{EM}}$ and fermion parity $(-1)^{\hat{F}}$ identically invariant; restricting to $\hat{N}_{e^+}=0$ yields $\hat{Q}_{\mathrm{EM}}/q = \hat{N}_{e^-}$. For (iii), the Bisognano--Wichmann theorem~\cite{bisognano1975,bisognano1976} identifies the Tomita--Takesaki modular group of $(\mathcal{A}(\mathcal{W}_R), \ket{\Omega_M})$ with wedge Lorentz boosts without requiring a continuum Hilbert factorization $\mathcal{H}_L \otimes \mathcal{H}_R$. In the regulated free bosonic mode sector, $\kket{\Omega_M}_\omega = \sqrt{1-e^{-u}}\sum_{n=0}^\infty e^{-nu/2}\ket{n}_{L,\omega}\ket{n}_{R,\omega}$ traces over $L$ directly to Eq.~\eqref{eq:unruh_kms}, yielding $\langle\hat{N}_R(\omega)\rangle = (e^u-1)^{-1}$ and $S(\hat{\rho}_{R,\omega})/\kB = \frac{u}{e^u-1}-\ln(1-e^{-u})$ (and similarly for the two-level fermionic Bogoliubov mode). Thus Rindler detector clicks reflect local wedge entanglement and acceleration work rather than frame-dependent depletion of a global bulk integer $N_{\mathrm{bulk}}$.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{simulations/figures/fig2_qft_charge_and_unruh.pdf}
+\caption{Verification of Obstruction~2 and Theorem~\ref{thm:qed} (Module~3). (a)~Strictly unitary ($\dot{S}=0$) evolution in a charge-conserving interacting fermion--antifermion--photon Fock model initialized at a single excited fermion ($\ket{\psi(0)}=\hat{c}_2^\dagger\ket{0}$, $N_{\mathrm{tot}}(0)=1$, $Q_{\mathrm{EM}}/q=+1$): total particle occupancy $\langle\hat{N}_{\mathrm{tot}}(t)\rangle$ oscillates across $[1.000, 2.296]$ via photon emission ($\langle\hat{N}_\gamma\rangle$) and pair creation ($\langle\hat{N}_{e^+}\rangle \le 0.259$), whereas exact invariants $\langle\hat{Q}_{\mathrm{EM}}\rangle/q \equiv 1$ and $\langle(-1)^{\hat{F}}\rangle \equiv -1$ remain constant to $2.7\times 10^{-15}$ ($\|[\hat{Q}_{\mathrm{EM}},\hat{H}]\|=0$). (b)~Regulated free-field single-mode bosonic Rindler--Minkowski two-mode squeezed vacuum ($n_{\max}=120$): reduced Rindler occupancy $\langle\hat{N}_R\rangle$ and single-mode entropy $S(\hat{\rho}_{R,\omega})/\kB$ match the exact Planckian KMS formulas to $4.4\times 10^{-16}$ while global purity $\Tr(\hat{\rho}_{\mathrm{global}}^2) \equiv 1$ and global charge $\hat{Q}_{\mathrm{global}}=0$ remain invariant across all accelerations.}
+\label{fig:qed_unruh}
+\end{figure*}
+
+Note also a subtle horizon boundary condition flagged in curved-spacetime extensions: the Tolman redshift law $T_{\mathrm{proper}}(r)\sqrt{g_{00}(r)} = T_\infty$ holds strictly for static observers in global thermal equilibrium, and becomes an ill-defined $0/0$ indeterminate form at an extremal black-hole horizon ($T_H = T_\infty \to 0$, $g_{00}(r_+) = 0$). Any covariant boundary instrument must therefore depend exclusively on local comoving internal entropy production $\Delta S_{\mathrm{proper}}$ of the detector bath rather than coordinate-dependent horizon temperatures.
+
+% =============================================================================
+\section{Theorem 4: Algebraic Bell--CHSH Saturation and Covariant Future-Causal Instruments}
+\label{sec:bell}
+
+To resolve Obstruction~4 while preserving multi-particle entanglement, exact Bell--CHSH violations, relativistic microcausality, and Born-rule consistency, we replace single-particle $K(\mathbf{x}, t)$ and retroactive $J^-(X)$ depletion with an algebraic boundary state coupled to smeared local CPTP instruments.
+
+\begin{theorem}[Microcausal Bell--CHSH, Unconditional Local Stress-Energy Conservation, and Bounded Kraus Born Completion]
+\label{thm:bell}
+Let $\omega_{\mathrm{bulk}}: \mathcal{A}(\Mbound) \to \mathbb{C}$ be an algebraic state induced by a timeless bulk density operator $\hat{\rho}_{\mathrm{bulk}}$ on the net of local boundary observable algebras $\{\mathcal{A}(\mathcal{O})\}$, satisfying spacelike microcausality $[\mathcal{A}(\mathcal{O}_A), \mathcal{A}(\mathcal{O}_B)] = 0$ for $\mathcal{O}_A \perp \mathcal{O}_B$, and let local smeared, gauge-invariant, fermion-parity-preserving boundary instruments $\mathcal{I}_A(a|x)$ and $\mathcal{I}_B(b|y)$ act inside $\mathcal{O}_A$ and $\mathcal{O}_B$ with trace-preserving Kraus completion $\sum_a \hat{K}_{a|x}^\dagger \hat{K}_{a|x} = \hat{I}$ (interfacing directly with the local ancilla-only Landauer gate of Ref.~\cite{cheung2026barriers}). Then:
+\begin{enumerate}
+  \item[(i)] \emph{Foliation independence and microcausal no-signaling:} Local spacelike instruments commute identically,
+  \begin{equation}
+  \label{eq:instr_comm}
+  \mathcal{I}_A(a|x)\circ\mathcal{I}_B(b|y) = \mathcal{I}_B(b|y)\circ\mathcal{I}_A(a|x),
+  \end{equation}
+  yielding strictly Lorentz-invariant joint probabilities $P(a,b|x,y) = \Tr[\mathcal{I}_A(a|x)\circ\mathcal{I}_B(b|y)(\hat{\rho}_{\mathrm{bulk}})]$ that obey exact \emph{Parameter Independence} ($P(a|x,y) = P(a|x)$) and \emph{Measurement Independence} ($P(\hat{\rho}_{\mathrm{bulk}}|x,y) = P(\hat{\rho}_{\mathrm{bulk}})$), with zero retrocausality;
+  \item[(ii)] \emph{Tsirelson saturation via Outcome Independence violation:} For a timeless $SU(2)$-singlet bulk state $\kket{\Psi^-} = (\ket{\uparrow\downarrow}-\ket{\downarrow\uparrow})/\sqrt{2}$ probed at angles $(a_0, b_0, a_1, b_1) = (0, \theta, 2\theta, 3\theta)$, the CHSH correlator satisfies $S(\theta) = |3\cos\theta - \cos 3\theta|$, saturating the Tsirelson bound $S(\pi/4) = 2\sqrt{2}$~\cite{bell1964,chsh1969,tsirelson1980} solely through violation of Jarrett's \emph{Outcome Independence}~\cite{jarrett1984} ($|P(a=+1|b=+1) - P(a=+1)| = \frac{1}{2}$ at $\alpha=\beta$);
+  \item[(iii)] \emph{Hypersurface conditioning vs.\ exact unconditional stress-energy conservation:} Replacing past-cone depletion $J^-(X)$ with covariant Tomonaga--Schwinger / Aharonov--Albert hypersurface conditioning~\cite{aharonov1981,tumulka2006}, the conditioned state $\hat{\rho}[\Sigma]$ on any spacelike Cauchy surface $\Sigma \subset \Mbound$ updates solely on records in $J^-(\Sigma)$ without modifying past records. Meanwhile, exact local covariant stress-energy conservation holds as a Heisenberg-operator (and \emph{unconditional / non-selective} expectation) identity for smeared local interactions supported in $\mathcal{O}_k$:
+  \begin{equation}
+  \label{eq:cov_tmunu}
+  \begin{aligned}
+  \nabla_\mu\!\left(\hat{T}^{\mu\nu}_{\mathrm{sys}} + \hat{T}^{\mu\nu}_{\mathrm{bath}}\right) &= 0, \\
+  \nabla_\mu \hat{T}^{\mu\nu}_{\mathrm{sys}}(x) &= -\sum_k \hat{f}^\nu_k(x), \quad \operatorname{supp}(\hat{f}^\nu_k) \subset \mathcal{O}_k,
+  \end{aligned}
+  \end{equation}
+  where any local interaction stress-energy $\hat{T}^{\mu\nu}_{\mathrm{int}}$ supported inside $\bigcup_k \mathcal{O}_k$ (and vanishing on $\partial\mathcal{O}_k$) is absorbed into $\hat{T}^{\mu\nu}_{\mathrm{bath}}$, and on flat $\Mbound = \mathbb{R}^{1,3}$ (or in locally inertial normal coordinates when $\mathcal{O}_k$ is small relative to the curvature scale) $\int_{\mathcal{O}_k}\langle\hat{f}^\nu_k(x)\rangle\sqrt{-g}\,\dd^4 x = c\,\Delta P^\nu_{\mathrm{bath},k} = -c\,\Delta P^\nu_{\mathrm{sys},k}$ (reducing in the classical point-event limit to $\langle\hat{f}^\nu_k(x)\rangle \to \frac{c}{\sqrt{-g}}\Delta P^\nu_{\mathrm{bath},k}\,\delta^{(4)}(x-X_k)$; on general curved spacetimes, conserved integrated impulses require contraction with a Killing vector field $\xi_\nu$, $\int_{\mathcal{O}_k}\xi_\nu\langle\hat{f}^\nu_k\rangle\sqrt{-g}\,\dd^4 x = c\,\Delta P_{\mathrm{bath},k}[\xi]$). Retarded gravitational backreaction of the unconditional stress-energy propagates strictly inside $J^+(\mathcal{O}_k)$ and preserves $\nabla_\mu G^{\mu\nu} = 0$, whereas feeding a single-branch hypersurface-conditioned expectation $\Tr[\hat{\rho}[\Sigma]\hat{T}^{\mu\nu}(x)]$ directly into semiclassical Einstein equations is hypersurface-dependent (and conditioning on $J^-(x)$ would introduce an analogous null-cone discontinuity on $\partial J^+(X_k)$);
+  \item[(iv)] \emph{Bounded bath-isometry Kraus Born-rule preservation:} Replacing competing-risks hazard rates $\Gamma_i \propto p_i\dot{S}_i$ with a unit-efficiency smeared local Kraus channel $\hat{K}_k = \hat{\Pi}_k^{(M)}\otimes\hat{V}_{\mathrm{bath},k}$, where $\hat{V}_{\mathrm{bath},k}$ is a \emph{bounded bath isometry} satisfying $\hat{V}_{\mathrm{bath},k}^\dagger \hat{V}_{\mathrm{bath},k} = \hat{I}_{\mathrm{bath}}$ (e.g., the unilateral Fock shift $\hat{S}^\dagger_{\mathrm{bath},k} = \sum_{n=0}^\infty \ket{n+1}\bra{n}_{\mathrm{bath},k}$ or a unitary Weyl displacement $\hat{D}_{\mathrm{bath},k}(\alpha_k)$, avoiding the unboundedness of $\hat{b}^\dagger_{\mathrm{bath},k}$), satisfies $\sum_k \hat{K}_k^\dagger \hat{K}_k = \hat{I}$ identically and guarantees exact Born weights $P(D_k) = \Tr(\hat{K}_k^\dagger \hat{K}_k \hat{\rho}) = p_k$ independently of arbitrary detector dissipation asymmetry $\dot{S}_1/\dot{S}_2$. (For fermion-exchange detection across spacelike-separated regions $\mathcal{O}_k$, composing commuting \emph{local binary CPTP instruments} $\mathcal{I}_k = \{\hat{K}_{1,k}, \hat{K}_{0,k}\}$---with bounded smeared operator $\hat{K}_{1,k} = \hat{\psi}^\dagger_{\mathrm{bath},\mathrm{sm}}(g_k)\hat{\Psi}_{\mathrm{sm}}(f_k)$ satisfying $\|\hat{K}_{1,k}\| \le 1$, and local no-click operator $\hat{K}_{0,k} = (\hat{I} - \hat{K}_{1,k}^\dagger\hat{K}_{1,k})^{1/2}$---yields Kraus operators lying in the local fermion-parity-even, global-charge-neutral algebra supported in $\mathcal{O}_k$ [entering the strictly locally $U(1)_{\mathrm{EM}}$-invariant observable algebra $\mathcal{A}(\mathcal{O}_k)$ once dressed with a Wilson line inside $\mathcal{O}_k$ or generated by a coincident-point local exchange interaction inside $\mathcal{O}_k$], preserves positivity and trace across the full multi-fermion Fock space, preserves microcausality and $(-1)^{\hat{F}}$, and on a single-fermion state with initially vacant bath ($\bar{n}_{\mathrm{bath},k} = 0$) yields the exact relativistic POVM probability $P(D_k) = (1 - \delta_k)[(1 - \epsilon_k)\,p_k + \epsilon_k]$ independently of $\dot{S}_1/\dot{S}_2$, where $\epsilon_k \equiv \|f_k^{(-)}\|_S^2 \in (0, 1)$ is the unavoidable Reeh--Schlieder / Paley--Wiener negative-frequency pair-creation dark-count floor for any compactly supported $f_k \in C_c^\infty(\mathcal{O}_k, \mathbb{C}^4)$ and $1 - \delta_k = \|g_k^{(+)}\|_S^2$ [exponentially suppressed for smooth switching $T_k \gg \hbar/(mc^2)$ in massive QED], recovering exact unit-efficiency single-click Born probabilities $P(D_k) = p_k$ in the non-relativistic / positive-frequency EFT limit $\epsilon_k, \delta_k \to 0$ of Theorem~\ref{thm:qed}(ii).)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because every Kraus operator $\hat{K}_{a|x} \in \mathcal{A}(\mathcal{O}_A)$ commutes with every $\hat{K}_{b|y} \in \mathcal{A}(\mathcal{O}_B)$, $\hat{K}_{a|x}\hat{K}_{b|y} = \hat{K}_{b|y}\hat{K}_{a|x}$, yielding Eq.~\eqref{eq:instr_comm} immediately. Summing over $b$ uses trace preservation $\sum_b \hat{K}_{b|y}^\dagger \hat{K}_{b|y} = \hat{I}$ to give $P(a|x,y) = \Tr(\hat{K}_{a|x}^\dagger \hat{K}_{a|x}\hat{\rho}_{\mathrm{bulk}}) = P(a|x)$ (exact Parameter Independence). For the singlet state, $E(\alpha,\beta) = -\cos(\alpha-\beta)$, giving $|E(0,\theta)+E(2\theta,\theta)+E(2\theta,3\theta)-E(0,3\theta)| = |3\cos\theta - \cos 3\theta| = 2\sqrt{2}$ at $\theta = \pi/4$. Path independence of $\hat{\rho}[\Sigma]$ follows directly from Eq.~\eqref{eq:instr_comm}. For (iii), diffeomorphism invariance of the local system--bath interaction action supported in $\bigcup_k \mathcal{O}_k$ implies $\nabla_\mu(\hat{T}^{\mu\nu}_{\mathrm{sys}} + \hat{T}^{\mu\nu}_{\mathrm{bath}}) = 0$ identically as a Heisenberg operator equation, with force density $\hat{f}^\nu_k = \nabla_\mu\hat{T}^{\mu\nu}_{\mathrm{bath}}|_{\mathcal{O}_k}$ vanishing outside $\mathcal{O}_k$; integrating over $\mathcal{O}_k$ with $\dd^4 x = c\,\dd t\,\dd^3 x$ yields $c\,\Delta P^\nu_{\mathrm{bath},k}$, and the retarded linearized metric perturbation sourced by $\langle\hat{T}^{\mu\nu}_{\mathrm{sys}} + \hat{T}^{\mu\nu}_{\mathrm{bath}}\rangle$ obeys $\nabla_\mu G^{\mu\nu} = 0$ with support inside $J^+(\mathcal{O}_k)$. For (iv), $\sum_k \hat{K}_k^\dagger\hat{K}_k = \sum_k \hat{\Pi}_k^{(M)}\otimes(\hat{V}_{\mathrm{bath},k}^\dagger\hat{V}_{\mathrm{bath},k}) = (\sum_k \hat{\Pi}_k^{(M)})\otimes\hat{I}_{\mathrm{bath}} = \hat{I}$, so $P(D_k) = \Tr(\hat{\Pi}_k^{(M)}\hat{\rho}_M) = p_k$ independently of $\dot{S}_1/\dot{S}_2$; for local binary fermion-exchange instruments, 4D spinor smearing $\hat{\Psi}_{\mathrm{sm}}(f_k) = \int_{\mathcal{O}_k} f_k^\dagger(x)\hat{\Psi}(x)\sqrt{-g}\,\dd^4 x$ ($f_k \in C_c^\infty(\mathcal{O}_k,\mathbb{C}^4)$, normalized in the causal-propagator norm so $\{\hat{\Psi}_{\mathrm{sm}}(f_k),\hat{\Psi}_{\mathrm{sm}}(f_k)^\dagger\}=\hat{I}$ and $\|\hat{K}_{1,k}\| \le 1$) guarantees $0 \le \hat{K}_{1,k}^\dagger\hat{K}_{1,k} \le \hat{I}$ on the full multi-fermion Fock space, eliminates ultraviolet localization divergences, and yields commuting fermion-parity-even local instruments whose Kraus operators act strictly inside $\mathcal{O}_k$ (and belong to $\mathcal{A}(\mathcal{O}_k)$ once locally gauge-dressed), preserving global $U(1)_{\mathrm{EM}}$ charge and $(-1)^{\hat{F}}$. Splitting $\hat{\Psi}_{\mathrm{sm}}(f_k) = \hat{C}(f_k^+) + \hat{D}^\dagger(f_k^-)$ with $\|f_k^+\|_S^2 + \|f_k^-\|_S^2 = 1$ (and similarly for $g_k$, where Paley--Wiener analyticity on the mass shell / Reeh--Schlieder enforces $\epsilon_k \equiv \|f_k^-\|_S^2 > 0$) directly evaluates $P(D_k) = \bra{\psi_1, 0_{\mathrm{bath}}}\hat{K}_{1,k}^\dagger\hat{K}_{1,k}\ket{\psi_1, 0_{\mathrm{bath}}} = (1-\delta_k)[(1-\epsilon_k)p_k + \epsilon_k]$.
+\end{proof}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{simulations/figures/fig3_bell_born_and_pbr.pdf}
+\caption{Verification of Obstruction~4 and Theorem~\ref{thm:bell} (Module~4). (a)~Algebraic microcausal Bell--CHSH sweep $S(\theta) = |3\cos\theta - \cos 3\theta|$ for a timeless $SU(2)$-singlet bulk state probed by commuting local instruments ($[\mathcal{I}_A, \mathcal{I}_B]=0$, commutation error $1.4\times 10^{-16}$): exact Tsirelson saturation $S(\pi/4) = 2.828427$ ($1.3\times 10^{-15}$ error) holds alongside exact Parameter Independence ($< 10^{-15}$) and zero retrocausality. (b)~Born-rule preservation audit across four decades of detector dissipation asymmetry $\dot{S}_1/\dot{S}_2 \in [10^{-2}, 10^2]$: naive competing-risks hazard rates (Eq.~\eqref{eq:born_hazard}) sweep $P_{\mathrm{haz}}(D_1)$ across $[0.0043, 0.9772]$ for true weight $p_1 = 0.30$ (matching only at $\dot{S}_1=\dot{S}_2$), whereas bounded bath-isometry Kraus completion ($\sum_k \hat{K}_k^\dagger\hat{K}_k=\hat{I}$, error $2.9\times 10^{-17}$) maintains exact $P(D_1) \equiv p_1$ everywhere.}
+\label{fig:bell_born}
+\end{figure*}
+
+% =============================================================================
+\section{Theorem 5: Projective Bulk Onticity and Empirical Equivalence Boundary}
+\label{sec:pbr}
+
+Finally, we resolve the ontic-space failure of Obstruction~3(iii) and state with complete precision what the upgraded timeless bulk--boundary framework can---and cannot---predict experimentally.
+
+\begin{theorem}[Projective Bulk $\psi$-Onticity and Reversible Empirical Equivalence]
+\label{thm:pbr}
+Define the bulk ontic state space as the projective timeless constraint ray space $\Lambda_{\mathrm{bulk}} \equiv \mathbb{P}(\Hbulk)$ rather than the four-dimensional manifold $S^1 \times S^3$. Then:
+\begin{enumerate}
+  \item[(i)] \emph{Isometric embedding and PBR consistency:} For any fixed clock/hypersurface slice $t_0$ (or $\Sigma_0$), the Page--Wootters / Tomonaga--Schwinger map $\mathcal{V}_{t_0}: \mathcal{H}_S \hookrightarrow \Hbulk$ is a linear isometry with respect to the physical inner product ($\langle\!\langle\mathcal{V}_{t_0}\psi_0 | \mathcal{V}_{t_0}\psi_1\rangle\!\rangle_{\mathrm{phys}} = \langle\psi_0|\psi_1\rangle$). Consequently, any two distinct pure boundary rays $[\ket{\psi_0}] \neq [\ket{\psi_1}]$ map to strictly distinct bulk rays $\lambda_0 \neq \lambda_1 \in \mathbb{P}(\Hbulk)$, assigning mutually singular Dirac-delta ontic measures ($\mu_{\psi_0} \perp \mu_{\psi_1}$, $\operatorname{supp}(\mu_{\psi_0})\cap\operatorname{supp}(\mu_{\psi_1}) = \emptyset$, classical overlap $\Delta(\psi_0, \psi_1) = \int \min(\dd\mu_{\psi_0}, \dd\mu_{\psi_1}) = 0$) and satisfying the Pusey--Barrett--Rudolph (PBR) Preparation Independence condition~\cite{pbr2012} via the Segre product embedding $\mathbb{P}(\mathcal{H}_{S_1})\times\mathbb{P}(\mathcal{H}_{S_2}) \hookrightarrow \mathbb{P}(\Hbulk)$ induced by $\mathcal{V}_{t_0}$ at fixed $t_0$;
+  \item[(ii)] \emph{Reversible Empirical Equivalence Theorem:} In the strictly reversible, zero-dissipation limit ($\dot{S}=0$, zero non-unitary instrument coupling), the upgraded timeless bulk--boundary formalism (Theorems~\ref{thm:pw}--\ref{thm:bell}) is mathematically and empirically equivalent to standard unitary quantum mechanics and relativistic quantum field theory on $\Mbound$. It automatically inherits all precision reversible experimental confirmations---including electron $g-2$~\cite{fan2023}, the hydrogen Lamb shift~\cite{bezginov2019}, neutron $4\pi$ interferometry~\cite{rauch1975,werner1975}, gravitational matter-wave interferometry~\cite{cow1975,overstreet2022}, and loophole-free spacelike Bell tests~\cite{hensen2015,storz2023}---while making \emph{zero} distinct empirical predictions in the $\dot{S}=0$ limit.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the finite periodic clock realization,
+\begin{equation}
+\label{eq:pw_isometry}
+\mathcal{V}_{t_0}\ket{\psi} = \frac{1}{\sqrt{N_C}}\sum_{n=0}^{N_C-1}\ket{t_n}_C \otimes e^{-i\hat{H}_S(t_n-t_0)/\hbar}\ket{\psi}_S,
+\end{equation}
+unitarity of $e^{-i\hat{H}_S(t_n-t_0)/\hbar}$ yields $\langle\!\langle\mathcal{V}_{t_0}\psi_0|\mathcal{V}_{t_0}\psi_1\rangle\!\rangle = \langle\psi_0|\psi_1\rangle$ (and identically under the rigged-Hilbert-space physical inner product $\langle\!\langle\cdot|\cdot\rangle\!\rangle_{\mathrm{phys}}$ of Theorem~\ref{thm:pw} in the continuum limit). Hence $|\langle\!\langle\Psi_0|\Psi_1\rangle\!\rangle_{\mathrm{phys}}| = 1 \iff |\langle\psi_0|\psi_1\rangle| = 1$, proving injectivity on projective rays $[\ket{\psi}] \mapsto [\kket{\Psi}]$ and mutual singularity $\mu_{\psi_0}\perp\mu_{\psi_1}$, which satisfies the PBR antidistinguishability constraint on $\{\ket{00},\ket{0+},\ket{+0},\ket{++}\}$. Independent preparations at $t_0$ map via $\mathcal{V}_{t_0}(\ket{\psi_A}\otimes\ket{\psi_B})$ to product-indexed rays in $\mathbb{P}(\Hbulk)$ (preserving Preparation Independence for shared-clock tensor states). Part (ii) follows directly because Theorems~\ref{thm:pw}--\ref{thm:bell} reproduce the exact unitary Schrödinger, Dirac, QED, and Wightman/AQFT expectation values on every Cauchy surface $\Sigma \subset \Mbound$ whenever non-unitary instrument channels are absent.
+\end{proof}
+
+\begin{remark}[Elimination of Redundant Textbook Corollaries and Speculative Horizon Heuristics]
+Because Theorem~\ref{thm:pbr}(ii) establishes exact empirical equivalence to unitary QM/QED in the reversible limit, standard consequences of the Schrödinger and Dirac equations---such as Sommerfeld--Dirac hydrogen fine structure and Heitler--London / configuration-interaction $\mathrm{H}_2$ covalent bonding---follow immediately as standard textbook corollaries rather than independent discriminating tests of a timeless bulk. Conversely, speculative quantum-gravity heuristics such as the Bekenstein--Mukhanov $4\ln(2)\,l_P^2$ black-hole area quantum lie outside unitary QM/QFT and are neither derived nor fixed by Theorems~\ref{thm:pw}--\ref{thm:pbr}.
+\end{remark}
+
+% =============================================================================
+\section{Numerical Verification Suite and Benchmark Audit}
+\label{sec:numerics}
+
+All obstructions (Propositions~\ref{prop:zerometric}--\ref{prop:pastcone}) and constructive theorems (Theorems~\ref{thm:pw}--\ref{thm:pbr}) are independently verified by the standalone, zero-SciPy Python suite \nolinkurl{simulate_timeless_bulk_v1.0.py} (\texttt{numpy>=1.26} and \texttt{matplotlib>=3.8} only, headless \texttt{Agg} backend, fixed PRNG seed \texttt{20261206}). Five deterministic modules verify every algebraic, spectral, and topological identity:
+\begin{enumerate}
+  \item \textbf{Module 1 (Non-Circular Page--Wootters Null-Space Solve \& QFI Metric):} On $\mathcal{H}_C \otimes \mathcal{H}_S$ ($N_C = 128$, random unitary-rotated 4-level $\hat{H}_S$ with commensurate spectrum $\{0,1,2,3\}\omega_0$), direct eigendecomposition of the full $512\times 512$ constraint matrix $\hat{\mathcal{C}} = \hat{P}_C\otimes\hat{I}_S + \hat{I}_C\otimes\hat{H}_S$ extracts the exact 4-dimensional null space $\ker(\hat{\mathcal{C}})$. Fixing only the initial slice at $t_0 = 0$ yields constraint residual $\|\hat{\mathcal{C}}\kket{\Psi_{\mathrm{bulk}}}\| = 9.61\times 10^{-14}$, non-circular boundary state error $4.85\times 10^{-14}$ against independent unitary Schrödinger evolution, Schrödinger residual $1.74\times 10^{-13}$, norm drift $7.55\times 10^{-14}$, constant emergent Fubini--Study metric $g_{tt}^{\mathrm{FS}} = 1.132954\,\omega_0^2$ (QFI $I_{tt} = 4.531814\,\omega_0^2$, max error $4.40\times 10^{-13}$, eigenstate value $6.86\times 10^{-14}$), and isometric inner-product preservation ($6.37\times 10^{-15}$; Fig.~\ref{fig:pw_hopf}a).
+  \item \textbf{Module 2 (Hopf $S^3$, Plaquette Chern Number \& $SL(2,\mathbb{C})$ Boosts):} Across 500 random $S^3$ spinors, $\pi(\chi)=\chi^\dagger\bm{\sigma}\chi \in S^2$ satisfies unit norm ($6.66\times 10^{-16}$) and $U(1)$ fiber invariance ($3.72\times 10^{-16}$). Gauge-invariant Fukui--Hatsugai--Suzuki~\cite{fukui2005} discrete plaquette summation over a $64\times 128$ spherical spinor mesh recovers $c_1 = -1.000000000000$ to machine precision (error $1.47\times 10^{-14}$), while 2000-step Pancharatnam--Berry loops along 45 latitudes match $\gamma_B(\vartheta) = -\pi(1-\cos\vartheta)$ to $9.94\times 10^{-7}$ (equator sign error $1.22\times 10^{-16}$; $SU(2)$ $2\pi$ flip error $1.73\times 10^{-16}$). Boosted Weyl--Dirac eigenstates over $\eta \in [0, 3]$ achieve eigenvalue error $1.79\times 10^{-15}$, confirming $\|K_L(0)\|^2 = 0.50$ vs.\ Dirac $\|\varphi_{\mathrm{up}}(0)\|^2 = 1.00$ and zero chiral drift ($3.33\times 10^{-16}$) under 100 random compact $SU(2)$ rotations (Fig.~\ref{fig:pw_hopf}b).
+  \item \textbf{Module 3 (Interacting QED Fock Toy Model \& Regulated Unruh Mode):} In a 136-dimensional Jordan--Wigner Fock space (two fermion modes $c_1, c_2$, antifermion $d$, cavity photon mode $a$ with $n_{\max}=16$, top-boundary truncation probability $2.24\times 10^{-19}$), $\|[\hat{Q}_{\mathrm{EM}}, \hat{H}]\| = \|[(-1)^{\hat{F}}, \hat{H}]\| = 0$ identically while $\|[\hat{N}_{\mathrm{tot}}, \hat{H}]\| = 15.95$. Strictly unitary evolution ($\dot{S}=0$) drives $\langle\hat{N}_{\mathrm{tot}}(t)\rangle \in [1.000, 2.296]$ ($\langle\hat{N}_{e^+}\rangle \le 0.259$) while conserving $\langle\hat{Q}_{\mathrm{EM}}\rangle/q = 1$ and $\langle(-1)^{\hat{F}}\rangle = -1$ to $2.66\times 10^{-15}$. Exact 121-level two-mode bosonic Rindler squeezing reproduces Planckian occupancy $(e^u - 1)^{-1}$ and single-mode entropy $S(\hat{\rho}_{R,\omega})/\kB$ to $4.44\times 10^{-16}$ with global purity drift $6.66\times 10^{-16}$ (Fig.~\ref{fig:qed_unruh}).
+  \item \textbf{Module 4 (Bell--CHSH \& Bounded Kraus Born Audit):} Commuting local instruments on the $SU(2)$ singlet achieve exact Tsirelson saturation $S(\pi/4) = 2.828427124746$ (error $1.33\times 10^{-15}$), commutation error $1.37\times 10^{-16}$, Parameter Independence error $2.22\times 10^{-16}$, Outcome Independence violation $0.500$, and bounded bath-isometry trace-preservation error $\|\sum_k \hat{K}_k^\dagger\hat{K}_k - \hat{I}\| = 2.88\times 10^{-17}$. Across $\dot{S}_1/\dot{S}_2 \in [10^{-2}, 10^2]$, naive competing-risks hazard rates distort $p_1 = 0.30$ across $[0.0043, 0.9772]$ (and single-detector finite saturation yields $P_{\mathrm{sat}}(0.30)=0.1877$), whereas bounded Kraus completion preserves $p_1$ identically (Fig.~\ref{fig:bell_born}).
+  \item \textbf{Module 5 (Brouwer--Montina Dimension \& PBR Basis):} The 4-state entangled PBR antidistinguishability basis on $\{\ket{00},\ket{0+},\ket{+0},\ket{++}\}$ verifies unitarity to $8.03\times 10^{-16}$ and zero forbidden-outcome probabilities ($0.00$), while Table~\ref{tab:benchmarks} contrasts the failure of $\Lambda_{\mathrm{int}} = S^1\times S^3$ (topological $\pi_1$ failure at $d=3$; dimensional failure $2d-2 > 4$ for $d \ge 4$) against primary experimental benchmarks.
+\end{enumerate}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.8cm} >{\raggedright\arraybackslash}p{3.8cm} @{}}
+\toprule
+\textbf{Exploratory Claim~\cite{cheung2026monograph}} & \textbf{Exact Obstruction (Sec.~\ref{sec:nogo})} & \textbf{Rigorous Upgrade (Theorems~\ref{thm:pw}--\ref{thm:pbr})} & \textbf{Numerical Verification} \\
+\midrule
+Zero-metric bulk $g_{ij}^{\mathrm{bulk}}=0$ \& $\dd/\dd t$ ODEs & Degenerate pullback $\iota^* g^{\mathrm{bulk}}=0$; external $t$ breaks timelessness & Rigged Page--Wootters $\hat{\mathcal{C}}\kket{\Psi_{\mathrm{bulk}}}=0$; Riemannian Fubini--Study / QFI metric on $\mathbb{P}(\mathcal{H}_S)$ & $\|\hat{\mathcal{C}}\kket{\Psi}\| = 9.61\times 10^{-14}$; state err $4.85\times 10^{-14}$; $g_{tt}^{\mathrm{FS}} = 1.133\,\omega_0^2$ \\
+Fixed integer $N_{\mathrm{bulk}}$ in QED \& Unruh frames & $[\hat{N}_{\mathrm{tot}}, \hat{H}_{\mathrm{int}}]\neq 0$; $g/2$ ($0.13\text{ ppt}$), Lamb shift; Rindler $\langle\hat{N}_R\rangle>0$ & Conserved $\hat{Q}_{\mathrm{EM}}$ (with $\hat{d}^\dagger\hat{d}$), $(-1)^{\hat{F}}$, $\Tr\hat{\rho}=1$; low-$E$ EFT $N_{\mathrm{matter}}$; algebraic BW KMS & $\|[\hat{Q}_{\mathrm{EM}},\hat{H}]\|=0$; $\Delta Q/q \le 2.7\times 10^{-15}$; Unruh err $4.4\times 10^{-16}$ \\
+$SU(2)\cong S^3$ chirality, $U(1)$ photon, $\Lambda = S^1\times S^3$ & Pseudoreal $\mathbf{2}\cong\bar{\mathbf{2}}$; neutral $A_\mu$ needs $F_{\mu\nu}$; $\pi_1$ ($d=3$) \& $2d-2 > 4$ ($d\ge 4$) & Hopf $S^1\hookrightarrow S^3\to S^2$ ($c_1=-1$); $SL(2,\mathbb{C})$ chiral bundle; $F_{\mu\nu}$ Maxwell; $\Lambda=\mathbb{P}(\Hbulk)$ & FHS $c_1=-1$ (err $1.5\times 10^{-14}$); Dirac err $1.8\times 10^{-15}$; isom.\ err $6.4\times 10^{-15}$ \\
+Past-cone $J^-(X)$ depletion \& hazard $\Gamma_i \propto p_i\dot{S}_i$ & Spacelike Bell retrocausality; $\nabla_\mu G^{\mu\nu}\neq 0$ on $\partial J^-(X)$; Born drift $[0.004,0.977]$ & Microcausal $[\mathcal{I}_A,\mathcal{I}_B]=0$; smeared unconditional Eq.~\eqref{eq:cov_tmunu}; bounded isometry Kraus & $S(\pi/4)=2.828427$; comm/no-sig $<2.3\times 10^{-16}$; Kraus err $2.9\times 10^{-17}$ \\
+\bottomrule
+\end{tabular}
+\caption{Consolidated structural obstruction and upgrade ledger mapping exploratory kinematic postulates of Ref.~\cite{cheung2026monograph} to Theorems~\ref{thm:pw}--\ref{thm:pbr} and their verification metrics in \nolinkurl{simulate_timeless_bulk_v1.0.py}.}
+\label{tab:ledger}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{4.1cm} @{}}
+\toprule
+\textbf{Physical / Formal Test} & \textbf{Primary Benchmark Value} & \textbf{Naive Kinematic Sector~\cite{cheung2026monograph}} & \textbf{Upgraded Theorems~\ref{thm:pw}--\ref{thm:pbr}} \\
+\midrule
+Electron $g-2$ anomaly~\cite{fan2023} & $a_e = 0.001\,159\,652\,180\,59(13)$ ($0.13\text{ ppt}$ in $g/2$, $0.11\text{ ppb}$ in $a_e$) & Excluded ($N_{\mathrm{bulk}}=\text{const} \Rightarrow a_e = 0$) & Exact QED recovery (Thm.~\ref{thm:qed}, Thm.~\ref{thm:pbr}(ii)) \\
+Hydrogen Lamb shift~\cite{bezginov2019} & $2S_{1/2}$--$2P_{1/2} \approx 1057.8\text{ MHz}$ & Excluded (single-particle Dirac $=0$) & Exact QED loop recovery (Thm.~\ref{thm:qed}) \\
+Neutron $4\pi$ spinor phase~\cite{rauch1975,werner1975} & $\Psi(2\pi) = -\Psi(0)$, $\Psi(4\pi)=+\Psi(0)$ & Consistent (but non-discriminating) & Hopf double-cover sign $c_1=-1$ (Thm.~\ref{thm:hopf}(i)) \\
+Gravitational phase~\cite{cow1975,overstreet2022} & Coherent $\Delta\phi_{\mathrm{grav}}$ ($\dot{S}=0$, $\Gamma=0$) & $g_{ij}^{\mathrm{bulk}}=0$ dynamically inert & Standard covariant $\Mbound$ dynamics (Thm.~\ref{thm:pbr}(ii)) \\
+Loophole-free Bell tests~\cite{hensen2015,storz2023} & $S = 2.0747 \pm 0.0033$ ($30\text{ m}$ transmons) & Fails $J^-(X)$ without retrocausality & Exact $S \le 2\sqrt{2}$, no-signaling (Thm.~\ref{thm:bell}) \\
+Ontic topology \& $2d-2$~\cite{montina2008} & $d=2\Rightarrow 2$; $d=3\Rightarrow 4$ ($\pi_1$ fails); $d=4\Rightarrow 6$; $d=1024\Rightarrow 2046$ & Fails $S^1\times S^3$ for $d \ge 3$ ($\pi_1$) and all $4$-manifolds for $d \ge 4$ & Exact on $\mathbb{P}(\Hbulk)$ (Thm.~\ref{thm:pbr}(i)) \\
+\bottomrule
+\end{tabular}
+\caption{Primary experimental and topological/dimensional benchmarks constraining the naive kinematic sector of Ref.~\cite{cheung2026monograph} versus the upgraded pre-geometric bulk--boundary architecture.}
+\label{tab:benchmarks}
+\end{table*}
+
+% =============================================================================
+\section{Discussion: Interface with Irreversible Boundary Instruments}
+\label{sec:discussion}
+
+Taken together with our companion study~\cite{cheung2026barriers}, this analysis completes the rigorous structural audit of both halves of the phase-boundary model~\cite{cheung2026monograph}:
+\begin{enumerate}
+  \item \textbf{What survives in the timeless bulk sector:} The core conceptual vision---a strictly timeless, metric-free pre-geometric bulk whose relational projections generate unitary $(3+1)$D boundary dynamics, whose spinor fiber carries Hopf $S^1 \hookrightarrow S^3 \to S^2$ monopole holonomy, and whose non-separable rays violate Bell inequalities without signaling or retrocausality---is mathematically realizable and completely consistent with relativistic QFT once upgraded via Theorems~\ref{thm:pw}--\ref{thm:pbr}.
+  \item \textbf{Where falsifiable physics must live:} By Theorem~\ref{thm:pbr}(ii), no experiment in the strictly reversible ($\dot{S}=0$) regime can distinguish the upgraded timeless bulk from textbook unitary QM/QFT; any attempt to deform reversible kinematics (such as enforcing fixed $N_{\mathrm{bulk}}$ or $S^1\times S^3$ ontic truncation) immediately collides with precision QED and entanglement bounds (Table~\ref{tab:benchmarks}). Every experimentally falsifiable deviation from standard quantum mechanics must therefore enter through the \emph{irreversible local boundary instrument sector}---where Ref.~\cite{cheung2026barriers} established that survival requires strictly local ancilla-only GKSL/CPTP channels with finite register memory $\tau_{\mathrm{reg}}$, escape from finite-$T$ Markovian isothermal two-level barriers (e.g., via non-Markovian or non-isothermal dynamics, enlarged ancillas $d_M \ge 3$ bypassing the two-level $SU(2)$ Mpemba obstruction, or fixed-duration engineered-bath temperature sweeps), exact trajectory heat bookkeeping retaining the irreducible bimodal quasistatic variance without nonlinear $\Sigma$-gating, and explicit compliance with break-even bosonic QEC photon-loss bounds.
+\end{enumerate}
+
+The present framework thus provides a clean, paradox-free relativistic kinematic foundation onto which any causally admissible, thermodynamically gated measurement instrument can be coupled without violating Lorentz covariance, gauge invariance, fermion-parity superselection, or unconditional local stress-energy conservation.
+
+\paragraph{Code and Data Availability.} All five numerical verification modules, JSON audit metrics (\nolinkurl{timeless_bulk_v1.0_results.json}), and vector figures (Figs.~\ref{fig:pw_hopf}--\ref{fig:bell_born}) are deterministically generated by the standalone PEP~723 script \nolinkurl{simulate_timeless_bulk_v1.0.py} (requiring only \texttt{numpy>=1.26} and \texttt{matplotlib>=3.8}, fixed seed \texttt{20261206}), archived alongside this manuscript.
+
+% =============================================================================
+{\small
+\begin{thebibliography}{31}
+\setlength{\itemsep}{1.5pt}
+\bibitem{cheung2026monograph} K. K. F. Cheung, ``Beyond Wavefunction Collapse: A Timeless Phase-Boundary Model with a Landauer Thermodynamic Gate (v3.2),'' Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24745133}.
+\bibitem{cheung2026barriers} K. K. F. Cheung, ``Four Causal and Thermodynamic Barriers to Landauer-Gated Wavefunction Collapse,'' Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24831023}.
+\bibitem{unruh1976} W. G. Unruh, ``Notes on black-hole evaporation,'' \textit{Phys. Rev. D} \textbf{14}, 870--892 (1976).
+\bibitem{bisognano1975} J. J. Bisognano and E. H. Wichmann, ``On the duality condition for a Hermitian scalar field,'' \textit{J. Math. Phys.} \textbf{16}, 985--1007 (1975).
+\bibitem{bisognano1976} J. J. Bisognano and E. H. Wichmann, ``On the duality condition for quantum fields,'' \textit{J. Math. Phys.} \textbf{17}, 303--321 (1976).
+\bibitem{reeh1961} H. Reeh and S. Schlieder, ``Bemerkungen zur Unit\"ar\"aquivalenz von Lorentzinvarianten Feldern,'' \textit{Nuovo Cimento} \textbf{22}, 1051--1068 (1961).
+\bibitem{malament1996} D. B. Malament, ``In Defense of Dogma: Why There Cannot Be a Relativistic Quantum Mechanics of (Localizable) Particles,'' in \textit{Perspectives on Quantum Reality}, edited by R. Clifton (Kluwer, Dordrecht, 1996), pp.~1--10.
+\bibitem{fan2023} X. Fan, T. G. Myers, B. A. D. Sukra, and G. Gabrielse, ``Measurement of the Electron Magnetic Moment,'' \textit{Phys. Rev. Lett.} \textbf{130}, 071801 (2023).
+\bibitem{bezginov2019} N. Bezginov, T. Valdez, M. Horbatsch, A. Marsman, A. C. Vutha, and E. A. Hessels, ``A measurement of the atomic hydrogen Lamb shift and the proton charge radius,'' \textit{Science} \textbf{365}, 1007--1012 (2019).
+\bibitem{streater1964} R. F. Streater and A. S. Wightman, \textit{PCT, Spin and Statistics, and All That} (W. A. Benjamin, New York, 1964).
+\bibitem{finkelstein1968} D. Finkelstein and J. Rubinstein, ``Connection between Spin, Statistics, and Kinks,'' \textit{J. Math. Phys.} \textbf{9}, 1762--1779 (1968).
+\bibitem{montina2008} A. Montina, ``Exponential complexity and ontological theories of quantum mechanics,'' \textit{Phys. Rev. A} \textbf{77}, 022104 (2008).
+\bibitem{hensen2015} B. Hensen \textit{et al.}, ``Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres,'' \textit{Nature} \textbf{526}, 682--686 (2015).
+\bibitem{storz2023} S. Storz \textit{et al.}, ``Loophole-free Bell inequality violation with superconducting circuits,'' \textit{Nature} \textbf{617}, 265--270 (2023).
+\bibitem{page1983} D. N. Page and W. K. Wootters, ``Evolution without evolution: Dynamics described by stationary observables,'' \textit{Phys. Rev. D} \textbf{27}, 2885--2892 (1983).
+\bibitem{tomonaga1946} S. Tomonaga, ``On a Relativistically Invariant Formulation of the Quantum Theory of Wave Fields,'' \textit{Prog. Theor. Phys.} \textbf{1}, 27--42 (1946).
+\bibitem{schwinger1948} J. Schwinger, ``Quantum Electrodynamics. I. A Covariant Formulation,'' \textit{Phys. Rev.} \textbf{74}, 1439--1461 (1948).
+\bibitem{braunstein1994} S. L. Braunstein and C. M. Caves, ``Statistical distance and the geometry of quantum states,'' \textit{Phys. Rev. Lett.} \textbf{72}, 3439--3443 (1994).
+\bibitem{berry1984} M. V. Berry, ``Quantal phase factors accompanying adiabatic changes,'' \textit{Proc. R. Soc. Lond. A} \textbf{392}, 45--57 (1984).
+\bibitem{rauch1975} H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess, and U. Bonse, ``Verification of coherent spinor rotation of fermions,'' \textit{Phys. Lett. A} \textbf{54}, 425--427 (1975).
+\bibitem{werner1975} S. A. Werner, R. Colella, A. W. Overhauser, and C. F. Eagen, ``Observation of the Phase Shift of a Neutron Due to Precession in a Magnetic Field,'' \textit{Phys. Rev. Lett.} \textbf{35}, 1053--1055 (1975).
+\bibitem{bell1964} J. S. Bell, ``On the Einstein Podolsky Rosen paradox,'' \textit{Physics Physique Fizika} \textbf{1}, 195--200 (1964).
+\bibitem{chsh1969} J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt, ``Proposed Experiment to Test Local Hidden-Variable Theories,'' \textit{Phys. Rev. Lett.} \textbf{23}, 880--884 (1969).
+\bibitem{tsirelson1980} B. S. Cirel'son, ``Quantum generalizations of Bell's inequality,'' \textit{Lett. Math. Phys.} \textbf{4}, 93--100 (1980).
+\bibitem{jarrett1984} J. P. Jarrett, ``On the physical significance of the locality conditions in the Bell arguments,'' \textit{No\^us} \textbf{18}, 569--589 (1984).
+\bibitem{aharonov1981} Y. Aharonov and D. Z. Albert, ``Can we make sense out of the measurement process in relativistic quantum mechanics?,'' \textit{Phys. Rev. D} \textbf{24}, 359--370 (1981).
+\bibitem{tumulka2006} R. Tumulka, ``A Relativistic Version of the Ghirardi--Rimini--Weber Model,'' \textit{J. Stat. Phys.} \textbf{125}, 821--840 (2006).
+\bibitem{pbr2012} M. F. Pusey, J. Barrett, and T. Rudolph, ``On the reality of the quantum state,'' \textit{Nat. Phys.} \textbf{8}, 475--478 (2012).
+\bibitem{cow1975} R. Colella, A. W. Overhauser, and S. A. Werner, ``Observation of Gravitationally Induced Quantum Interference,'' \textit{Phys. Rev. Lett.} \textbf{34}, 1472--1474 (1975).
+\bibitem{overstreet2022} C. Overstreet, P. Asenbaum, J. Curti, M. Kim, and M. A. Kasevich, ``Observation of a gravitational Aharonov--Bohm effect,'' \textit{Science} \textbf{375}, 226--229 (2022).
+\bibitem{fukui2005} T. Fukui, Y. Hatsugai, and H. Suzuki, ``Chern Numbers in Discretized Brillouin Zone: Efficient Method of Computing (Spin) Hall Conductances,'' \textit{J. Phys. Soc. Jpn.} \textbf{74}, 1674--1677 (2005).
+\end{thebibliography}
+}
+
+\end{document}

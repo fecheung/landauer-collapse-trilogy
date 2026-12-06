@@ -1,0 +1,563 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\definecolor{accent}{RGB}{24, 64, 118}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=accent,
+  urlcolor=accent,
+  citecolor=accent
+}
+
+\title{\textbf{\color{accent}Beyond Wavefunction Collapse: A Timeless Phase-Boundary Model with a Landauer Thermodynamic Gate}\\[0.4em]
+\large\textit{Formerly titled: A Timeless Circular-Phase Boundary Model of Quantum Mechanics with Landauer Thermodynamic Localization}}
+\author{Kam Kwong Felix Cheung\\
+\textit{Independent Researcher, Sydney, Australia}\\
+\small Working Pre-Print (Version 3.2 --- Illustrated, Simulation-Verified \& Calorimetry-Calibrated Edition)}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present a quantum-foundations framework in which conserved multi-particle states reside inside a timeless, zero-metric bulk space $\mathcal{B}$ with fixed integer occupancy $N_{\text{bulk}}$. Observable $(3+1)$D spacetime emerges as a dynamic boundary interface $\partial\mathcal{B}$ via phase-weighted boundary projection kernels. Massless spin-$1$ gauge bosons (photons) carry $U(1)$ circular-phase windings, while spin-$1/2$ fermions carry internal $SU(2)/S^3$ topological phase geometries. We show how standard non-relativistic Schr\"odinger wave mechanics, relativistic chiral Dirac spinors, atomic fine-structure quantization, and two-electron covalent bonding embed consistently within this boundary-projection interface in the zero-dissipation limit.
+
+Irreversible localization (effective wavefunction collapse) is formulated not as an ad-hoc spontaneous stochastic perturbation, but as an explicit thermodynamic exit gate triggered when local irreversible bath entropy production crosses the Landauer threshold, $\Delta S \ge k_B \ln 2$. Upon crossing this threshold, bulk occupancy updates along Lorentz-covariant past light cones $J^-(X)$. When the bath trigger depends strictly on local reservoir dissipation so that the ensemble channel remains linear and completely positive trace-preserving (CPTP), the framework preserves the No-Communication Theorem and eliminates spontaneous vacuum heating ($\Gamma = 0$ when $\dot{S}=0$). Finally, we provide quantitative benchmarks comparing post-reversal recoverable coherence against continuous Lindblad dissipation, two-arm weak-measurement calibration protocols, strong-coupling circuit QED scaling, curved-spacetime horizon bounds, superconducting vortex memory calorimetry, multi-qubit syndrome thresholds, mesoscopic bath fluctuation bounds, phase-space Wigner kurtosis null tests, Quantum Mpemba finite-time reset speedups, and discrete collision-cooling bounds.
+\end{abstract}
+
+\section{Core Postulates and Ontology}
+
+The framework rests upon four physical and mathematical postulates connecting timeless bulk states, emerging spacetime boundaries, and thermodynamic localization.
+
+\subsection{Postulate 1: Conserved Bulk Occupancy}
+Conserved multi-particle quantum states reside within a timeless, zero-metric bulk space $\mathcal{B}$. The interior metric vanishes identically ($g_{ij}^{\text{bulk}} = 0$), rendering temporal duration and spatial separation absent inside $\mathcal{B}$. Total particle occupancy $N_{\text{bulk}}$ is a conserved integer invariant, subject to depletion only via localized boundary exit gates:
+\begin{equation}
+\frac{dN_{\text{bulk}}}{dt} = -\int_{\partial\mathcal{B}} \Gamma(\mathbf{x}, t)\, d^3x
+\end{equation}
+where the local exit rate density $\Gamma(\mathbf{x}, t)$ has dimensions of $\text{L}^{-3}\text{T}^{-1}$.
+
+\subsection{Postulate 2: Internal Circular-Phase Geometry}
+Every excitation in $\mathcal{B}$ carries an internal geometric phase structure:
+\begin{itemize}
+  \item \textbf{Massless spin-$1$ photons:} Associated with a local $U(1)$ circular phase angle $\theta \in [0, 2\pi)$ and symmetric bosonic exchange ($e^{i2\pi} = +1$).
+  \item \textbf{Spin-$1/2$ fermions:} Associated with an $SU(2)$ topological phase over the $3$-sphere $S^3$, where spatial rotations act by quaternion multiplication and enforce the $4\pi$ periodicity ($\Psi \to -\Psi$ under $2\pi$ rotations).
+\end{itemize}
+
+\subsection{Postulate 3: Boundary Projection Interface}
+Observable $(3+1)$D spacetime emerges as a dynamic geometric boundary $\partial\mathcal{B}$. Physical wavefields are boundary amplitude projections $K(\mathbf{x}, t)$ (with dimensions $\text{L}^{-3/2}$ in three spatial dimensions) obtained from bulk phase projections onto $\partial\mathcal{B}$. The local observational permeability density $\rho(\mathbf{x}, t)$ (dimensions $\text{L}^{-3}$) is given by the squared modulus:
+\begin{equation}
+\rho(\mathbf{x}, t) = |K(\mathbf{x}, t)|^2, \qquad \tilde{\rho}(\mathbf{x}, t) \equiv \int_{V_{\text{det}}(\mathbf{x})} |K(\mathbf{x}', t)|^2\, d^3x' \in [0, 1]
+\end{equation}
+where $\tilde{\rho}(\mathbf{x}, t)$ denotes the dimensionless local probability weight inside a finite detector interaction volume $V_{\text{det}}(\mathbf{x})$.
+
+\subsection{Postulate 4: Landauer Thermodynamic Exit \& Past Light-Cone Depletion}
+Irreversible localization occurs when the local irreversible entropy production $\Delta S$ generated by interaction with a physical thermal measurement bath meets or exceeds the Landauer bound~\cite{landauer1961}:
+\begin{equation}
+\Delta S \ge k_B \ln 2
+\end{equation}
+The localized exit hazard rate density $\Gamma(\mathbf{x}, t)$ at a spacetime boundary event $X = (\mathbf{x}, t)$ is defined as:
+\begin{equation}
+\Gamma(\mathbf{x}, t) = \gamma_0 \, \rho(\mathbf{x}, t) \, \frac{\dot{S}}{k_B} \, \Theta(\Delta S - k_B \ln 2)
+\end{equation}
+where $\gamma_0$ is a dimensionless coupling constant, $\dot{S}$ is the rate of irreversible bath entropy production ($\dot{S}/k_B$ has dimensions $\text{T}^{-1}$), and $\Theta$ is the Heaviside step function. Because $\Delta S \ge k_B \ln 2$ is evaluated per completed elementary $1$-bit bath erasure transition---where $\int_{\text{event}} (\dot{S}/k_B)\,dt = \ln 2$ is fixed per completed erasure step---the integrated exit probability over a completed detection event depends solely on the spatial permeability weight $\int_{V_{\text{det}}} |K(\mathbf{x}, t)|^2\, d^3x$ and is independent of detector dissipation speed $\dot{S}$, preserving Born-rule branching ratios. When activated, bulk occupancy and stress-energy bookkeeping update covariantly along the past light cone $J^-(X)$ of the exit event $X$.
+
+\section{Embedding of Non-Relativistic Schr\"odinger Wave Mechanics}
+
+To verify consistency with standard non-relativistic quantum mechanics in the reversible, zero-dissipation limit ($\dot{S} = 0$, $\Delta S < k_B \ln 2$), consider a single-particle boundary amplitude kernel $K(\mathbf{x}, t)$ expanded over boundary momentum eigenstates $\mathbf{p}$ with bulk dispersion energy $E(\mathbf{p})$:
+\begin{equation}
+K(\mathbf{x}, t) = \int A(\mathbf{p}) \exp\!\left(\frac{i}{\hbar}(\mathbf{p}\cdot\mathbf{x} - E(\mathbf{p})t)\right) d^3p
+\end{equation}
+Differentiating with respect to boundary time $t$ yields $i\hbar \partial_t K(\mathbf{x}, t) = E(\mathbf{p}) K(\mathbf{x}, t)$. Imposing the non-relativistic dispersion relation $E(\mathbf{p}) = \mathbf{p}^2/(2m)$ with $\mathbf{p} \to -i\hbar\nabla$ and incorporating a conservative classical potential $V(\mathbf{x})$ (contributing a reversible local phase shift $\delta\phi = -V(\mathbf{x})\,dt/\hbar$) recovers the standard time-dependent Schr\"odinger equation:
+\begin{equation}
+i\hbar \frac{\partial K(\mathbf{x}, t)}{\partial t} = \left[ -\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf{x}) \right] K(\mathbf{x}, t)
+\end{equation}
+Because no irreversible bath work is performed ($\Delta S < k_B \ln 2$), $\Gamma(\mathbf{x}, t) = 0$ identically and boundary probability is strictly conserved: $\frac{d}{dt}\int_{\partial\mathcal{B}} |K(\mathbf{x}, t)|^2\, d^3x = 0$.
+
+\section{Double-Slit Interference and Delayed-Choice Quantum Erasure}
+
+\subsection{Reversible Which-Path Entanglement vs.\ Irreversible Landauer Localization}
+Consider a particle beam incident on a barrier with two slits (Slit A and Slit B). On a non-dissipative boundary interface ($\Delta S_{\text{slit}} < k_B \ln 2$), the projection decomposes coherently as $K_{\text{total}}(\mathbf{x}, t) = K_A(\mathbf{x}, t) + K_B(\mathbf{x}, t)$, producing standard interference fringes:
+\begin{equation}
+\rho(\mathbf{x}, t) = |K_A(\mathbf{x}, t)|^2 + |K_B(\mathbf{x}, t)|^2 + 2\,\text{Re}\!\left[K_A^*(\mathbf{x}, t) K_B(\mathbf{x}, t)\right]
+\end{equation}
+A critical distinction separates \emph{unitary entanglement} from \emph{thermodynamic localization}:
+\begin{enumerate}
+  \item \textbf{Unitary Which-Path Coupling ($\Delta S_{\text{bath}} = 0$):} If the particle entangles reversibly with an isolated cold ancilla mode without dissipating heat ($\Delta Q = 0$), tracing out the ancilla suppresses the \emph{marginal} screen interference fringes in agreement with standard quantum mechanics. However, because $\Gamma = 0$, both branches remain intact in $\mathcal{B}$, and full interference visibility ($\mathcal{V}_{\text{rev}} = 1$) remains recoverable in principle via a unitary disentangling or quantum-erasure operation.
+  \item \textbf{Irreversible Landauer Detection ($\Delta S_{\text{bath}} \ge k_B \ln 2$):} When a path-marking detector dissipates heat $\Delta Q \ge k_B T \ln 2$ into a thermal reservoir, the exit hazard $\Gamma(\mathbf{x}, t)$ activates for the entangled detector-ancilla channel at $X_{\text{det}}$, irreversibly eliminating the complementary branch along $J^-(X_{\text{det}})$ while leaving the matter particle's occupancy $N_{\text{matter}} = 1$ intact on $\partial\mathcal{B}$ in a projected single-slit state ($K_A$ or $K_B$). Thereafter, even an optimal unitary reversal operation cannot restore coherence ($\mathcal{V}_{\text{rev}} = 0$), leaving the classical ensemble distribution:
+\end{enumerate}
+\begin{equation}
+\rho_{\text{classical}}(\mathbf{x}, t) = |K_A(\mathbf{x}, t)|^2 + |K_B(\mathbf{x}, t)|^2
+\end{equation}
+
+\subsection{Delayed-Choice Quantum Erasure Without Retrocausality}
+In a delayed-choice quantum eraser, entangled photon pairs are generated such that the signal photon reaches a primary detector at $X_{\text{signal}}$ while the idler photon traverses an optical interferometer toward $X_{\text{idler}}$. Because the interior bulk $\mathcal{B}$ is zero-metric ($g_{ij}^{\text{bulk}} = 0$), joint phase correlations persist globally across $\mathcal{B}$ regardless of spacelike or timelike separation between $X_{\text{signal}}$ and $X_{\text{idler}}$:
+\begin{enumerate}
+  \item \textbf{Path Information Erased:} Irreversible entropy production ($\Delta S \ge k_B \ln 2$) occurs at a path-indistinguishable idler exit gate. Conditional coincidence subsets preserve joint phase alignment, recovering interference fringes.
+  \item \textbf{Path Information Measured:} Irreversible entropy production occurs at a path-discriminating idler exit gate, locking out the complementary path branch.
+\end{enumerate}
+In neither case does the signal photon's marginal distribution change prior to classical coincidence sorting, avoiding retrocausal signaling.
+
+\section{Entanglement, Pauli Exclusion, and No-Communication}
+
+\subsection{Two-Body Joint Boundary Kernel and Exchange Antisymmetry}
+For two identical spin-$1/2$ fermions in $\mathcal{B}$, the joint boundary projection kernel is $K(\mathbf{x}_1, \mathbf{x}_2, t)$. Motivated by Postulate 2 and consistent with the relativistic spin--statistics theorem, exchanging two identical spin-$1/2$ fermions induces a $2\pi$ topological twist in internal $SU(2)/S^3$ phase space, imparting a sign factor of $-1$:
+\begin{equation}
+K(\mathbf{x}_1, \mathbf{x}_2, t) = -K(\mathbf{x}_2, \mathbf{x}_1, t) \implies K(\mathbf{x}, \mathbf{x}, t) = 0
+\end{equation}
+enforcing the Pauli Exclusion Principle on the boundary interface $\partial\mathcal{B}$.
+
+\subsection{No-Communication Theorem, CPTP Linearity, and Bell Correlations}
+Let subsystem A occupy boundary region $\Omega_A$ and subsystem B occupy a spacelike-separated region $\Omega_B$, described jointly by density operator $\hat{\rho}_{AB}$. Alice's reduced density operator is $\hat{\rho}_A = \text{Tr}_B(\hat{\rho}_{AB})$, with spatial density $\rho_A(\mathbf{x}_1, t) = \langle \mathbf{x}_1 | \hat{\rho}_A | \mathbf{x}_1 \rangle$.
+
+\paragraph{Local Unitary Operations.} If Bob applies any local unitary $\hat{U}_B = \exp(-i\hat{H}_B t/\hbar)$ acting exclusively on $\Omega_B$, cyclic invariance of the partial trace ($\hat{U}_B^\dagger \hat{U}_B = \hat{I}_B$) guarantees:
+\begin{equation}
+\hat{\rho}'_A = \text{Tr}_B\!\left[ (\hat{I}_A \otimes \hat{U}_B)\,\hat{\rho}_{AB}\,(\hat{I}_A \otimes \hat{U}_B^\dagger) \right] = \text{Tr}_B(\hat{\rho}_{AB}) = \hat{\rho}_A
+\end{equation}
+
+\paragraph{Non-Unitary Landauer Exit Gate.} When Bob triggers a local dissipative measurement ($\Delta S_B \ge k_B \ln 2$) governed by the Lindblad master equation of Section~\ref{sec:fock} with local jump operators $\hat{L}_{\text{exit}, B} = \hat{I}_A \otimes \hat{M}_B$, the resulting finite-time evolution $\mathcal{E}_B(\hat{\rho}_{AB}) = \sum_\alpha (\hat{I}_A \otimes \hat{K}_{B,\alpha})\,\hat{\rho}_{AB}\,(\hat{I}_A \otimes \hat{K}_{B,\alpha}^\dagger)$ is completely positive and trace-preserving (CPTP, $\sum_\alpha \hat{K}_{B,\alpha}^\dagger \hat{K}_{B,\alpha} = \hat{I}_B$). Taking the partial trace over $B$ yields:
+\begin{equation}
+\hat{\rho}'_A = \text{Tr}_B\!\left[\mathcal{E}_B(\hat{\rho}_{AB})\right] = \text{Tr}_B\!\left[ \left(\hat{I}_A \otimes \sum_\alpha \hat{K}_{B,\alpha}^\dagger \hat{K}_{B,\alpha}\right) \hat{\rho}_{AB} \right] = \hat{\rho}_A
+\end{equation}
+\textbf{Linearity Constraint (Gisin's Theorem):} Strict compliance with the No-Communication Theorem requires that the ensemble master equation remain \emph{linear} in $\hat{\rho}_{AB}$. Accordingly, the activation gate $\Theta(\Delta S_B - k_B \ln 2)$ is determined strictly by the local macroscopic reservoir heat transfer $\Delta Q_B / T_B$ (state-independent of Alice's basis choice), and amplitude-dependent latency $\tau_{\text{exit}}$ (Section~\ref{sec:sigmoid}) acts as a conditional single-trajectory waiting time whose ensemble average preserves the linear CPTP channel. While spacelike Bell correlations reside non-locally within the timeless zero-metric bulk $\mathcal{B}$, all local records and stress-energy transfers on $\partial\mathcal{B}$ respect Lorentz covariance along $J^-(X_B)$, prohibiting superluminal signaling.
+
+\section{Relativistic Chiral $S^3$ Spinors and the Dirac Equation}
+
+For a massive spin-$1/2$ fermion with internal $SU(2) \cong S^3$ phase geometry, the boundary projection decomposes into Left-handed ($K_L$) and Right-handed ($K_R$) two-component Weyl spinor channels coupled via rest-mass phase mixing $\omega_m = mc^2/\hbar$. With $\mathbf{p} = -i\hbar\nabla$, the Weyl-chiral evolution equations are:
+\begin{align}
+i\hbar \frac{\partial K_L}{\partial t} &= +i\hbar c (\boldsymbol{\sigma}\cdot\nabla) K_L + mc^2 K_R = -c(\boldsymbol{\sigma}\cdot\mathbf{p}) K_L + mc^2 K_R \\
+i\hbar \frac{\partial K_R}{\partial t} &= -i\hbar c (\boldsymbol{\sigma}\cdot\nabla) K_R + mc^2 K_L = +c(\boldsymbol{\sigma}\cdot\mathbf{p}) K_R + mc^2 K_L
+\end{align}
+Combining $\Psi(\mathbf{r}, t) = [K_L(\mathbf{r}, t), K_R(\mathbf{r}, t)]^T$ into a four-component Dirac bispinor and introducing an external scalar potential $V(\mathbf{r})$ yields the $(3+1)$D relativistic Dirac equation in the standard Weyl representation, with $\boldsymbol{\alpha} = \operatorname{diag}(-\boldsymbol{\sigma}, +\boldsymbol{\sigma})$ and $\beta = \operatorname{off-diag}(I_2, I_2)$:
+\begin{equation}
+i\hbar \frac{\partial \Psi(\mathbf{r}, t)}{\partial t} = \left[ -i\hbar c (\boldsymbol{\alpha}\cdot\nabla) + \beta mc^2 + V(\mathbf{r})I_4 \right] \Psi(\mathbf{r}, t)
+\end{equation}
+Explicit block expansion confirms $-i\hbar c(\boldsymbol{\alpha}\cdot\nabla)\Psi = [+i\hbar c(\boldsymbol{\sigma}\cdot\nabla)K_L,\, -i\hbar c(\boldsymbol{\sigma}\cdot\nabla)K_R]^T$, matching Eqs.~(12)--(13) identically.
+
+\section{Three-Dimensional Atomic Structure, Fine Structure, and Covalent Bonding}
+
+\subsection{Atomic Orbital Quantization and Sommerfeld--Dirac Fine Structure}
+Inserting the central Coulomb potential $V(r) = -Ze^2/(4\pi\varepsilon_0 r)$ into the boundary Dirac equation yields four-component relativistic bispinor eigenstates $\Psi_{n,\kappa,m_j}(r,\theta,\phi)$ labeled by principal quantum number $n$, Dirac spin-orbit quantum number $\kappa = \pm(j + \tfrac{1}{2})$, and total angular momentum projection $m_j$ (whose upper component reduces in the non-relativistic limit $v \ll c$ to the standard Pauli orbitals $R_{n,l}(r)Y_{l,m}(\theta,\phi)\chi_s$). The exact Sommerfeld--Dirac energy spectrum is:
+\begin{equation}
+E_{n,j} = mc^2 \left[ 1 + \left( \frac{Z\alpha_{\text{fs}}}{n - (j + \tfrac{1}{2}) + \sqrt{(j + \tfrac{1}{2})^2 - (Z\alpha_{\text{fs}})^2}} \right)^2 \right]^{-1/2}
+\end{equation}
+where $\alpha_{\text{fs}} = e^2/(4\pi\varepsilon_0\hbar c) \approx 1/137.036$. For atomic hydrogen ($Z=1$, $n=2$), the leading-order fine-structure splitting between $2p_{3/2}$ and $2p_{1/2}$ is:
+\begin{equation}
+\Delta E_{\text{fine}} = E(2p_{3/2}) - E(2p_{1/2}) \approx \frac{1}{32}mc^2\alpha_{\text{fs}}^4 \approx 4.53 \times 10^{-5}\text{ eV}
+\end{equation}
+matching the exact Sommerfeld--Dirac difference ($4.5284 \times 10^{-5}\text{ eV}$) to four significant digits.
+
+\subsection{Two-Electron Covalent Bonding in Molecular Hydrogen ($\text{H}_2$)}
+For two protons at $\mathbf{R}_A, \mathbf{R}_B$ and two electrons ($N_{\text{bulk}} = 2$), antisymmetric spin-singlet pairing ($\chi_0$) enforces a symmetric spatial projection $\Psi_S(\mathbf{r}_1, \mathbf{r}_2) \propto [\psi_A(\mathbf{r}_1)\psi_B(\mathbf{r}_2) + \psi_A(\mathbf{r}_2)\psi_B(\mathbf{r}_1)]$ below the Landauer threshold ($\Gamma = 0$). Standard unoptimized Heitler--London evaluation ($Z=1$) yields $R_{\text{eq}} \approx 0.87\text{ \AA}$ and $D_e \approx 3.14\text{ eV}$; variational nuclear-charge screening ($\zeta \approx 1.166$) improves this to $R_{\text{eq}} \approx 0.743\text{ \AA}$ and $D_e \approx 3.78\text{ eV}$; and systematically including explicit inter-electronic correlation in the reversible boundary Schr\"odinger equation converges to the experimental equilibrium bond length $R_{\text{eq}} = 0.741\text{ \AA}$ and dissociation energy $D_e = 4.747\text{ eV}$ ($D_0 = 4.478\text{ eV}$) without empirical parameters.
+
+\section{Gauge Photons, Local $U(1)$ Coupling, and Bulk Fock Space}
+\label{sec:fock}
+
+\subsection{Massless Weyl Modes vs.\ Local $U(1)$ Spin-$1$ Gauge Photons}
+Setting $m = 0$ in Eqs.~(12)--(13) decouples $K_L$ and $K_R$ into massless chiral \emph{spin-$1/2$ Weyl modes} propagating at $c$. By contrast, massless \emph{spin-$1$ photons} enter as the gauge boson field $A_\mu = (\Phi/c, \mathbf{A})$ required to preserve local $U(1)$ boundary phase invariance $K(\mathbf{r}, t) \to K(\mathbf{r}, t)\exp(iq\alpha(\mathbf{r}, t)/\hbar)$. Minimal coupling replaces $\nabla \to \mathbf{D} = \nabla - \frac{iq}{\hbar}\mathbf{A}(\mathbf{r}, t)$ and $\partial_t \to D_0 = \partial_t + \frac{iq}{\hbar}\Phi(\mathbf{r}, t)$, recovering Maxwell electrodynamics on $\partial\mathcal{B}$ with symmetric bosonic two-photon exchange ($K_\gamma(1,2) = +K_\gamma(2,1)$).
+
+\subsection{Second-Quantized Bulk Fock Space and Quantum-Trajectory Unraveling}
+We elevate the fixed-occupancy kernel to a second-quantized Fock space $\mathcal{H}_{\text{Fock}} = \bigoplus_{N=0}^\infty \mathcal{H}_{\text{bulk}}^{(N)}$ over the timeless bulk vacuum $|0\rangle_{\text{bulk}}$, equipped with canonical bosonic operators $[\hat{a}(\mathbf{k}, \lambda), \hat{a}^\dagger(\mathbf{k}', \lambda')] = \delta_{\lambda\lambda'}\delta^{(3)}(\mathbf{k}-\mathbf{k}')$ and fermionic operators $\{\hat{c}(\mathbf{p}, s), \hat{c}^\dagger(\mathbf{p}', s')\} = \delta_{ss'}\delta^{(3)}(\mathbf{p}-\mathbf{p}')$. The bulk occupancy operator is:
+\begin{equation}
+\hat{N}_{\text{bulk}} = \int d^3p \sum_s \hat{c}^\dagger(\mathbf{p}, s)\hat{c}(\mathbf{p}, s) + \int d^3k \sum_\lambda \hat{a}^\dagger(\mathbf{k}, \lambda)\hat{a}(\mathbf{k}, \lambda)
+\end{equation}
+yielding $K_N(\mathbf{x}_1,\dots,\mathbf{x}_N,t) = \frac{1}{\sqrt{N!}}\langle 0_{\text{bulk}} | \hat{\Psi}_{\text{boundary}}(\mathbf{x}_1, t)\cdots\hat{\Psi}_{\text{boundary}}(\mathbf{x}_N, t)|\Phi_{\text{bulk}}\rangle$. Below the Landauer threshold ($\Delta S < k_B \ln 2$), local $U(1)$ vertices $\hat{H}_{\text{int}} = q\int_{\partial\mathcal{B}} \hat{\bar{\Psi}}_{\text{boundary}}\gamma^\mu\hat{A}_\mu\hat{\Psi}_{\text{boundary}}\,d^3x$ generate reversible virtual fluctuations and coherent emission.
+
+Crossing $\Delta S \ge k_B \ln 2$ activates an exit jump operator. For \emph{absorptive detection} ($|N\rangle_{\text{bulk}} \to |N-1\rangle_{\text{bulk}}$), the exit operator is:
+\begin{equation}
+\hat{L}_{\text{exit}}(X) = \sqrt{\gamma_0 \frac{\dot{S}}{k_B} \Theta(\Delta S - k_B \ln 2)}\, \hat{\Psi}_{\text{boundary}}(X)
+\end{equation}
+whereas for \emph{quantum non-demolition (QND) pointer readout} (e.g., dispersive superconducting qubit measurement in Section~\ref{sec:protocol}), the jump acts on an entangled bath ancilla mode,
+\[\hat{L}_{\text{exit},k} = \sqrt{\gamma_0 \frac{\dot{S}}{k_B}\Theta(\Delta S - k_B \ln 2)}\,(\hat{\Pi}_k \otimes \hat{b}_{\text{bath}}),\]
+preserving matter particle occupancy $N_{\text{matter}}$ while projecting onto pointer subspace $\hat{\Pi}_k$. At the ensemble level, exact trace preservation $\text{Tr}(\hat{\rho}_{\text{bulk}}) = 1$ is guaranteed by the Lindblad master equation:
+\begin{equation}
+\frac{d\hat{\rho}_{\text{bulk}}}{dt} = -\frac{i}{\hbar}[\hat{H}_{\text{eff}}, \hat{\rho}_{\text{bulk}}] + \int_{\partial\mathcal{B}} d^3x \left( \hat{L}_{\text{exit}}(\mathbf{x})\hat{\rho}_{\text{bulk}}\hat{L}_{\text{exit}}^\dagger(\mathbf{x}) - \frac{1}{2}\left\{\hat{L}_{\text{exit}}^\dagger(\mathbf{x})\hat{L}_{\text{exit}}(\mathbf{x}), \hat{\rho}_{\text{bulk}}\right\} \right)
+\end{equation}
+Single-shot definite measurement outcomes are represented by the piecewise-deterministic stochastic quantum-trajectory unraveling of Eq.~(19), in which jump times follow the hazard rate $\Gamma(\mathbf{x}, t)$ while the ensemble average recovers the linear CPTP master equation.
+
+\section{Falsifiable Predictions, Benchmarks, and Theoretical Comparisons}
+
+\subsection{Relation to Existing Frameworks}
+Table~\ref{tab:comparison} summarizes how the Landauer thermodynamic exit gate compares against Bohmian mechanics~\cite{bohm1952}, spontaneous objective-collapse models (GRW/CSL~\cite{grw1986} and relativistic GRW~\cite{tumulka2006}), gravitational reduction (Penrose OR), and holographic bulk--boundary frameworks on vacuum heating, signaling, and energy conservation.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.1cm} p{3.8cm} p{3.1cm} p{3.0cm} p{3.0cm}}
+\toprule
+\textbf{Framework} & \textbf{Localization Mechanism} & \textbf{Spontaneous Vacuum Heating?} & \textbf{Superluminal Signaling?} & \textbf{Energy Conservation} \\
+\midrule
+Bohmian Mechanics~\cite{bohm1952} & Deterministic non-local pilot wave & No & Avoided via quantum equilibrium & Conserved globally \\
+Objective Collapse (GRW/CSL)~\cite{grw1986,tumulka2006} & Spontaneous stochastic hit rate & \textbf{Yes (Continuous heating / X-ray)} & Avoided via linear CPTP ensemble & Violated (Constant energy gain) \\
+Penrose OR Model & Gravitational self-energy ($E_G \sim \hbar/\tau$) & \textbf{Yes (Radiation at threshold)} & Avoided via stochastic reduction & Violated during reduction \\
+Holographic AdS/CFT & Bulk--boundary entanglement duality & No & Preserved by boundary causality & Conserved \\
+\textbf{This Model (v3.2)} & \textbf{Landauer Exit Gate ($\Delta S \ge k_B \ln 2$)} & \textbf{No ($\Gamma = 0$ when $\dot{S}=0$)} & \textbf{Zero (Linear CPTP bath trigger)} & \textbf{Strictly Conserved ($\Delta E_{\text{tot}}=0$)} \\
+\bottomrule
+\end{tabular}}
+\caption{Comparison of quantum foundations and collapse models.}
+\label{tab:comparison}
+\end{table}
+
+\subsection{Energy Conservation and Avoidance of Spontaneous Heating}
+In an isolated vacuum ($\dot{S} = 0$), $\Gamma(\mathbf{x}, t) = 0$ identically, eliminating spontaneous vacuum heating and anomalous X-ray emission predicted by non-dissipative GRW/CSL localization~\cite{grw1986}. When a measurement exit event occurs ($\Delta S \ge k_B \ln 2$), the thermal bath supplies or absorbs the required heat $\Delta Q_{\text{diss}} \ge k_B T \ln 2$ together with any wavepacket localization kinetic recoil $\Delta E_{\text{loc}} \sim \hbar^2/(2m\Delta x^2)$, maintaining exact global energy conservation $\Delta E_{\text{bulk}} + \Delta E_{\text{boundary}} + \Delta E_{\text{bath}} = 0$.
+
+\subsection{Quantitative Benchmarks: Post-Reversal Recoverable Coherence}
+Evaluating $E_{\text{Landauer}} = k_B T \ln 2$ yields $9.57 \times 10^{-26}\text{ J}$ ($144.43\text{ MHz}$) at $T = 10\text{ mK}$ and $2.87 \times 10^{-21}\text{ J}$ ($4.33\text{ THz}$) at $T = 300\text{ K}$. Defining normalized irreversible bath dissipation $x = \Delta Q / E_{\text{Landauer}}$, we compare \emph{post-reversal recoverable coherence} $\mathcal{V}_{\text{rev}}(x)$---the interference visibility recoverable after applying an optimal unitary disentangling/reversal pulse (as in Section~\ref{sec:protocol}). Whereas continuous Markovian Lindblad dissipation predicts smooth exponential decay $\mathcal{V}_{\text{Lindblad}}(x) = e^{-x}$, our completed-interaction thermodynamic gate ($\Delta t_{\text{int}} \gg \tau_{\text{exit}}$) predicts a reversibility plateau $\mathcal{V}_{\text{Landauer}}(x) = \Theta(1 - x)$ with a sharp cliff at $x = 1$:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Ratio $x = \Delta Q / E_L$} & \textbf{$\Delta Q$ ($10\text{ mK}$) [J]} & \textbf{$\Delta Q$ ($300\text{ K}$) [J]} & \textbf{$\mathcal{V}_{\text{Lindblad}}$} & \textbf{$\mathcal{V}_{\text{Landauer}}$} & \textbf{Shift $\Delta\mathcal{V}$} \\
+\midrule
+0.00 & $0.00$ & $0.00$ & 1.000 & \textbf{1.000} & $0.0\%$ \\
+0.20 & $1.91 \times 10^{-26}$ & $5.74 \times 10^{-22}$ & 0.819 & \textbf{1.000} & $+18.1\%$ \\
+0.40 & $3.83 \times 10^{-26}$ & $1.15 \times 10^{-21}$ & 0.670 & \textbf{1.000} & $+33.0\%$ \\
+0.60 & $5.74 \times 10^{-26}$ & $1.72 \times 10^{-21}$ & 0.549 & \textbf{1.000} & $+45.1\%$ \\
+0.80 & $7.66 \times 10^{-26}$ & $2.30 \times 10^{-21}$ & 0.449 & \textbf{1.000} & $+55.1\%$ (Plateau) \\
+0.99 & $9.47 \times 10^{-26}$ & $2.84 \times 10^{-21}$ & 0.372 & \textbf{1.000} & $+62.8\%$ (Cliff Edge) \\
+1.00 & $9.57 \times 10^{-26}$ & $2.87 \times 10^{-21}$ & 0.368 & \textbf{0.000} & $-36.8\%$ (Collapse) \\
+1.20 & $1.15 \times 10^{-25}$ & $3.44 \times 10^{-21}$ & 0.301 & \textbf{0.000} & $-30.1\%$ \\
+1.50 & $1.44 \times 10^{-25}$ & $4.31 \times 10^{-21}$ & 0.223 & \textbf{0.000} & $-22.3\%$ \\
+2.00 & $1.91 \times 10^{-25}$ & $5.74 \times 10^{-21}$ & 0.135 & \textbf{0.000} & $-13.5\%$ \\
+3.00 & $2.87 \times 10^{-25}$ & $8.61 \times 10^{-21}$ & 0.050 & \textbf{0.000} & $-5.0\%$ \\
+\bottomrule
+\end{tabular}}
+\caption{Post-reversal recoverable coherence comparison across normalized irreversible heat dissipation $x = \Delta Q / E_{\text{Landauer}}$. For finite-duration weak pulses ($\Delta t_{\text{int}} \sim \tau_{\text{exit}}$), residual recoverable coherence follows $\mathcal{V}_{\text{rev}}(x) = \exp(-\int_0^{\Delta t_{\text{int}}} \Gamma_{\text{eff}}(x,t)\,dt)$.}
+\label{tab:visibility}
+\end{table}
+
+Figure~\ref{fig:reversibility} compares the analytic thermodynamic step cliff and finite-bath smoothed CPTP master equation against a $400$-trajectory piecewise-deterministic quantum Monte Carlo simulation of a $100\text{ mK}$ transmon qubit initialized in $|+\rangle$ undergoing weak dispersive readout followed by unitary reversal (Section~\ref{sec:protocol}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{simulations/figures/fig1_cqed_reversibility_cliff.pdf}
+\caption{Post-reversal recoverable coherence $\mathcal{V}_{\text{rev}}(x)$ versus normalized irreversible dissipation $x = \Delta Q / E_{\text{thresh}}$. (a)~Analytic thermodynamic limit $\Theta(1-x)$ and finite-bath smoothed CPTP solutions ($N_{\text{eff}} \in \{100, 2{,}500, 10{,}000\}$) compared against continuous Markovian Lindblad decay $e^{-x}$, highlighting the falsifiable sub-threshold plateau excess ($+62.8\%$ at $x=0.99$) and post-threshold collapse deficit ($-36.8\%$ at $x=1.00$). (b)~Piecewise-deterministic quantum-trajectory Monte Carlo simulation ($400$ trajectories per point, $\pm 2\sigma$ error bars) for a $100\text{ mK}$ cQED transmon $|+\rangle$ readout bus ($N_{\text{eff}}=2{,}500$), demonstrating exact convergence to the linear CPTP master equation.}
+\label{fig:reversibility}
+\end{figure}
+
+\subsection{Covariant Stress-Energy Conservation Across Past Light-Cone Vertices}
+At every active exit vertex $E_i = (\mathbf{x}_i, t_i)$ along $J^-(X)$, local relativistic energy-momentum conservation holds via:
+\begin{equation}
+\nabla_\mu \left( T^{\mu\nu}_{\text{boundary}} + T^{\mu\nu}_{\text{bath}} \right) = 0, \qquad \nabla_\mu T^{\mu\nu}_{\text{boundary}} = -\nabla_\mu T^{\mu\nu}_{\text{bath}} = J^\nu_{\text{exit}}(x) = \sum_i \Delta P^\nu_{\text{loc}, i}\,\delta^{(4)}(x - E_i)
+\end{equation}
+For bath four-velocity $u^\mu$ and Tolman proper temperature $T_{\text{proper}}$ ($T_{\text{proper}}\sqrt{-g_{00}} = \text{const}$), each active vertex obeys the Lorentz-invariant proper Landauer bound $-u_\nu \Delta P^\nu_{\text{bath}, i} = \Delta Q_{\text{proper}, i} \ge k_B T_{\text{proper}} \ln 2$.
+
+\subsection{Thermal Sigmoid Smoothing, Exit Latency, and PBR Theorem Compatibility}
+\label{sec:sigmoid}
+For mesoscopic baths with entropy fluctuation width $\delta_S$, the sharp step gate generalizes to a smooth logistic activation $S_{\text{smooth}}(\Delta S) = [1 + \exp(-(\Delta S - k_B \ln 2)/\delta_S)]^{-1}$. Expressing the integrated detector-volume transition rate in terms of the dimensionless local permeability weight $\tilde{\rho}(\mathbf{x}, t) = \int_{V_{\text{det}}(\mathbf{x})} |K(\mathbf{x}', t)|^2\, d^3x' \in [0, 1]$, the dimensionally consistent mean first-passage localization latency (in seconds) for a sustained (continuous-wave or quasi-stationary) bath interaction is:
+\begin{equation}
+\tau_{\text{exit}}(\mathbf{x}) = \left[ \gamma_0 \, \tilde{\rho}(\mathbf{x}, t) \, \frac{\dot{S}}{k_B} \, S_{\text{smooth}}(\Delta S) \right]^{-1}
+\end{equation}
+For a short finite-duration wavepacket pulse of length $\Delta t_{\text{pulse}}$, $\tilde{\rho}(\mathbf{x}, t)$ is non-zero strictly while the pulse overlaps the detector, so smaller $\tilde{\rho}$ reduces the single-shot detection probability $P_{\text{click}} = 1 - \exp(-\int_0^{\Delta t_{\text{pulse}}} \tau_{\text{exit}}^{-1}(t)\,dt)$ without shifting detected arrival times outside the pulse envelope. Furthermore, because distinct pure boundary quantum states $|\psi_0\rangle \neq |\psi_1\rangle$ arise from disjoint ontic bulk configurations $\mu_0(\lambda_{\text{bulk}})\mu_1(\lambda_{\text{bulk}}) = 0$ over $\lambda_{\text{bulk}} = (\theta_{U(1)}, q_{SU(2)}, N_{\text{bulk}}) \in \mathcal{B}$, the epistemic overlap $\Delta(\psi_0, \psi_1) = \int_{\mathcal{B}} \min(\mu_0, \mu_1)\,d\lambda_{\text{bulk}} = 0$, ensuring strict $\psi$-ontic compatibility with the Pusey--Barrett--Rudolph (PBR) theorem~\cite{pbr2012}.
+
+\subsection{Four Falsifiable Experimental Predictions}
+\begin{enumerate}
+  \item \textbf{Zero Spontaneous Vacuum X-Ray Emission:} Deep-underground germanium detectors will observe zero spontaneous X-ray emission from isolated matter ($\dot{S} = 0 \implies \Gamma = 0$).
+  \item \textbf{Cryogenic Threshold Scaling:} Irreversible-localization dissipation thresholds scale linearly with bath temperature $T$ down to milli-Kelvin regimes ($E_{\text{thresh}} = \eta_{\text{sc}}\,k_B T \ln 2$).
+  \item \textbf{Non-Analytic Reversibility Cliff:} In two-arm weak-measurement reversal protocols, recoverable coherence remains near unity for $\Delta Q_{\text{diss}} < E_{\text{thresh}}$ and drops sharply across $\Delta Q_{\text{diss}} = E_{\text{thresh}}$.
+  \item \textbf{Threshold-Coupled Exit Latency ($\tau_{\text{exit}}$) in Slow-Dissipation Readout:} In sustained (CW / quasi-stationary) weakly dissipative cryogenic or cQED readout ($\dot{S}/k_B \sim 10^8\text{--}10^9\text{ s}^{-1}$), mean first-passage localization latency scales as $\tau_{\text{exit}} \propto [\tilde{\rho}(\mathbf{x})\,S_{\text{smooth}}(y)]^{-1}$, exhibiting a sharp $\sim 55.6\times$ non-linear latency drop across $y = \Delta S/(k_B\ln 2) = 1$ at fixed intensity (distinguishing it from threshold-free Poisson waiting times), while high-dissipation optical TCSPC detectors ($\dot{S}/k_B \gtrsim 10^{14}\text{ s}^{-1}$) remain deep in the sub-picosecond regime.
+\end{enumerate}
+
+\subsection{Quantitative Exit-Latency Benchmarks and Optical TCSPC Compliance}
+Evaluating Eq.~(21) in the slow-dissipation cryogenic regime ($\gamma_0 = 1.0$, $\dot{S}/k_B = 1.0 \times 10^9\text{ s}^{-1}$, $\delta_S/(k_B \ln 2) = 0.05$) across normalized entropy $y = \Delta S / (k_B \ln 2)$ yields the spatially resolved latencies in Table~\ref{tab:latency}:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Entropy Ratio $y$} & \textbf{Activation $S_{\text{smooth}}$} & \textbf{Peak $\tau_{\text{peak}}$ ($\tilde{\rho}=1.0$)} & \textbf{Mid-Fringe $\tau_{\text{mid}}$ ($\tilde{\rho}=0.5$)} & \textbf{Trough $\tau_{\text{trough}}$ ($\tilde{\rho}=0.0125$)} \\
+\midrule
+0.80 (Sub-threshold) & 0.0180 & 55.60 ns & 111.20 ns & 4,447.9 ns \\
+0.95 (Onset toe) & 0.2689 & 3.72 ns & 7.44 ns & 297.5 ns \\
+1.00 (Landauer gate) & \textbf{0.5000} & \textbf{2.00 ns} & \textbf{4.00 ns} & \textbf{160.0 ns} \\
+1.05 (Post-threshold) & 0.7311 & 1.37 ns & 2.74 ns & 109.4 ns \\
+1.20 (Saturated onset) & 0.9820 & 1.02 ns & 2.04 ns & 81.5 ns \\
+1.50 (Asymptotic) & \textbf{1.0000} & \textbf{1.00 ns} & \textbf{2.00 ns} & \textbf{80.0 ns} \\
+\bottomrule
+\end{tabular}}
+\caption{Spatially resolved first-passage localization latencies for sustained slow-dissipation cryogenic readout ($\dot{S}/k_B = 10^9\text{ s}^{-1}$) across interference fringes, showing a $55.6\times$ sigmoid drop across $y \in [0.80, 1.50]$ at fixed $\tilde{\rho}$.}
+\label{tab:latency}
+\end{table}
+
+\paragraph{Consistency with Picosecond Optical TCSPC Interferometry.} In conventional optical time-correlated single-photon counting (TCSPC) experiments, single-photon absorption generates large bath entropy far above $\ln 2$ on picosecond thermalization timescales. For a superconducting nanowire single-photon detector (SNSPD) absorbing a $1550\text{ nm}$ photon ($E_\gamma = 0.80\text{ eV}$) at $T = 2\text{ K}$ with hotspot thermalization $\tau_{\text{th}} \approx 10\text{ ps}$, $\Delta S / k_B \approx 4{,}641$ and $\dot{S}/k_B \approx 4.64 \times 10^{14}\text{ s}^{-1}$, giving $\tau_{\text{peak}} \approx 2.2\text{ fs}$ and $\tau_{\text{trough}} \approx 0.17\text{ ps}$ ($\tilde{\rho} = 0.0125$). Similarly, for a room-temperature SPAD ($800\text{ nm}$, $E_\gamma = 1.55\text{ eV}$, $T = 300\text{ K}$, $\tau_{\text{th}} \approx 1\text{ ps}$), $\Delta S / k_B \approx 59.9$ and $\dot{S}/k_B \approx 5.99 \times 10^{13}\text{ s}^{-1}$, yielding $\tau_{\text{peak}} \approx 17\text{ fs}$ and $\tau_{\text{trough}} \approx 1.3\text{ ps}$. Because both lie well below standard $10\text{--}50\text{ ps}$ SNSPD/SPAD timing jitter---and because pulsed wavepackets restrict clicks strictly to the pulse support $\Delta t_{\text{pulse}}$---the model is fully consistent with the absence of nanosecond dark-fringe delays in optical TCSPC interferometry, isolating the nanosecond $\tau_{\text{exit}}$ signature cleanly to sustained slow-dissipation cryogenic/cQED readout (Fig.~\ref{fig:latency}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{simulations/figures/fig2_exit_latency_and_tcspc.pdf}
+\caption{First-passage localization latency $\tau_{\text{exit}}$ and detector dissipation regimes. (a)~Slow-dissipation cryogenic latency ($\dot{S}/k_B = 10^9\text{ s}^{-1}$) across bright peak ($\tilde{\rho}=1.0$), mid-fringe ($\tilde{\rho}=0.5$), and dark trough ($\tilde{\rho}=0.0125$), highlighting the $55.6\times$ non-linear sigmoid drop across $y \in [0.80, 1.50]$ relative to a threshold-free Poisson floor. (b)~Log--log detector regime map across $\dot{S}/k_B \in [10^8, 10^{15}]\text{ s}^{-1}$, showing that both room-temperature SPAD ($1.3\text{ ps}$) and cryogenic SNSPD ($0.17\text{ ps}$) dark-trough latencies lie well beneath the $10\text{--}50\text{ ps}$ optical TCSPC timing-jitter floor, while slow-dissipation cryogenic cQED sits in the testable $80\text{--}160\text{ ns}$ window.}
+\label{fig:latency}
+\end{figure}
+
+\subsection{Gibbs Bath Bookkeeping and Strong-Coupling Readout Generalization (v3.2)}
+For a thermal reservoir $E$ initially in a Gibbs state $\rho_E = e^{-\beta H_E}/Z_E$ at temperature $T$ with fixed Hamiltonian and calorimetric energy gain $Q$, the exact thermodynamic identity (with von Neumann entropy $s_E$ in nats) is:
+\begin{equation}
+\frac{Q}{k_B T} = \Delta s_E + D(\rho'_E \,\|\, \rho_E)
+\end{equation}
+Because the relative-entropy divergence $D(\rho'_E \,\|\, \rho_E)$ is \emph{already included} in $Q/(k_B T)$, any calorimetrically triggered gate takes $x \equiv Q/(k_B T \ln 2)$ directly as its experimental test variable without adding an extra $D(\rho'_E \,\|\, \rho_E)$ multiplier. Combining this identity with global unitarity ($\Delta s_S + \Delta s_E = I(\rho'_S : \rho'_E)$) yields the Reeb--Wolf strong-coupling relation beyond the weak-coupling, quasistatic regime~\cite{guhamajumdar2026}: $\beta Q = (-\Delta s_S) + I(\rho'_S : \rho'_E) + D(\rho'_E \,\|\, \rho_E) \ge (-\Delta s_S)$. Thus, the strong-coupling overhead $\eta_{\text{sc}} = 1 + [I(\rho'_S : \rho'_E) + D(\rho'_E \,\|\, \rho_E)]/\ln 2 \ge 1.0$ specifies the total calorimetric heat $E_{\text{1-bit}}(\eta_{\text{sc}}) = \eta_{\text{sc}}\,k_B T \ln 2$ required to achieve one full bit of \emph{logical} system entropy reduction ($-\Delta s_S = \ln 2$), as benchmarked in Table~\ref{tab:cqed}:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Temp ($T$)} & \textbf{Base $E_L$} & \textbf{$\eta_{\text{sc}} = 1.00$} & \textbf{$\eta_{\text{sc}} = 1.25$} & \textbf{$\eta_{\text{sc}} = 1.50$} & \textbf{$\eta_{\text{sc}} = 2.00$} \\
+\midrule
+10 mK & $9.570 \times 10^{-26}\text{ J}$ & 144.43 MHz & 180.54 MHz & 216.64 MHz & 288.86 MHz \\
+20 mK & $1.914 \times 10^{-25}\text{ J}$ & 288.86 MHz & 361.07 MHz & 433.29 MHz & 577.71 MHz \\
+50 mK & $4.785 \times 10^{-25}\text{ J}$ & 722.14 MHz & 902.68 MHz & 1.08 GHz & 1.44 GHz \\
+100 mK & $9.570 \times 10^{-25}\text{ J}$ & 1.44 GHz & 1.81 GHz & \textbf{2.17 GHz} & \textbf{2.89 GHz} \\
+300 K & $2.871 \times 10^{-21}\text{ J}$ & 4.33 THz & 5.42 THz & 6.50 THz & 8.67 THz \\
+\bottomrule
+\end{tabular}}
+\caption{Critical transition frequencies $\nu_{\text{crit}} = E_{\text{thresh}}/h$ across coupling overhead $\eta_{\text{sc}}$.}
+\label{tab:cqed}
+\end{table}
+
+\subsection{Randomized Two-Arm Uncomputation, Common-Mode Control \& Shot-by-Shot Discrimination (v3.2)}
+\label{sec:protocol}
+\textbf{Part A (Two-Arm Uncomputation, Outgoing-Field Calibration \& Unconditional Visibility):} To cleanly separate reversible pointer entanglement from irreversible thermal bath dissipation, we define the physical boundary $\partial\mathcal{B}_{\text{bath}}$ at the interface between the controllable coherent Hilbert space ($S + P$: transmon qubit $S$ coupled to high-$Q$ microwave pointer resonators $P$) and a calibrated cryogenic resistive/attenuator thermal load $E$ held at temperature $T_{\text{bath}}$:
+\begin{enumerate}
+  \item \textbf{Dual Calibration (Detuned Calorimetry + Direct $|0\rangle/|1\rangle$ Outgoing-Field Calibration):} First, with qubit $S$ detuned, sweep drive amplitude $\alpha$ into the calibrated load to establish calorimetric dissipation $x(\alpha) \equiv Q(\alpha)/(k_B T_{\text{bath}}\ln 2)$ via microwave input--output power calorimetry. Second, prepare $S$ directly in $|0\rangle$ and $|1\rangle$ to tomographically calibrate the actual outgoing field states $|\alpha_0\rangle, |\alpha_1\rangle$ (amplitudes $c \pm d$), fixing the exact unitary-loss baseline $\mathcal{V}_{\text{unitary}} = |\langle \alpha_0 | \alpha_1 \rangle| = \exp(-2\|d\|^2)$ and ruling out uncalibrated leakage shared across both reversal arms.
+  \item \textbf{Randomized Two-Arm Reversal with Unconditional Visibility:} Prepare $S$ in $|+\rangle = (|0\rangle + |1\rangle)/\sqrt{2}$, run the identical forward weak-measurement circuit in every shot, and randomly assign each shot after the bath-loss window to Arm~1 (untouched pointer control) or Arm~2 (full phase-locked inverse unitary uncomputation on $S + P$), retaining \emph{unconditional} Ramsey visibility $\mathcal{V}_{\text{res}}$ (without post-selection bias) as the primary observable.
+\end{enumerate}
+
+\textbf{Part B (Independent $(Q, d)$ Controls --- Orthogonal Common-Mode Displacement):} Rather than scanning only the measurement drive, a decisive two-axis control adds a qubit-independent common displacement $c$ downstream of the $S\text{--}P$ interaction (in a mode orthogonal to the branch-dependent difference field $d$) prior to absorption in the same calibrated load. For coherent outputs $c \pm d$, mean deposited energy scales as $\|c\|^2 + \|d\|^2$ while the unitary branch overlap $\exp(-2\|d\|^2)$ remains strictly constant. This sharply separates two physical formulations of Postulate~4:
+\begin{itemize}
+  \item \textit{Variant I (Branch-Coupled Gate --- Preferred Physical Baseline):} Because the QND exit operator $\hat{L}_{\text{exit},k} \propto \hat{\Pi}_k \otimes \hat{b}_{\text{bath}}$ couples exclusively to bath modes carrying qubit-discriminating record information ($d$), an orthogonal common-mode pulse $c$ carries zero mutual information with $S$ and predicts \emph{zero extra visibility drop} ($\mathcal{V}_{\text{res}}/\mathcal{V}_{\text{unitary}} = 1$), serving as a clean null control for spurious load heating or backaction. The decisive signal then lies in the converse sweep: varying $\|d\|^2$ at fixed total energy $Q_{\text{tot}}$, where an extra drop beyond $\exp(-2\|d\|^2)$ appears once branch-coupled dissipation $Q_{\text{branch}}/(k_B T_{\text{bath}})$ crosses $\ln 2$.
+  \item \textit{Variant II (Shared-Load Calorimetric Gate --- Stronger Hypothesis):} If the gate instead responds to collective macroscopic load entropy $Q_{\text{load}}/(k_B T_{\text{bath}}) \ge \ln 2$ whenever $\|d\| > 0$ connects $S$ to that load, then sweeping the orthogonal common-mode pulse $c$ directly produces a sharp nonzero extra drop in $\mathcal{V}_{\text{res}}/\mathcal{V}_{\text{unitary}}$ across $x = Q_{\text{load}}/(k_B T_{\text{bath}}\ln 2) = 1$ (Fig.~\ref{fig:shotmode}b).
+\end{itemize}
+
+\textbf{Part C (One-Photon Shot-by-Shot Poisson Averaging vs.\ Mean-Energy Trigger):} At the few-photon scale, one must distinguish whether the threshold acts on the mean deposited energy $x = \langle Q \rangle/(k_B T \ln 2)$ or on each shot's discrete energy transfer $Q_n = n\hbar\omega$. Defining the single-photon energy in Landauer units as $r \equiv \hbar\omega / (k_B T \ln 2) = \nu / \nu_L$ (so mean photon number $\bar{n} = x/r$), a mean-energy trigger gives $\mathcal{V}_{\text{res}}(x)/\mathcal{V}_{\text{unitary}} = \exp[-\Lambda\,S_{\text{smooth}}(x;\,\sigma_{\text{bath}})]$ with width $\sigma_{\text{bath}} = (\ln 2\,\sqrt{N_{\text{eff}}})^{-1}$. Under the microscopically natural \emph{shot-by-shot} prescription with coherent-state Poisson statistics $n \sim \operatorname{Poisson}(x/r)$, the unconditional residual visibility is:
+\begin{equation}
+\frac{\mathcal{V}_{\text{res}}(x)}{\mathcal{V}_{\text{unitary}}} = \sum_{n=0}^{\infty} \frac{(x/r)^n e^{-x/r}}{n!} \exp\!\left[-\Lambda\,S_{\text{smooth}}(n r;\, \sigma_{\text{bath}})\right], \qquad \sigma_{\text{tot}} \approx \sqrt{\sigma_{\text{bath}}^2 + r}
+\end{equation}
+As shown in Fig.~\ref{fig:shotmode}a, for $r \ge 1$ (e.g., $\nu = 2.5\text{ GHz}$ at $100\text{ mK}$, where $\nu_L = 1.44\text{ GHz}$ and $r = 1.73$), every $n \ge 1$ shot exceeds $k_B T \ln 2$, so Poisson averaging washes out any cliff into a smooth exponential $\approx e^{-x/r}$. Resolving a sharp cliff under shot-by-shot triggering therefore requires operating in the \emph{multi-photon sub-Landauer-per-photon regime} ($r \ll 1$), such as $\nu = 200\text{ MHz}$ at $T = 300\text{ mK}$ ($r = 0.046$, $\bar{n}_{\text{crit}} \approx 22$, $\sigma_{\text{tot}} \approx 0.22$) or $T = 1.0\text{ K}$ ($r = 0.014$, $\bar{n}_{\text{crit}} \approx 72$, $\sigma_{\text{tot}} \approx 0.12$). Comparing $r \ge 1$ against $r \ll 1$ directly discriminates shot-by-shot from mean-energy triggering.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{simulations/figures/fig5_shot_vs_mean_and_common_mode.pdf}
+\caption{One-photon shot-by-shot averaging and orthogonal common-mode control ($N_{\text{eff}} = 2{,}500$, $\sigma_{\text{bath}} = 0.029$, $\Lambda = 12$). (a)~Unconditional residual visibility $\mathcal{V}_{\text{res}}(x)/\mathcal{V}_{\text{unitary}}$ comparing a mean-energy trigger against shot-by-shot Poisson averaging across $r = \hbar\omega/(k_B T \ln 2)$: single-photon readout ($r = 1.73$) washes out into smooth exponential decay $\approx e^{-x/r}$, whereas the multi-photon regime ($r \ll 1$, e.g., $0.2\text{ GHz}$ at $0.3\text{--}1.0\text{ K}$) preserves a crisp cliff of total width $\sigma_{\text{tot}} \approx \sqrt{\sigma_{\text{bath}}^2 + r}$. (b)~Orthogonal common-mode displacement sweep ($c \pm d$ at fixed $d$, $r = 0.014$), contrasting the null prediction of unitary QM and Variant~I (Branch-Coupled Gate) against the sharp extra non-unitary drop predicted by Variant~II (Shared-Load Calorimetric Gate).}
+\label{fig:shotmode}
+\end{figure}
+
+\textbf{Part D (Key Conceptual Distinctions):}
+\begin{itemize}
+  \item \textit{Entropy Circularity:} Pre-calibrating $x = Q/(k_B T_{\text{bath}}\ln 2)$ across $P \leftrightarrow E$ together with $|0\rangle/|1\rangle$ outgoing-field tomography isolates irreversible bath entropy production from reversible pointer overlap decay, avoiding circular dependence on pre-collapsed pointer states.
+  \item \textit{Lorentz Frame Invariance:} Activation depends on the Lorentz-invariant proper entropy scalar $\Delta S = -u_\nu \Delta P^\nu_{\text{bath}}/T_{\text{proper}}$ in the bath's comoving frame ($T_{\text{proper}}\sqrt{-g_{00}} = \text{const}$).
+  \item \textit{Distinction from Unitary Quantum Darwinism:} In unitary Quantum Darwinism frameworks---which establish smooth exponential suppression of residual branch coherence under inaccessible environmental records~\cite{churilov2026}, reversible unitary imprinting under pure dephasing~\cite{tank2025}, and thermodynamic broadcast budgets without modifying unitary dynamics~\cite{chung2026}---no physical branch elimination occurs. By contrast, our Landauer exit gate predicts a sharp drop in \emph{post-reversal recoverable coherence} at $\Delta S_{\text{bath}} = k_B \ln 2$ (resolvable in the $r \ll 1$ multi-photon regime), physically eliminates unobserved branches via bulk depletion, and predicts conditional latency $\tau_{\text{exit}} \propto \tilde{\rho}^{-1}$.
+\end{itemize}
+
+\subsection{Curved-Spacetime Horizons and Bekenstein--Hawking Area Quantization}
+For proper acceleration $a$ in a Unruh thermal bath $T_{\text{Unruh}} = \hbar a / (2\pi c k_B)$~\cite{unruh1976}, $E_{\text{Landauer}}(a) = \hbar a \ln 2 / (2\pi c)$ (giving $a = 2.466 \times 10^{18}\text{ m/s}^2$ at $10\text{ mK}$, while inertial vacuum observers $a = 0$ maintain $\Gamma = 0$). Applying $\Delta S \ge k_B \ln 2$ to the Bekenstein--Hawking horizon entropy $\Delta S_{\text{BH}} = (k_B / 4l_P^2)\Delta A$~\cite{bekenstein1973,jacobson1995} yields the $1$-bit horizon area quantum:
+\begin{equation}
+\Delta A_{\min} = 4 \ln(2)\, l_P^2 = 7.243 \times 10^{-70}\text{ m}^2
+\end{equation}
+For a $1\,M_\odot$ black hole ($T_H = 6.170 \times 10^{-8}\text{ K}$), $E_L = 5.905 \times 10^{-31}\text{ J}$ ($891.1\text{ Hz}$); for a $10^{12}\text{ kg}$ primordial black hole ($T_H = 1.227 \times 10^{11}\text{ K}$), $E_L = 1.174 \times 10^{-12}\text{ J}$. Such discrete $k_B \ln 2$ thermodynamic record-making transitions also connect naturally to gravitational clock-granularity bounds~\cite{thomsen2026}.
+
+\subsection{Superconducting Vortex Memory Benchmarks and Millikelvin Controller Separation}
+For a superconducting fluxon/vortex memory bit or transmon readout mode operating at bath temperature $T$ with residual pinning/control dissipation factor $\eta_v \ge 1.0$, the operational Landauer localization threshold $E_{\text{thresh}}(\eta_v) = \eta_v\,k_B T \ln 2$ and equivalent single-photon crossover frequency $\nu_L = (k_B T \ln 2)/h$ scale across cryogenic regimes ($10\text{ mK} \le T \le 4.2\text{ K}$) as shown in Table~\ref{tab:vortex}:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Operating Temp ($T$)} & \textbf{Base Floor $E_L$ [zJ]} & \textbf{Crossover Freq $\nu_L$} & \textbf{Low Pinning ($\eta_v = 1.15$) [zJ]} & \textbf{Moderate ($\eta_v = 1.50$) [zJ]} \\
+\midrule
+10 mK (Dilution base) & $9.57 \times 10^{-5}\text{ zJ}$ & 144.43 MHz & $1.10 \times 10^{-4}\text{ zJ}$ & $1.44 \times 10^{-4}\text{ zJ}$ \\
+50 mK (Mixing chamber) & $4.79 \times 10^{-4}\text{ zJ}$ & 722.14 MHz & $5.50 \times 10^{-4}\text{ zJ}$ & $7.18 \times 10^{-4}\text{ zJ}$ \\
+100 mK (cQED stage) & $9.57 \times 10^{-4}\text{ zJ}$ & 1.44 GHz & $1.10 \times 10^{-3}\text{ zJ}$ & $1.44 \times 10^{-3}\text{ zJ}$ \\
+300 mK ($^3\text{He}$ stage) & $2.87 \times 10^{-3}\text{ zJ}$ & 4.33 GHz & $3.30 \times 10^{-3}\text{ zJ}$ & $4.31 \times 10^{-3}\text{ zJ}$ \\
+1.0 K (Pumped $^4\text{He}$) & $9.57 \times 10^{-3}\text{ zJ}$ & 14.44 GHz & $1.10 \times 10^{-2}\text{ zJ}$ & $1.44 \times 10^{-2}\text{ zJ}$ \\
+4.2 K (Liquid He bath) & $4.02 \times 10^{-2}\text{ zJ}$ & 60.66 GHz & $4.62 \times 10^{-2}\text{ zJ}$ & $6.03 \times 10^{-2}\text{ zJ}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Cryogenic Landauer thresholds and crossover frequencies relevant to superconducting vortex memory cells~\cite{fridman2026} and millikelvin superconducting controllers~\cite{liu2026}.}
+\label{tab:vortex}
+\end{table}
+
+Crucially, Liu \textit{et al.}~\cite{liu2026} demonstrated a plug-and-play superconducting quantum controller integrated with a transmon qubit chip at the $10\text{ mK}$ mixing-chamber stage (where the qubit's idle baseline excited-state population corresponds to $T_{\text{eff}} = 78.3 \pm 2.8\text{ mK}$), executing all 24 Clifford gates at $99.9\%$ average fidelity with an estimated average gate operation energy of $0.121\text{ fJ}$. Because coherent control pulses do not perform projective bit erasure of the qubit state into a thermal bath ($\Gamma = 0$), high-fidelity unitary manipulation persists, whereas irreversible vortex bit erasure approaches $\eta_v \ge 1.0$~\cite{fridman2026} and crosses the thermodynamic localization gate. Combining single-vertex localization with Churilov's locality gap $F_{\mathcal{P}}^T = (R - 1)k_B T \ln 2$~\cite{churilov2026} and broadcast creation budgets~\cite{chung2026} indicates that establishing $R$ independently erasable classical records requires at least $R\,k_B T \ln 2$ in an equilibrium thermal bath.
+
+\subsection{Multi-Qubit Register Localization, Syndrome Thresholds, and Extremal Horizons}
+For an $N$-qubit register coupled to an equilibrium thermal bath with strong-coupling factor $\eta_{\text{sc}} \ge 1.0$~\cite{guhamajumdar2026}, single-bit stabilizer parity syndrome extraction ($\Delta S_{\text{syndrome}} = k_B \ln 2$) projects onto a parity eigenspace while preserving logical code subspaces in $\mathcal{B}$, whereas full projective register readout requires $\Delta S_{\text{register}} = N\,k_B \ln 2$, scaling $E_{\text{reg}}(N) = N\,\eta_{\text{sc}}\,k_B T \ln 2$ and $\nu_{\text{eff}}(N) = E_{\text{reg}}(N)/h$:
+
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccc}
+\toprule
+\textbf{Register Size ($N$)} & \textbf{Weak Floor ($10\text{ mK}$, $\eta_{\text{sc}}=1.0$) [zJ]} & \textbf{Strong Readout ($100\text{ mK}$, $\eta_{\text{sc}}=1.5$) [zJ]} & \textbf{Collective Freq $\nu_{\text{eff}}$ ($100\text{ mK}$)} \\
+\midrule
+1 Qubit (Single bit / Syndrome) & $0.00010\text{ zJ}$ & $0.0014\text{ zJ}$ & 2.17 GHz \\
+2 Qubits (Bell pair) & $0.00019\text{ zJ}$ & $0.0029\text{ zJ}$ & 4.33 GHz \\
+4 Qubits (Surface plaquette) & $0.00038\text{ zJ}$ & $0.0057\text{ zJ}$ & 8.67 GHz \\
+8 Qubits (Byte register) & $0.00077\text{ zJ}$ & $0.0115\text{ zJ}$ & 17.33 GHz \\
+16 Qubits (Logical patch) & $0.00153\text{ zJ}$ & $0.0230\text{ zJ}$ & 34.66 GHz \\
+32 Qubits (Multi-logical bus) & $0.00306\text{ zJ}$ & $0.0459\text{ zJ}$ & 69.33 GHz \\
+\bottomrule
+\end{tabular}}
+\caption{Multi-qubit register localization thresholds and collective readout frequencies in an equilibrium thermal bath.}
+\label{tab:register}
+\end{table}
+
+Figure~\ref{fig:phase} consolidates the cryogenic threshold phase diagram across $10\text{ mK}\text{--}4.2\text{ K}$ alongside experimental benchmarks~\cite{fridman2026,liu2026} and multi-qubit register scaling.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{simulations/figures/fig3_cryogenic_phase_diagram.pdf}
+\caption{Cryogenic Landauer phase diagram and multi-qubit scaling. (a)~Threshold energy $E_{\text{thresh}}(T, \eta)$ (left axis, zJ) and equivalent photon frequency $\nu = E/h$ (right axis, GHz) across coupling overheads $\eta \in \{1.0, 1.5, 2.0\}$, highlighting the $100\text{ mK}$ cQED test window ($2.17\text{--}2.89\text{ GHz}$) alongside experimental benchmarks from Fridman \textit{et al.}~\cite{fridman2026} ($4.2\text{ K}$ vortex bit approaching $\sim 5E_L$) and Liu \textit{et al.}~\cite{liu2026} ($0.121\text{ fJ}$ coherent Clifford gate at $10\text{ mK}$, $\Gamma=0$). (b)~Multi-qubit register localization thresholds comparing $1$-bit stabilizer parity syndrome extraction against full $N$-qubit projective register readout.}
+\label{fig:phase}
+\end{figure}
+
+We note two important non-equilibrium generalizations: (i) in driven open quantum reservoirs, generalized Landauer bounds incorporate informational dissipation of non-predictive memory~\cite{ding2026}; and (ii) Ishida and Hasegawa~\cite{ishida2026} recently demonstrated that recycling algorithmic failure branches as transient \emph{athermal} baths can reduce syndrome heat dissipation below the equilibrium thermal Landauer bound---meaning the gate threshold $\Delta S \ge k_B \ln 2$ must be formulated in terms of total entropy production (including athermal free-energy resources) rather than raw equilibrium heat alone.
+
+Near extremal regular Bardeen black hole horizons where asymptotic Hawking temperature $T_H \to 0$~\cite{andrade2026}, local gravitational redshift $N_0(r) = \sqrt{-g_{00}(r)}$ rescales proper bath temperature $T_{\text{proper}} = T_\infty / N_0(r)$ and constrains exterior cavity modes, preserving the local proper bound $\Delta Q_{\text{proper}} \ge k_B T_{\text{proper}} \ln 2$.
+
+\subsection{Mesoscopic Bath Fluctuation Bounds and Jarzynski--Crooks Verification}
+In a mesoscopic thermal bath with $N_{\text{eff}}$ active thermal modes governed by the Jarzynski--Crooks fluctuation relation $\langle \exp[-\beta(\Delta Q - \Delta F)] \rangle = 1$, the exact universal single-bit bound on an energy shortfall $\Delta W_{\text{def}} = E_L - \Delta Q > 0$ is $P(\Delta Q \le E_L - \Delta W_{\text{def}}) \le \exp(-\beta \Delta W_{\text{def}})$. Meanwhile, the dimensionless bath-entropy fluctuation width scales as $\sigma(N_{\text{eff}}) = \delta_S / (k_B \ln 2) = (\ln 2\,\sqrt{N_{\text{eff}}})^{-1}$, so by large-deviation (Gaussian tail) concentration, the probability of an anomalous macroscopic sub-Landauer fluctuation exceeding a fixed fractional deficit $\epsilon$ (e.g., $\epsilon = 0.20$, i.e., $\Delta S \le 0.80\,k_B \ln 2$) is exponentially suppressed with bath size $N_{\text{eff}}$:
+\begin{equation}
+\sigma(N_{\text{eff}}) = \frac{\delta_S}{k_B \ln 2} = \frac{1}{\ln 2\,\sqrt{N_{\text{eff}}}}, \qquad P_{\text{sub}}(\epsilon) \le \exp\!\left(-\frac{\epsilon^2 (\ln 2)^2 N_{\text{eff}}}{2}\right)
+\end{equation}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Bath Scale ($N_{\text{eff}}$ modes)} & \textbf{Width $\sigma(N_{\text{eff}})$} & \textbf{$3\sigma$ Spread ($10\text{ mK}$) [zJ]} & \textbf{$3\sigma$ Spread ($100\text{ mK}$) [zJ]} & \textbf{Sub-Landauer Bound $P_{\text{sub}}(\epsilon=0.20)$} \\
+\midrule
+100 (Micro-resonator) & 0.1443 & $4.14 \times 10^{-5}\text{ zJ}$ & $4.14 \times 10^{-4}\text{ zJ}$ & $\le 3.83 \times 10^{-1}$ \\
+400 (Multi-mode cavity) & 0.0721 & $2.07 \times 10^{-5}\text{ zJ}$ & $2.07 \times 10^{-4}\text{ zJ}$ & $\le 2.14 \times 10^{-2}$ \\
+2,500 (cQED readout bus) & 0.0289 & $8.29 \times 10^{-6}\text{ zJ}$ & $8.29 \times 10^{-5}\text{ zJ}$ & $\le 3.69 \times 10^{-11}$ \\
+10,000 (Vortex film bath) & 0.0144 & $4.14 \times 10^{-6}\text{ zJ}$ & $4.14 \times 10^{-5}\text{ zJ}$ & $\le 1.86 \times 10^{-42}$ \\
+100,000 (Macro detector) & 0.0046 & $1.31 \times 10^{-6}\text{ zJ}$ & $1.31 \times 10^{-5}\text{ zJ}$ & $< 10^{-417}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Finite-bath thermal activation widths and exponential large-deviation suppression of a $20\%$ ($\epsilon=0.20$) sub-Landauer fluctuation as $N_{\text{eff}}$ approaches the macroscopic limit.}
+\label{tab:crooks}
+\end{table}
+
+As illustrated in Fig.~\ref{fig:fluctuations}, increasing $N_{\text{eff}}$ from $100$ to $10^5$ active thermal modes rapidly sharpens the logistic transition into a macroscopic step gate while driving the $20\%$ sub-Landauer fluctuation bound down by over $400$ orders of magnitude.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{simulations/figures/fig4_mesoscopic_fluctuations.pdf}
+\caption{Mesoscopic bath broadening and macroscopic sub-Landauer suppression. (a)~Logistic gate activation $S_{\text{smooth}}(y)$ sharpening from a $100$-mode micro-resonator ($\sigma = 0.144$) to a $100{,}000$-mode macroscopic detector ($\sigma = 0.0046$). (b)~Logarithmic large-deviation upper bound $\log_{10} P_{\text{sub}}(\epsilon)$ versus effective bath mode count $N_{\text{eff}}$ for $10\%$, $20\%$, and $30\%$ sub-Landauer shortfalls compared against the universal single-bit Crooks reference bound ($e^{-3}$ for a $3k_B T$ deficit).}
+\label{fig:fluctuations}
+\end{figure}
+
+\subsection{Phase-Space Wigner Kurtosis Discrimination and Quantum Mpemba Finite-Time Erasure Speedups (v3.1)}
+We incorporate two 2026 nonequilibrium quantum thermodynamics benchmarks to sharpen experimental discrimination against stochastic collapse models and optimize finite-time detector reset protocols:
+\begin{enumerate}
+  \item \textbf{Phase-Space Wigner Lepto-Kurtosis Null Test (CSL/DP vs.\ Landauer Gate):} In stochastic objective collapse models (CSL and Di\'osi--Penrose)~\cite{wignercollapse2026}, continuous spatial localization noise generates a strictly positive Wigner entropy production rate $\Pi_W(t) = -\frac{d}{dt}K(W(t)\,\|\,W_{\text{eq}}) > 0$ and induces non-Gaussian fourth-order lepto-kurtosis ($\kappa_4 > 0$, fat phase-space tails) in the Wigner quasi-probability distribution $W(q,p)$ even for thermally isolated systems. Under Postulates 2--4, bulk circular-phase evolution projects unitarily onto $\partial\mathcal{B}$ with strictly zero Wigner entropy production ($\Pi_W(t) = 0$) and exact Gaussian phase-space moments ($\kappa_4 = 0$) across the sub-Landauer regime ($\Delta S < k_B \ln 2$), transitioning via discrete single-bit branch depletion along $J^-(X)$ only when $\Delta S \ge k_B \ln 2$.
+  \item \textbf{Quantum Mpemba Speedups in Finite-Time Detector Reset:} Following Chattopadhyay~\cite{chattopadhyay2026}, realistic finite-time detector reset of duration $\tau_{\text{erase}}$ incurs excess dissipation above $E_L = k_B T \ln 2$:
+  \begin{equation}
+  Q(\tau_{\text{erase}}) = k_B T \ln 2 \left[ 1 + \sum_{j \ge 1} |c_j|^2 e^{-\operatorname{Re}(\lambda_j)\,\tau_{\text{erase}}} \right]
+  \end{equation}
+  where $\lambda_1$ is the slowest nonzero Liouvillian decay eigenvalue ($\operatorname{Re}\lambda_1 < \operatorname{Re}\lambda_2$). Preparing the detector ancilla at the Quantum Mpemba point orthogonal to the slowest decay mode ($c_1 = 0$) accelerates relaxation onto $\operatorname{Re}\lambda_2$ and suppresses excess finite-time heat (Table~\ref{tab:mpemba}).
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccc}
+\toprule
+\textbf{Erasure Duration ($\tau_{\text{erase}}$)} & \textbf{Standard Protocol ($Q / E_L$)} & \textbf{Quantum Mpemba Protocol ($Q / E_L$)} & \textbf{Finite-Time Excess Heat Reduction} \\
+\midrule
+2.0 ns & 1.4370 & 1.1827 & \textbf{58.2\%} \\
+5.0 ns & 1.1776 & 1.0143 & \textbf{92.0\%} \\
+10.0 ns & 1.0493 & 1.0002 & \textbf{99.6\%} \\
+20.0 ns & 1.0040 & 1.0000 & \textbf{100.0\%} \\
+40.0 ns & 1.0000 & 1.0000 & \textbf{100.0\%} \\
+\bottomrule
+\end{tabular}}
+\caption{Finite-time detector reset dissipation benchmarks ($\operatorname{Re}\lambda_1 = 0.25\text{ ns}^{-1}$, $\operatorname{Re}\lambda_2 = 0.85\text{ ns}^{-1}$ at $T = 10\text{ mK}$, $E_L = 9.57 \times 10^{-26}\text{ J}$).}
+\label{tab:mpemba}
+\end{table}
+
+\subsection{Finite-Resource Collision Cooling Overhead and Optomechanical Mass-Threshold Discrimination (v3.1)}
+Connecting Postulate 4 with discrete collisional reservoirs~\cite{collision2026} and static holographic mass-cutoff proposals~\cite{hudock2026} yields two further operational tests:
+\begin{enumerate}
+  \item \textbf{Discrete Collision-Cooling Overhead vs.\ Quasistatic Landauer Gate:} When a boundary mode interacts sequentially with $N$ finite thermal ancillae along a path of squared thermodynamic length $\mathcal{L}^2$, total bath heat dissipation obeys $\Delta Q(N) = k_B T \ln 2 + \Delta Q_{\text{excess}}(N)$ with $\lim_{N\to\infty} \Delta Q_{\text{excess}}(N)/(k_B T) = \mathcal{L}^2/(2N)$ (Table~\ref{tab:collision}). Only the logically irreversible entropy reduction ($\Delta S \ge k_B \ln 2$) triggers the past light-cone gate $J^-(X)$.
+  \item \textbf{Discrimination Against Static Holographic Mass Cutoffs ($M_{\text{cut}} = m_P / \sqrt{2}$):} Static infodynamic or gravitational collapse models~\cite{hudock2026} predict mandatory spontaneous localization above $M_{\text{cut}} = m_P / \sqrt{2} \approx 1.539 \times 10^{-8}\text{ kg}$ ($15.39\text{ }\mu\text{g}$), independent of environmental entropy flux. In our framework, an ultra-high-$Q$ cryogenically isolated optomechanical oscillator exceeding $15.39\text{ }\mu\text{g}$ maintains spatial superposition coherence ($\mathcal{V} \approx 1$) whenever $\Delta S < k_B \ln 2$. Combining $\Delta S \ge k_B \ln 2$ with Tank's Quantum Darwinism functional information bound $Q_{\min} \gtrsim (1-\delta) H_S 2^{F_{\text{QD}}} k_B T \ln 2$~\cite{tank2025} shows that initial boundary localization occurs at $F_{\text{QD}} = 0$, while broadcasting $R = 2^{F_{\text{QD}}}$ redundant classical records scales total bath heat exponentially with $F_{\text{QD}}$.
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccc}
+\toprule
+\textbf{Collision Number ($N$)} & \textbf{Geometric Excess ($\Delta Q_{\text{excess}} / E_L$)} & \textbf{Total Erasure Ratio ($\Delta Q(N) / E_L$)} & \textbf{Total Dissipation at $10\text{ mK}$ [zJ]} \\
+\midrule
+1 (Single-shot swap) & 1.7312 & 2.7312 & $2.61 \times 10^{-4}\text{ zJ}$ \\
+2 (Two-step reset) & 0.8656 & 1.8656 & $1.79 \times 10^{-4}\text{ zJ}$ \\
+5 (Few-collision bath) & 0.3462 & 1.3462 & $1.29 \times 10^{-4}\text{ zJ}$ \\
+10 (Mesoscopic train) & 0.1731 & 1.1731 & $1.12 \times 10^{-4}\text{ zJ}$ \\
+25 (Near-quasistatic) & 0.0692 & 1.0692 & $1.02 \times 10^{-4}\text{ zJ}$ \\
+100 (Quasistatic Landauer limit) & 0.0173 & 1.0173 & $9.74 \times 10^{-5}\text{ zJ}$ \\
+\bottomrule
+\end{tabular}}
+\caption{Discrete collision-cooling geometric excess heat benchmarks at $T = 10\text{ mK}$ ($E_L = 9.57 \times 10^{-5}\text{ zJ}$, $\mathcal{L}^2 = 2.40$).}
+\label{tab:collision}
+\end{table}
+
+\section{Conclusion and Outlook}
+
+We have formulated a timeless phase-boundary framework in which reversible quantum dynamics (Schr\"odinger evolution, chiral Weyl--Dirac spinors, atomic structure, and $U(1)$ gauge coupling) operate on a $(3+1)$D boundary interface $\partial\mathcal{B}$ whenever irreversible bath entropy production remains below the Landauer threshold ($\Delta S < k_B \ln 2$). Crossing $\Delta S \ge k_B \ln 2$ triggers a thermodynamic exit gate that preserves trace normalization via a linear CPTP Lindblad master equation, avoids spontaneous vacuum heating, and yields concrete, temperature-dependent benchmarks in two-arm circuit QED reversal protocols, cryogenic vortex calorimetry, multi-qubit syndrome readout, mesoscopic bath fluctuations, phase-space Wigner cumulant null tests, and finite-time collision-cooling regimes.
+
+\paragraph{Code and Data Availability.} All numerical tables, quantum-trajectory Monte Carlo runs ($400$ trajectories per point, fixed PRNG seed \texttt{20261202}), optical TCSPC dissipation bounds, shot-by-shot Poisson averaging curves, and vector figures (Figs.~\ref{fig:reversibility}--\ref{fig:fluctuations}) are generated by the standalone Python script \nolinkurl{simulate_landauer_gate.py} (with PEP~723 inline dependencies \texttt{numpy}, \texttt{scipy}, and \texttt{matplotlib}), archived alongside this manuscript for full computational reproducibility.
+
+\paragraph{Acknowledgments.} The author gratefully acknowledges Maxim~V.~Churilov for insightful correspondence and technical suggestions regarding the exact Gibbs bath bookkeeping identity $Q/(k_B T) = \Delta s_E + D(\rho'_E \,\|\, \rho_E)$, outgoing-field $|0\rangle/|1\rangle$ calibration, the orthogonal common-mode displacement control, and one-photon shot-by-shot Poisson averaging.
+
+\begin{thebibliography}{22}
+\bibitem{bekenstein1973} J. D. Bekenstein, ``Black Holes and Entropy,'' \textit{Phys. Rev. D} \textbf{7}(8), 2333--2346 (1973).
+\bibitem{bohm1952} D. Bohm, ``A Suggested Interpretation of the Quantum Theory in Terms of `Hidden' Variables. I,'' \textit{Phys. Rev.} \textbf{85}(2), 166--179 (1952); Part II, \textit{Phys. Rev.} \textbf{85}(2), 180--193 (1952).
+\bibitem{chattopadhyay2026} P. Chattopadhyay, ``Quantum Mpemba Speedups in the Thermodynamics of Landauer Erasure,'' arXiv:2608.16254v1 [quant-ph] (2026).
+\bibitem{chung2026} W. Chung, ``The Thermodynamic Budget of Objectivity,'' arXiv:2611.34909 (2026).
+\bibitem{churilov2026} M. V. Churilov, ``The Locality Gap: A Thermodynamic Law for Objective Facts,'' arXiv:2608.05753 (2026).
+\bibitem{ding2026} L. Ding and X. Qiu, ``Thermodynamics of Quantum Reservoir Computing,'' arXiv:2607.02157 (2026).
+\bibitem{collision2026} A. Mishra and A. Senthilkumar, ``Finite-resource cooling of qudits beyond thermodynamic length,'' arXiv:2610.40709v1 [quant-ph] (2026).
+\bibitem{fridman2026} N. Fridman \textit{et al.}, ``Approaching Landauer's limit in a single superconducting vortex memory bit,'' \textit{Nat. Commun.} 11101 (2026), doi:10.1038/s41467-026-77988-x (arXiv:2610.37753).
+\bibitem{grw1986} G. C. Ghirardi, A. Rimini, and T. Weber, ``Unified dynamics for microscopic and macroscopic systems,'' \textit{Phys. Rev. D} \textbf{34}(2), 470--491 (1986).
+\bibitem{hudock2026} C. Hudock, ``The Thermodynamic Necessity of Observation / Objective Thermodynamic Collapse: Resolving the Quantum Measurement Problem via Infodynamic Bandwidth Saturation'' (2026).
+\bibitem{jacobson1995} T. Jacobson, ``Thermodynamics of Spacetime: The Einstein Equation of State,'' \textit{Phys. Rev. Lett.} \textbf{75}(7), 1260--1263 (1995).
+\bibitem{landauer1961} R. Landauer, ``Irreversibility and Heat Generation in the Computing Process,'' \textit{IBM J. Res. Dev.} \textbf{5}(3), 183--191 (1961).
+\bibitem{andrade2026} J. Andrade, J. O. Cede\~no, J. Svozil\'ik, T. Naseer, F. Javed, and M. Z. Gul, ``Landauer bound in a regular Bardeen black hole: extremality and evaporation,'' arXiv:2611.08948v1 (2026).
+\bibitem{liu2026} K. Liu, Z. Wang, X. He \textit{et al.}, ``A plug-and-play superconducting quantum controller at millikelvin temperatures enables exceeding 99.9\% average gate fidelity,'' arXiv:2604.05693v1 (2026).
+\bibitem{wignercollapse2026} P. B. Melo, P. V. Paraguass\'u, S. Artini, G. Lo Monaco, S. Donadi, and M. Paternostro, ``Non-equilibrium thermodynamics of collapse models in the strongly non-Gaussian regime,'' \textit{New J. Phys.} (2026), doi:10.1088/1367-2630/aec500 (arXiv:2606.06259v1 [quant-ph]).
+\bibitem{pbr2012} M. F. Pusey, J. Barrett, and T. Rudolph, ``On the reality of the quantum state,'' \textit{Nature Physics} \textbf{8}(6), 475--478 (2012).
+\bibitem{tank2025} A. B. Tank, ``Functional Information in Quantum Darwinism: An Operational Measure of Objectivity,'' arXiv:2509.17775v3 (2025/2026).
+\bibitem{guhamajumdar2026} M. Guha Majumdar, ``Thermodynamic Limits of Fault-Tolerant Quantum Computing Beyond the Weak-Coupling, Quasistatic Regime,'' \textit{Entropy} \textbf{28}(5), 546 (2026), doi:10.3390/e28050546.
+\bibitem{ishida2026} N. Ishida and Y. Hasegawa, ``Thermodynamic Recycling of Algorithmic Failure Branches: Quantum-Computer Demonstration with Quantum Error Correction,'' arXiv:2601.07522v1 (2026).
+\bibitem{thomsen2026} K. Thomsen, ``Many Grains, One Flow: A Zeroth Law of Time and the Free Fall of Heat,'' Preprints 202611.1093 (2026), doi:10.20944/preprints202611.1093.v1.
+\bibitem{tumulka2006} R. Tumulka, ``A Relativistic Version of the Ghirardi-Rimini-Weber Model,'' \textit{J. Stat. Phys.} \textbf{125}(4), 821--840 (2006).
+\bibitem{unruh1976} W. G. Unruh, ``Notes on black-hole evaporation,'' \textit{Phys. Rev. D} \textbf{14}(4), 870--892 (1976).
+\end{thebibliography}
+
+\end{document}
