@@ -65,7 +65,6 @@ landauer-collapse-trilogy/
 │   └── figures/bfig{1..3}_*.{pdf,png}
 ├── paper2_timeless_bulk_boundary/
 │   ├── paper2_timeless_bulk_boundary_v2.0.{pdf,tex}
-│   ├── paper2_timeless_bulk_boundary_v1.0.{pdf,tex}
 │   ├── simulate_timeless_bulk_v1.0.py
 │   ├── simulate_spaceless_bulk_v2.0_ext.py
 │   ├── timeless_bulk_v1.0_results.json
@@ -73,7 +72,6 @@ landauer-collapse-trilogy/
 │   └── figures/fig{1..4}_*.{pdf,png}
 ├── paper3_heavy_fluxonium_test/
 │   ├── paper3_cryogenic_landauer_test_v1.1.{pdf,tex}
-│   ├── paper3_cryogenic_landauer_test_v1.0.{pdf,tex}
 │   ├── simulate_cryogenic_landauer_v1.0.py
 │   ├── cryogenic_landauer_v1.0_results.json
 │   └── figures/p3fig{1..3}_*.{pdf,png}
